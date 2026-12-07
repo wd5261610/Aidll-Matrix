@@ -1,0 +1,1 @@
+.task-mb{width:100%;border-radius:30rpx;position:relative}.tasklog{position:absolute;top:20rpx;right:20rpx;border-radius:8rpx;border:1px solid #fff;padding:5rpx 10rpx}.recharge-btn{width:100%;height:auto;border-radius:10rpx}

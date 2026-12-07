@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "项目详情",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "nav-bar": "/components/navBar/navBar",
+    "u-parse": "/uni_modules/uview-ui/components/u-parse/u-parse"
+  }
+}

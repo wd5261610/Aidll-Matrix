@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "文章列表",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "nav-bar": "/components/navBar/navBar",
+    "u-empty": "/uni_modules/uview-ui/components/u-empty/u-empty"
+  }
+}

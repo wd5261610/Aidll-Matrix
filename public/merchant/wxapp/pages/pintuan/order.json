@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "拼团订单",
+  "usingComponents": {
+    "u-empty": "/uni_modules/uview-ui/components/u-empty/u-empty",
+    "merchant-tabbar": "/components/merchantTabbar/merchantTabbar"
+  }
+}

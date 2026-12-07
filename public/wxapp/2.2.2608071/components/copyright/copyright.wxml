@@ -1,0 +1,1 @@
+<block wx:if="{{show}}"><view class="copyright data-v-0ec9b29d"><text class="copyright-text data-v-0ec9b29d">{{base.bottom_copyright}}</text></view></block>

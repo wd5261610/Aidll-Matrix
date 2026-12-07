@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "提现确认",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "login-modal": "/components/login-modal/login-modal"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "活动管理",
+  "usingComponents": {
+    "nav-bar": "/components/navBar/navBar",
+    "u-line-progress": "/uni_modules/uview-ui/components/u-line-progress/u-line-progress",
+    "u-empty": "/uni_modules/uview-ui/components/u-empty/u-empty",
+    "u-modal": "/uni_modules/uview-ui/components/u-modal/u-modal",
+    "login-modal": "/components/login-modal/login-modal",
+    "tabbar": "/components/common/tabbar"
+  }
+}

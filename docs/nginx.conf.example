@@ -1,0 +1,91 @@
+# Aidll Matrix Nginx 示例
+# 将本文件复制到 /etc/nginx/conf.d/aidll-matrix.conf 后按实际环境修改。
+
+server {
+    listen 80;
+    server_name your-domain.com;
+    root /www/wwwroot/Aidll-Matrix/public;
+    index index.php index.html index.htm;
+
+    client_max_body_size 300m;
+
+    # 日志
+    access_log /www/wwwlogs/aidll-matrix.access.log;
+    error_log  /www/wwwlogs/aidll-matrix.error.log;
+
+    # 禁止访问敏感文件
+    location ~* \.(env|sql|log|bak|backup|swp|git|svn|pem|key|p12|pfx)$ {
+        deny all;
+        return 404;
+    }
+
+    location ~ ^/(runtime|application|extend|vendor|thinkphp)/ {
+        deny all;
+        return 404;
+    }
+
+    # 上传目录禁止执行 PHP
+    location ~* ^/uploads/.*\.(php|php5|phtml|pht)$ {
+        deny all;
+        return 404;
+    }
+
+    # 静态资源缓存
+    location ~* \.(jpg|jpeg|png|gif|webp|svg|ico|css|js|woff|woff2|ttf|eot|mp4|mp3|webm)$ {
+        expires 30d;
+        access_log off;
+        add_header Cache-Control "public";
+        try_files $uri =404;
+    }
+
+    # ThinkPHP 伪静态
+    location / {
+        try_files $uri $uri/ /index.php?s=$uri&$args;
+    }
+
+    # PHP-FPM
+    location ~ \.php$ {
+        try_files $uri =404;
+        fastcgi_pass unix:/run/php/php7.2-fpm.sock;
+        # 或：
+        # fastcgi_pass 127.0.0.1:9000;
+
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include fastcgi_params;
+
+        fastcgi_read_timeout 300;
+        fastcgi_buffer_size 128k;
+        fastcgi_buffers 4 256k;
+        fastcgi_busy_buffers_size 256k;
+    }
+
+    # 可选：Gzip
+    gzip on;
+    gzip_min_length 1k;
+    gzip_comp_level 4;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml;
+    gzip_vary on;
+}
+
+# HTTPS 示例（证书路径按实际修改）
+#
+# server {
+#     listen 443 ssl http2;
+#     server_name your-domain.com;
+#     root /www/wwwroot/Aidll-Matrix/public;
+#     index index.php index.html;
+#
+#     ssl_certificate     /etc/letsencrypt/live/your-domain.com/fullchain.pem;
+#     ssl_certificate_key /etc/letsencrypt/live/your-domain.com/privkey.pem;
+#     ssl_protocols TLSv1.2 TLSv1.3;
+#     ssl_ciphers HIGH:!aNULL:!MD5;
+#
+#     # 其余 location 与 80 端口一致
+# }
+#
+# server {
+#     listen 80;
+#     server_name your-domain.com;
+#     return 301 https://$host$request_uri;
+# }

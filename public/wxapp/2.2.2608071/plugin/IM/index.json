@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "IM",
+  "usingComponents": {
+    "nav-bar": "/components/navBar/navBar",
+    "u-icon": "/uni_modules/uview-ui/components/u-icon/u-icon",
+    "u-avatar": "/uni_modules/uview-ui/components/u-avatar/u-avatar",
+    "login-modal": "/components/login-modal/login-modal"
+  }
+}

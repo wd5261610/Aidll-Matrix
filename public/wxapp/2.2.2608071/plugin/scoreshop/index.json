@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "积分商城",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "nav-bar": "/components/navBar/navBar",
+    "login-modal": "/components/login-modal/login-modal"
+  }
+}

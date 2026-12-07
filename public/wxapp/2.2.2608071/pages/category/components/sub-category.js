@@ -1,0 +1,10 @@
+(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["pages/category/components/sub-category"],{"2d94":function(n,e,t){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var u={name:"",props:{list:{type:Array,default:function(){return[]}}},methods:{handleJump:function(n){this.$util.jump("/pages/goods/index?category_id="+n)}}};e.default=u},3490:function(n,e,t){},"407c":function(n,e,t){"use strict";t.r(e);var u=t("4b3f"),o=t("df11");for(var i in o)["default"].indexOf(i)<0&&function(n){t.d(e,n,(function(){return o[n]}))}(i);t("4fc9");var r=t("828b"),c=Object(r["a"])(o["default"],u["b"],u["c"],!1,null,"3a0d2811",null,!1,u["a"],void 0);e["default"]=c.exports},"4b3f":function(n,e,t){"use strict";t.d(e,"b",(function(){return o})),t.d(e,"c",(function(){return i})),t.d(e,"a",(function(){return u}));var u={uRow:function(){return Promise.all([t.e("common/vendor"),t.e("uni_modules/uview-ui/components/u-row/u-row")]).then(t.bind(null,"bb20"))},uCol:function(){return Promise.all([t.e("common/vendor"),t.e("uni_modules/uview-ui/components/u-col/u-col")]).then(t.bind(null,"f51d"))},"u-Image":function(){return Promise.all([t.e("common/vendor"),t.e("uni_modules/uview-ui/components/u--image/u--image")]).then(t.bind(null,"c92b"))}},o=function(){var n=this,e=n.$createElement,t=(n._self._c,n.__map(n.list,(function(e,t){var u=n.__get_orig(e),o=e.child&&e.child.length>0;return{$orig:u,g0:o}})));n.$mp.data=Object.assign({},{$root:{l0:t}})},i=[]},"4fc9":function(n,e,t){"use strict";var u=t("3490"),o=t.n(u);o.a},df11:function(n,e,t){"use strict";t.r(e);var u=t("2d94"),o=t.n(u);for(var i in u)["default"].indexOf(i)<0&&function(n){t.d(e,n,(function(){return u[n]}))}(i);e["default"]=o.a}}]);
+;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
+    'pages/category/components/sub-category-create-component',
+    {
+        'pages/category/components/sub-category-create-component':(function(module, exports, __webpack_require__){
+            __webpack_require__('df3c')['createComponent'](__webpack_require__("407c"))
+        })
+    },
+    [['pages/category/components/sub-category-create-component']]
+]);

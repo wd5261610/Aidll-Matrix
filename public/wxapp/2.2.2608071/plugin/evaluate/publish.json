@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "发表评价",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "u-radio-group": "/uni_modules/uview-ui/components/u-radio-group/u-radio-group",
+    "u-radio": "/uni_modules/uview-ui/components/u-radio/u-radio",
+    "u-rate": "/uni_modules/uview-ui/components/u-rate/u-rate"
+  }
+}

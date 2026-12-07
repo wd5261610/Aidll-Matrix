@@ -1,0 +1,14 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "积分签到",
+  "usingComponents": {
+    "nav-bar": "/components/navBar/navBar",
+    "u-icon": "/uni_modules/uview-ui/components/u-icon/u-icon",
+    "u-switch": "/uni_modules/uview-ui/components/u-switch/u-switch",
+    "u-popup": "/uni_modules/uview-ui/components/u-popup/u-popup",
+    "u-safe-bottom": "/uni_modules/uview-ui/components/u-safe-bottom/u-safe-bottom",
+    "login-modal": "/components/login-modal/login-modal",
+    "scroll-item": "/plugin/signin/components/scrollItem",
+    "recomend-goods": "/components/goods/recomendGoods"
+  }
+}

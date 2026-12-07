@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "团队佣金",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "nav-bar": "/components/navBar/navBar",
+    "u-safe-bottom": "/uni_modules/uview-ui/components/u-safe-bottom/u-safe-bottom",
+    "u-empty": "/uni_modules/uview-ui/components/u-empty/u-empty"
+  }
+}

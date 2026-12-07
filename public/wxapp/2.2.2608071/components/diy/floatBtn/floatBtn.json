@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "u-back-top": "/uni_modules/uview-ui/components/u-back-top/u-back-top"
+  },
+  "component": true
+}

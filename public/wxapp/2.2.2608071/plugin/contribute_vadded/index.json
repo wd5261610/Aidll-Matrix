@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "贡献增值",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "u-button": "/uni_modules/uview-ui/components/u-button/u-button",
+    "u-popup": "/uni_modules/uview-ui/components/u-popup/u-popup",
+    "u-safe-bottom": "/uni_modules/uview-ui/components/u-safe-bottom/u-safe-bottom",
+    "login-modal": "/components/login-modal/login-modal"
+  }
+}

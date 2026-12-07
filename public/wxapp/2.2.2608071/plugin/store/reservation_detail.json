@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "门店详情",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "u-icon": "/uni_modules/uview-ui/components/u-icon/u-icon"
+  }
+}

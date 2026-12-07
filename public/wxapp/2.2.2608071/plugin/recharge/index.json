@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "充值",
+  "usingComponents": {
+    "u-icon": "/uni_modules/uview-ui/components/u-icon/u-icon",
+    "login-modal": "/components/login-modal/login-modal"
+  }
+}

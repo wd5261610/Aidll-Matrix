@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "礼品",
+  "usingComponents": {
+    "u-popup": "/uni_modules/uview-ui/components/u-popup/u-popup",
+    "login-modal": "/components/login-modal/login-modal"
+  }
+}

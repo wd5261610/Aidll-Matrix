@@ -1,0 +1,12 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "我的",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "u-parse": "/uni_modules/uview-ui/components/u-parse/u-parse",
+    "wx-withdrawl": "/components/WxWithdrawl/WxWithdrawl",
+    "diypage": "/pages/diypage/index",
+    "notice-dialog": "/components/common/noticeDialog",
+    "weixin-withdrawl": "/components/WxWithdrawl/WxWithdrawl"
+  }
+}

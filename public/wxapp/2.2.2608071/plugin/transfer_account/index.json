@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "资金转账",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "u-empty": "/uni_modules/uview-ui/components/u-empty/u-empty",
+    "u-safe-bottom": "/uni_modules/uview-ui/components/u-safe-bottom/u-safe-bottom",
+    "login-modal": "/components/login-modal/login-modal"
+  }
+}

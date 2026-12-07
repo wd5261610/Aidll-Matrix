@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <!-- 加载样式及META信息 -->
+        {include file="common/meta" /}
+        <style>
+            .bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            overflow: hidden;
+            background: url(/assets/images/bg.jpg) no-repeat center center/cover;
+            z-index: -1;
+        }
+        
+        .meteor {
+            position: absolute;
+            top: -100px;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #ffd000, transparent);
+            transform: rotate(-45deg);
+            animation: meteor 2s linear;
+        }
+        
+        @keyframes meteor {
+            0% {
+                transform: translateX(0) translateY(-100px) rotate(-45deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-70vw) translateY(100vh) rotate(-45deg);
+                opacity: 0;
+            }
+        }
+        </style>
+        <script>
+            window.onload = function() {
+                var bg = document.querySelector('.bg');
+                var meteorTimer = null;
+                var meteors = []; // 保存所有流星元素的引用
+            
+                function createMeteor() {
+                    const meteor = document.createElement('div');
+                    const width = window.innerWidth;
+                    meteor.className = 'meteor';
+                    meteor.style.right = (Math.random() * window.innerWidth) + 'px';
+                    
+                    meteor.style.animationDelay = Math.random() * 3 + 's';
+                    bg.appendChild(meteor);
+                    
+                    // 保存流星引用
+                    meteors.push(meteor);
+                    
+                    // 动画结束后移除元素
+                    meteor.addEventListener('animationend', () => {
+                        meteor.remove();
+                        // 从数组中移除引用
+                        const index = meteors.indexOf(meteor);
+                        if (index > -1) {
+                            meteors.splice(index, 1);
+                        }
+                    });
+                }
+            
+                function startMeteorTimer() {
+                    meteorTimer = setInterval(createMeteor, 1500);
+                }
+            
+                function stopMeteorTimer() {
+                    if (meteorTimer) {
+                        clearInterval(meteorTimer);
+                        meteorTimer = null;
+                    }
+                }
+            
+                // 清除所有现有流星
+                function clearAllMeteors() {
+                    meteors.forEach(meteor => {
+                        meteor.remove();
+                    });
+                    meteors = [];
+                }
+            
+                // 监听页面可见性变化
+                document.addEventListener('visibilitychange', function() {
+                    if (document.hidden) {
+                        stopMeteorTimer();
+                        clearAllMeteors(); // 页面不可见时清除所有流星
+                    } else {
+                        // 页面可见时重新开始
+                        clearAllMeteors(); // 先清除可能残留的流星
+                        startMeteorTimer();
+                        
+                        // 初始创建几个流星
+                        for(let i = 0; i < 2; i++) {
+                            createMeteor();
+                        }
+                    }
+                });
+            
+                // 初始创建几个流星
+                for(let i = 0; i < 2; i++) {
+                    createMeteor();
+                }
+            
+                // 开始定时器
+                startMeteorTimer();
+            }
+        
+    </script>
+    </head>
+    <body class="hold-transition {$Think.config.fastadmin.adminskin|default='skin-black-blue'} sidebar-mini {:$Think.cookie.sidebar_collapse?'sidebar-collapse':''} fixed {:$Think.config.fastadmin.multipletab?'multipletab':''} {:$Think.config.fastadmin.multiplenav?'multiplenav':''}" id="tabs">
+         <div class="bg"></div>
+        <div class="wrapper" style="background:transparent;">
+
+            <!-- 头部区域 -->
+            <header id="header" class="main-header" style="background-color:#18bc9c45;">
+                <div style="margin:0 auto;width:70%;">
+                    {if preg_match('/\/admin\/|\/admin\.php|\/admin_d75KABNWt\.php/i', url())}
+                    <div class="alert alert-danger-light text-center" style="margin-bottom:0;border:none;">
+                        {:__('Security tips')}
+                    </div>
+                    {/if}
+    
+                    {include file='common/header' /}
+                </div>
+            </header>
+
+            <!-- 左侧菜单栏 -->
+            <aside class="main-sidebar" style="display:none;">
+                {include file='common/menu' /}
+            </aside>
+
+            <!-- 主体内容区域 -->
+            <div class="content-wrapper tab-content tab-addtabs" style="margin:0;background:transparent;">
+                {if $fixedmenu}
+                <div role="tabpanel" class="tab-pane {:$referermenu?'':'active'}" id="con_{$fixedmenu.id}">
+                    <iframe src="{$fixedmenu.url}?addtabs=1" width="100%" height="100%" frameborder="no" border="0" marginwidth="0" marginheight="0" scrolling-x="no" scrolling-y="auto" allowtransparency="yes"></iframe>
+                </div>
+                {/if}
+                {if $referermenu}
+                <div role="tabpanel" class="tab-pane active" id="con_{$referermenu.id}">
+                    <iframe src="{$referermenu.url}?addtabs=1" width="100%" height="100%" frameborder="no" border="0" marginwidth="0" marginheight="0" scrolling-x="no" scrolling-y="auto" allowtransparency="yes"></iframe>
+                </div>
+                {/if}
+            </div>
+
+            <!-- 底部链接,默认隐藏 -->
+            <footer class="main-footer hide">
+                <div class="pull-right hidden-xs">
+                </div>
+                <strong>Copyright &copy; 2017-{:date("Y")} <a href="__PUBLIC__">{$site.name}</a>.</strong> All rights reserved.
+            </footer>
+
+            <!-- 右侧控制栏 -->
+            <div class="control-sidebar-bg"></div>
+            {include file="common/control" /}
+        </div>
+
+        <!-- 加载JS脚本 -->
+        {include file="common/script" /}
+    </body>
+</html>

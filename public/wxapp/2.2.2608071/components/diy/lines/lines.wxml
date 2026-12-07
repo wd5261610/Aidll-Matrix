@@ -1,0 +1,1 @@
+<view class="relative" style="{{'background-color:'+(options.style.bgColor)+';'+('padding-top:'+(options.style.pdtb+'px')+';')+('padding-bottom:'+(options.style.pdtb+'px')+';')}}"><view class="{{['border-style-'+options.style.borderStyle]}}" style="{{'border-top-width:'+(options.style.height+'px')+';'+('border-top-color:'+(options.style.linesColor)+';')}}"></view></view>

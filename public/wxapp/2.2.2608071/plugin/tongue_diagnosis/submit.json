@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "提交舌诊",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "form-select-item": "/components/form/FormSelectItem",
+    "upload-image": "/components/form/UploadImage",
+    "form-layout": "/components/form/FormLayout",
+    "custom-progress": "/plugin/tongue_diagnosis/PageComponents/CustomProgress",
+    "red-button": "/components/form/RedButton"
+  }
+}

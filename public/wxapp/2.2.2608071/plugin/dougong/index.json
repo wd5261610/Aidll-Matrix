@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "汇付提现",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "u-safe-bottom": "/uni_modules/uview-ui/components/u-safe-bottom/u-safe-bottom",
+    "login-modal": "/components/login-modal/login-modal"
+  }
+}

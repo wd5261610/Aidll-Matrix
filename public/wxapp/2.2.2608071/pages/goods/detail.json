@@ -1,0 +1,17 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "商品详情",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "nav-bar": "/components/navBar/navBar",
+    "danmu": "/components/danmu/danmu",
+    "u-icon": "/uni_modules/uview-ui/components/u-icon/u-icon",
+    "u-parse": "/uni_modules/uview-ui/components/u-parse/u-parse",
+    "u-popup": "/uni_modules/uview-ui/components/u-popup/u-popup",
+    "login-modal": "/components/login-modal/login-modal",
+    "goods-picker": "/components/goods/goodsPicker",
+    "goods-params": "/components/goods/goodsParams",
+    "select-menu": "/components/goods/SelectMenu",
+    "store": "/components/goods/Store"
+  }
+}

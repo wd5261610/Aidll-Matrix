@@ -1,0 +1,1 @@
+<view class="alipay-page data-v-5e9c27d0"><view class="alipay-container data-v-5e9c27d0"><view data-event-opts="{{[['tap',[['copyUrl',['$event']]]]]}}" class="copy-btn data-v-5e9c27d0" bindtap="__e">复制支付链接</view><view class="tip-footer data-v-5e9c27d0">复制链接后，请在浏览器中打开</view></view></view>

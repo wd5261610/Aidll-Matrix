@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "agreement": "/components/common/agreement",
+    "change-login-way": "/components/login-modal/loginPop/changeLoginWay"
+  }
+}

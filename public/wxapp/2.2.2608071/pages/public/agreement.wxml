@@ -1,0 +1,1 @@
+<view class="padding-xs data-v-e2e7ea7e"><u-parse vue-id="0fd80849-1" content="{{content}}" tagStyle="{{({img:'display:block;'})}}" class="data-v-e2e7ea7e" bind:__l="__l"></u-parse><u-safe-bottom vue-id="0fd80849-2" class="data-v-e2e7ea7e" bind:__l="__l"></u-safe-bottom></view>

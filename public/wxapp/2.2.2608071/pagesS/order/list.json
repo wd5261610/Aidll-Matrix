@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "商城订单",
+  "usingComponents": {
+    "u-tabs": "/uni_modules/uview-ui/components/u-tabs/u-tabs",
+    "u-search": "/uni_modules/uview-ui/components/u-search/u-search",
+    "u-safe-bottom": "/uni_modules/uview-ui/components/u-safe-bottom/u-safe-bottom",
+    "u-empty": "/uni_modules/uview-ui/components/u-empty/u-empty"
+  }
+}

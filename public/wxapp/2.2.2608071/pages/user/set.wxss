@@ -1,0 +1,1 @@
+page{background-color:#f2f2f2}.list-nav-ico{width:20px;height:20px}.list-nav-more{width:20px;height:20px}.list-nav{border-top:1px solid #eee}.list-nav:first-child{border:none}.bind-list-item{border-bottom:1rpx solid #eee}.bind-list-item:last-child{border-bottom:none}.border-top{border-top:1rpx solid #eee}.flex-1{flex:1}.padding-top-xs{padding-top:4rpx}

@@ -1,0 +1,10 @@
+(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["components/copyright/copyright"],{"0ff5":function(t,e,r){"use strict";var n=r("47a9");Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var c=n(r("7ca3")),o=r("8f59");function i(t,e){var r=Object.keys(t);if(Object.getOwnPropertySymbols){var n=Object.getOwnPropertySymbols(t);e&&(n=n.filter((function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable}))),r.push.apply(r,n)}return r}function u(t){for(var e=1;e<arguments.length;e++){var r=null!=arguments[e]?arguments[e]:{};e%2?i(Object(r),!0).forEach((function(e){(0,c.default)(t,e,r[e])})):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(r)):i(Object(r)).forEach((function(e){Object.defineProperty(t,e,Object.getOwnPropertyDescriptor(r,e))}))}return t}var a={name:"copyright",computed:u(u({},(0,o.mapGetters)(["base"])),{},{show:function(){return this.base.show_copyright&&1==this.base.show_copyright}})};e.default=a},"3f02":function(t,e,r){"use strict";r.d(e,"b",(function(){return n})),r.d(e,"c",(function(){return c})),r.d(e,"a",(function(){}));var n=function(){var t=this.$createElement;this._self._c},c=[]},"62b5":function(t,e,r){"use strict";r.r(e);var n=r("0ff5"),c=r.n(n);for(var o in n)["default"].indexOf(o)<0&&function(t){r.d(e,t,(function(){return n[t]}))}(o);e["default"]=c.a},"791f":function(t,e,r){"use strict";r.r(e);var n=r("3f02"),c=r("62b5");for(var o in c)["default"].indexOf(o)<0&&function(t){r.d(e,t,(function(){return c[t]}))}(o);r("d7b5");var i=r("828b"),u=Object(i["a"])(c["default"],n["b"],n["c"],!1,null,"0ec9b29d",null,!1,n["a"],void 0);e["default"]=u.exports},aa8c:function(t,e,r){},d7b5:function(t,e,r){"use strict";var n=r("aa8c"),c=r.n(n);c.a}}]);
+;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
+    'components/copyright/copyright-create-component',
+    {
+        'components/copyright/copyright-create-component':(function(module, exports, __webpack_require__){
+            __webpack_require__('df3c')['createComponent'](__webpack_require__("791f"))
+        })
+    },
+    [['components/copyright/copyright-create-component']]
+]);

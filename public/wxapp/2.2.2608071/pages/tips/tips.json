@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "提示",
+  "enablePullDownRefresh": false,
+  "usingComponents": {}
+}

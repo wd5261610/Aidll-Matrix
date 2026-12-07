@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "已报名活动",
+  "usingComponents": {
+    "u-button": "/uni_modules/uview-ui/components/u-button/u-button",
+    "u-empty": "/uni_modules/uview-ui/components/u-empty/u-empty",
+    "tabbar": "/components/common/tabbar"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "签署合同",
+  "enablePullDownRefresh": false,
+  "disableScroll": true,
+  "usingComponents": {
+    "u-button": "/uni_modules/uview-ui/components/u-button/u-button"
+  }
+}

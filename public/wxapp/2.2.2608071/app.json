@@ -1,0 +1,272 @@
+{
+    "pages": [
+        "pages/index/index",
+        "pages/auth/register",
+        "pages/goods/detail",
+        "pages/goods/poster",
+        "pages/category/category",
+        "pages/user/index",
+        "pages/order/order",
+        "pages/order/detail",
+        "pages/order/delivery",
+        "pages/search/search",
+        "pages/tips/tips",
+        "pages/user/recharge",
+        "pages/task/task",
+        "pages/task/tasklog",
+        "pages/user/sharelog",
+        "pages/user/share",
+        "pages/webview/webview",
+        "pages/diypage/index",
+        "pages/diypage/tabbar",
+        "pages/cart/cart",
+        "pages/order/confirm",
+        "pages/user/address/list",
+        "pages/user/address/edit",
+        "pages/order/refund/submit",
+        "pages/order/refund/detail",
+        "pages/public/agreement",
+        "pages/user/moneyLog",
+        "pages/user/scoreLog",
+        "pages/public/pay",
+        "pages/public/alipay",
+        "pages/user/withdrawal/list",
+        "pages/user/withdrawal/submit",
+        "pages/user/set",
+        "pages/user/switchAccount",
+        "pages/user/bindMobile",
+        "pages/user/password",
+        "pages/user/forgetPassword",
+        "pages/user/payPassword",
+        "pages/user/skaccount",
+        "pages/user/coupon",
+        "pages/user/collections",
+        "pages/goods/index",
+        "pages/feedback/index",
+        "pages/notice/index",
+        "pages/public/paycheck",
+        "pages/public/withdrawalConfirm",
+        "pages/fenxiao/index"
+    ],
+    "subPackages": [
+        {
+            "root": "fenxiao",
+            "pages": [
+                "index",
+                "withdrawal/index",
+                "withdrawal/list",
+                "commissionLog",
+                "down",
+                "order",
+                "poster",
+                "apply",
+                "transfer",
+                "achievement",
+                "applyList"
+            ]
+        },
+        {
+            "root": "logistics",
+            "pages": [
+                "index"
+            ],
+            "plugins": {
+                "logisticsPlugin": {
+                    "version": "2.3.0",
+                    "provider": "wx9ad912bf20548d92"
+                }
+            }
+        },
+        {
+            "root": "pagesS",
+            "pages": [
+                "store/list",
+                "store/index",
+                "order/detail",
+                "order/list",
+                "order/list_service",
+                "store/statistics",
+                "hexiao/record",
+                "store/detail",
+                "store/reservation_list",
+                "scoreshop/order",
+                "scoreshop/orderDetail"
+            ]
+        },
+        {
+            "root": "merchant",
+            "pages": [
+                "front/list",
+                "front/category",
+                "front/detail",
+                "front/goodsList",
+                "my/post"
+            ]
+        },
+        {
+            "root": "plugin",
+            "pages": [
+                "coupon/exchange",
+                "evaluate/evaluate",
+                "evaluate/publish",
+                "transfer_account/index",
+                "transfer_account/queryUser",
+                "store/list",
+                "store/detail",
+                "store/reservation_list",
+                "store/reservation_detail",
+                "store/reservation_form",
+                "card/index",
+                "appoint/user",
+                "contract/sign",
+                "contract/index",
+                "agent/queryArea",
+                "sconnection/shenhe",
+                "sconnection/upgradeLog",
+                "notice/index",
+                "notice/list",
+                "notice/message",
+                "notice/subscribe",
+                "sconnection/apply",
+                "pintuan/index",
+                "pintuan/list",
+                "pintuan/mine",
+                "pintuan/list/list",
+                "pintuan/list/poster",
+                "pintuan/pintuan_list/pintuan_list",
+                "pintuan/confirm",
+                "yajin/index",
+                "short_video/index",
+                "cloud_warehouse/index",
+                "cloud_warehouse/delivery",
+                "scoreshop/index",
+                "scoreshop/goods/index",
+                "scoreshop/goods/detail",
+                "scoreshop/order/index",
+                "scoreshop/order/delivery",
+                "scoreshop/order/confirm",
+                "scoreshop/order/success",
+                "scoreshop/order/detail",
+                "super_maihuo/index",
+                "super_maihuo/roomList",
+                "signin/index",
+                "signin/list",
+                "sverify/result",
+                "cumulative_fanhuan/record",
+                "cumulative_fanhuan/index",
+                "cumulative_fanhuan/score",
+                "deposit_release/index",
+                "deposit_release/deposit",
+                "crazy/index",
+                "dynamic_redpacket/index",
+                "return/list",
+                "return/log",
+                "faq/faq",
+                "news/video",
+                "news/article",
+                "news/articleDetail",
+                "news/videoDetail",
+                "rank/index",
+                "smaterial/list",
+                "smaterial/category",
+                "smaterial/detail",
+                "ai/index",
+                "digitalHumans/index",
+                "digitalHumans/voiceManager",
+                "digitalHumans/videoManager",
+                "digitalHumans/digitalHumanGenerate",
+                "digitalHumans/digitalHumanManager",
+                "contribution/index",
+                "gift/index",
+                "recharge/index",
+                "recharge/list",
+                "recharge/process",
+                "IM/index",
+                "IM/list",
+                "IM/dialogs",
+                "IM/application",
+                "activity/activity",
+                "activity/publicList",
+                "activity/activityMannage",
+                "activity/list",
+                "activity/edit",
+                "activity/signup-list",
+                "form/index",
+                "work_order/index",
+                "work_order/manage",
+                "work_order/public",
+                "work_order/detail",
+                "work_order/create",
+                "luckywheel/index",
+                "luckywheel/history",
+                "tongue_diagnosis/index",
+                "tongue_diagnosis/list",
+                "tongue_diagnosis/report",
+                "tongue_diagnosis/submit",
+                "pabonus/index",
+                "pabonus/detail",
+                "pabonus/shareholder",
+                "pabonus/log",
+                "person_info/index",
+                "queue_mode/index",
+                "atransfer/index",
+                "update/index",
+                "return/index",
+                "dougong/index",
+                "dougong/list",
+                "capitalpool/index",
+                "aabonus/index",
+                "bargain/index",
+                "bargain/detail",
+                "salequota/index",
+                "cashlottery/log",
+                "contribute_vadded/index"
+            ]
+        },
+        {
+            "root": "plugin1",
+            "pages": [
+                "reward_ad/index",
+                "reward_ad/list",
+                "sreturn/record",
+                "sreturn/index",
+                "sreturn/score"
+            ]
+        }
+    ],
+    "window": {
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "",
+        "navigationBarBackgroundColor": "#F8F8F8",
+        "backgroundColor": "#F8F8F8"
+    },
+    "preloadRule": {
+        "pages/index/index": {
+            "network": "all",
+            "packages": [
+                "plugin"
+            ]
+        },
+        "pages/fenxiao/index": {
+            "network": "all",
+            "packages": [
+                "fenxiao"
+            ]
+        }
+    },
+    "lazyCodeLoading": "requiredComponents",
+    "permission": {
+        "scope.userLocation": {
+            "desc": "你的位置信息将用于小程序位置接口的效果展示"
+        },
+        "scope.address": {
+            "desc": "需要获取您的收货地址以完成订单"
+        }
+    },
+    "requiredPrivateInfos": [
+        "chooseLocation",
+        "getLocation",
+        "chooseAddress"
+    ],
+    "usingComponents": {}
+}

@@ -1,0 +1,10 @@
+(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["components/diy/picturesWin/picturesWin"],{"182d":function(t,n,i){"use strict";var e=i("8259"),u=i.n(e);u.a},8259:function(t,n,i){},a265:function(t,n,i){"use strict";(function(t){Object.defineProperty(n,"__esModule",{value:!0}),n.default=void 0;var i={props:{options:{type:Object,default:function(){return{name:"picturesWin",data:[{thumb:t.$u.siteroot+"/addons/fxjc_shop/static/images/dimg2.png",link:{url:"",name:""}},{thumb:t.$u.siteroot+"/addons/fxjc_shop/static/images/dimg2.png",link:{url:"",name:""}},{thumb:t.$u.siteroot+"/addons/fxjc_shop/static/images/dimg2.png",link:{url:"",name:""}},{thumb:t.$u.siteroot+"/addons/fxjc_shop/static/images/dimg2.png",link:{url:"",name:""}}],style:{type:1,height:120,pdt:0,pdb:0,radius:0,pdlr:0,pdn:0,mgt:0,mglr:0,bgColor:"#fff"}}}}},name:"picturesWin",data:function(){return{keyword:"",list:[]}},methods:{jump:function(t){if("wxapp-contact"==t.url)return!1;this.$util.jump(t)}}};n.default=i}).call(this,i("df3c")["default"])},ddf4:function(t,n,i){"use strict";i.d(n,"b",(function(){return e})),i.d(n,"c",(function(){return u})),i.d(n,"a",(function(){}));var e=function(){var t=this.$createElement;this._self._c},u=[]},e9f3:function(t,n,i){"use strict";i.r(n);var e=i("ddf4"),u=i("ffe8");for(var a in u)["default"].indexOf(a)<0&&function(t){i.d(n,t,(function(){return u[t]}))}(a);i("182d");var o=i("828b"),r=Object(o["a"])(u["default"],e["b"],e["c"],!1,null,null,null,!1,e["a"],void 0);n["default"]=r.exports},ffe8:function(t,n,i){"use strict";i.r(n);var e=i("a265"),u=i.n(e);for(var a in e)["default"].indexOf(a)<0&&function(t){i.d(n,t,(function(){return e[t]}))}(a);n["default"]=u.a}}]);
+;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
+    'components/diy/picturesWin/picturesWin-create-component',
+    {
+        'components/diy/picturesWin/picturesWin-create-component':(function(module, exports, __webpack_require__){
+            __webpack_require__('df3c')['createComponent'](__webpack_require__("e9f3"))
+        })
+    },
+    [['components/diy/picturesWin/picturesWin-create-component']]
+]);

@@ -1,0 +1,1 @@
+<view class="page-body padding-sm"><block wx:if="{{info.id}}"><block><block wx:if="{{info.type==1}}"><u-parse vue-id="7bf86c3d-1" content="{{info.content}}" bind:__l="__l"></u-parse></block><block wx:else><web-view style="width:100%;height:100%;" src="{{info.link}}"></web-view></block></block></block></view>

@@ -1,0 +1,15 @@
+{
+  "navigationBarTitleText": "拼团商品",
+  "usingComponents": {
+    "u-tabs": "/uni_modules/uview-ui/components/u-tabs/u-tabs",
+    "u-icon": "/uni_modules/uview-ui/components/u-icon/u-icon",
+    "u-input": "/uni_modules/uview-ui/components/u-input/u-input",
+    "u-popup": "/uni_modules/uview-ui/components/u-popup/u-popup",
+    "u-search": "/uni_modules/uview-ui/components/u-search/u-search",
+    "u-empty": "/uni_modules/uview-ui/components/u-empty/u-empty",
+    "form-layout": "/components/form/FormLayout",
+    "form-item": "/components/form/FormItem",
+    "form-switch-item": "/components/form/FormSwitchItem",
+    "red-button": "/components/form/RedButton"
+  }
+}

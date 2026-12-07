@@ -1,0 +1,21 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "砍价详情",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "nav-bar": "/components/navBar/navBar",
+    "u-parse": "/uni_modules/uview-ui/components/u-parse/u-parse",
+    "u-popup": "/uni_modules/uview-ui/components/u-popup/u-popup",
+    "login-modal": "/components/login-modal/login-modal",
+    "goods-picker": "/components/goods/goodsPicker",
+    "goods-params": "/components/goods/goodsParams",
+    "select-menu": "/components/goods/SelectMenu",
+    "store": "/plugin/bargain/public/Store",
+    "bargain": "/plugin/bargain/public/bargain",
+    "bargain-success": "/plugin/bargain/public/bargainSuccess",
+    "detail-desc": "/plugin/bargain/public/detailDesc",
+    "detail-infos": "/plugin/bargain/public/detailInfos",
+    "qun": "/plugin/bargain/public/qun",
+    "share-pop": "/plugin/bargain/public/sharePop"
+  }
+}

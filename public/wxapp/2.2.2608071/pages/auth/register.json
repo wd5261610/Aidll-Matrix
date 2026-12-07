@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "注册",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "nav-bar": "/components/navBar/navBar",
+    "phone-code-content": "/components/login-modal/loginPop/phoneCodeContent",
+    "account-password-content": "/components/login-modal/loginPop/accountPasswordContent"
+  }
+}

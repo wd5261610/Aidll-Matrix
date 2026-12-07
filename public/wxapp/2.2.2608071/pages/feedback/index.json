@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "意见反馈",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "u-form": "/uni_modules/uview-ui/components/u-form/u-form",
+    "u-form-item": "/uni_modules/uview-ui/components/u-form-item/u-form-item",
+    "u--textarea": "/uni_modules/uview-ui/components/u--textarea/u--textarea",
+    "login-modal": "/components/login-modal/login-modal"
+  }
+}

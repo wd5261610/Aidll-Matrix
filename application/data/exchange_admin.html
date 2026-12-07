@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交易所管理台</title>
+<style>
+:root{--bg:#f5f7fa;--card:#ffffff;--line:#e4e7ed;--txt:#303133;--sub:#909399;--up:#67c23a;--down:#f56c6c;--pri:#409eff;--warn:#e6a23c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+.wrap{max-width:1280px;margin:0 auto;padding:16px 18px 40px}
+.btn{cursor:pointer;border:0;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:600;background:var(--pri);color:#fff;transition:.15s}
+.btn:active{transform:scale(.98)}.btn.ghost{background:#fff;border:1px solid var(--line);color:#606266;font-weight:500}
+.btn.warn{background:var(--warn);color:#fff}.btn.danger{background:#fef0f0;color:var(--down);border:1px solid #fbc4c4}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.card h3{font-size:14px;margin-bottom:12px;color:var(--txt)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:#fafafa;border:1px solid var(--line);border-radius:9px;padding:10px}
+.kpi .k{font-size:11px;color:var(--sub)}.kpi .v{font-size:18px;font-weight:700;margin-top:2px;word-break:break-all;color:var(--txt)}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);padding:4px;border-radius:10px;margin-bottom:14px;overflow:auto}
+.tab{flex:1;text-align:center;padding:9px 6px;border-radius:7px;color:var(--sub);font-size:13px;white-space:nowrap;cursor:pointer}
+.tab.on{background:var(--pri);color:#fff;font-weight:600}
+.pane{display:none}.pane.on{display:block}
+.formGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.field label{display:block;font-size:12px;color:var(--sub);margin-bottom:5px}
+input,select,textarea{width:100%;background:#fff;border:1px solid #dcdfe6;color:var(--txt);border-radius:7px;padding:10px 11px;font-size:13px;outline:none;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--pri)}
+textarea{resize:vertical;min-height:70px}
+.switches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.switch{display:flex;align-items:center;gap:8px;background:#fafafa;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:13px}
+.switch input{width:auto;accent-color:var(--pri)}
+.hint{font-size:11px;color:var(--sub);margin-top:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>.field{flex:1;min-width:140px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:8px 6px;border-bottom:1px solid #ebeef5;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--sub);font-weight:500}
+.tableWrap{overflow:auto}
+.empty{text-align:center;color:var(--sub);padding:24px 0;font-size:13px}
+.green{color:var(--up)}.red{color:var(--down)}.sub{color:var(--sub)}
+.pager{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#303133;border:1px solid #303133;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:86vw;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.toast.show{opacity:1;bottom:42px}
+code{background:#f5f7fa;border:1px solid var(--line);padding:2px 6px;border-radius:5px;font-size:12px;word-break:break-all}
+@media(max-width:900px){.formGrid{grid-template-columns:repeat(2,1fr)}.grid4{grid-template-columns:repeat(2,1fr)}.switches{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="main" class="hide">
+    <div class="card">
+      <div class="grid4">
+        <div class="kpi"><div class="k">当前价格</div><div class="v" id="kPrice">--</div></div>
+        <div class="kpi"><div class="k">流通总量</div><div class="v" id="kSupply">--</div></div>
+        <div class="kpi"><div class="k">持仓用户</div><div class="v" id="kHolders">--</div></div>
+        <div class="kpi"><div class="k">累计成交额</div><div class="v" id="kTurnover">--</div></div>
+        <div class="kpi"><div class="k">累计手续费</div><div class="v" id="kFee">--</div></div>
+        <div class="kpi"><div class="k">累计买入笔数</div><div class="v" id="kOrders">--</div></div>
+        <div class="kpi"><div class="k">拆分次数</div><div class="v" id="kSplits">--</div></div>
+        <div class="kpi"><div class="k">量化策略</div><div class="v" id="kStrategies">--</div></div>
+        <div class="kpi"><div class="k">今日成交额</div><div class="v" id="kTodayTurnover">--</div></div>
+        <div class="kpi"><div class="k">今日买入人数</div><div class="v" id="kTodayBuyers">--</div></div>
+        <div class="kpi"><div class="k">运行中策略</div><div class="v" id="kActiveStrategies">--</div></div>
+        <div class="kpi"><div class="k">待执行策略</div><div class="v" id="kPendingStrategies">--</div></div>
+        <div class="kpi"><div class="k">杠杆持仓</div><div class="v" id="kOpenPositions">--</div></div>
+        <div class="kpi"><div class="k">持仓保证金</div><div class="v" id="kPositionMargin">--</div></div>
+        <div class="kpi"><div class="k">未实现盈亏</div><div class="v" id="kPositionPnl">--</div></div>
+        <div class="kpi"><div class="k">今日强平</div><div class="v" id="kTodayLiquidations">--</div></div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab on" data-tab="config">配置</div>
+      <div class="tab" data-tab="orders">买入订单</div>
+      <div class="tab" data-tab="daily">每日指数</div>
+      <div class="tab" data-tab="transfers">转出记录</div>
+      <div class="tab" data-tab="strategies">量化策略</div>
+      <div class="tab" data-tab="positions">杠杆持仓</div>
+      <div class="tab" data-tab="liquidations">强平记录</div>
+      <div class="tab" data-tab="holders">持仓排行</div>
+      <div class="tab" data-tab="splits">拆分记录</div>
+    </div>
+
+    <div class="pane on" id="pane-config">
+      <div class="card">
+        <h3>模块开关</h3>
+        <div class="switches">
+          <label class="switch"><input type="checkbox" id="c_status">交易所总开关</label>
+          <label class="switch"><input type="checkbox" id="c_market_status">行情模块</label>
+          <label class="switch"><input type="checkbox" id="c_split_status">资产拆分</label>
+          <label class="switch"><input type="checkbox" id="c_strategy_status">量化策略</label>
+          <label class="switch"><input type="checkbox" id="c_fee_status">买入手续费</label>
+          <label class="switch"><input type="checkbox" id="c_pay_repurchase_status">复购金支付</label>
+          <label class="switch"><input type="checkbox" id="c_pay_contribution_status">贡献值支付</label>
+          <label class="switch"><input type="checkbox" id="c_pay_balance_status">消费余额支付</label>
+          <label class="switch"><input type="checkbox" id="c_pay_score_status">积分支付</label>
+          <label class="switch"><input type="checkbox" id="c_transfer_status">转出模块</label>
+          <label class="switch"><input type="checkbox" id="c_transfer_balance_status">转出到消费账户</label>
+          <label class="switch"><input type="checkbox" id="c_transfer_score_status">转出到积分账户</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>行情展示</h3>
+        <div class="formGrid">
+          <div class="field"><label>交易对名称</label><input id="c_display_name" maxlength="50"><div class="hint">H5 行情页展示的名称</div></div>
+          <div class="field"><label>计价单位</label><input id="c_quote_currency" maxlength="10"><div class="hint">如 CNY / USDT</div></div>
+          <div class="field"><label>日内振幅（%）</label><input id="c_intraday_amplitude" type="number" step="0.01" min="0" max="50"><div class="hint">用于生成K线影线，0~50</div></div>
+          <div class="field"><label>K线默认天数</label><input id="c_kline_days" type="number" step="1" min="7" max="365"><div class="hint">7~365 天</div></div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <div class="field" style="max-width:170px;margin:0"><label>补全历史天数</label><input id="backfillDays" type="number" step="1" min="1" max="365" value="60"></div>
+          <button class="btn ghost" id="runBackfill">补全历史K线</button>
+          <span class="hint" style="margin:0">仅补历史展示数据，不修改当前价格与用户资产</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>行情与拆分</h3>
+        <div class="formGrid">
+          <div class="field"><label>初始价格</label><input id="c_price_start" type="number" step="0.0001"><div class="hint">仅新市场初始化时使用</div></div>
+          <div class="field"><label>日涨幅（%）</label><input id="c_daily_growth_rate" type="number" step="0.01"><div class="hint">仅支持 ≥0，单边上扬</div></div>
+          <div class="field"><label>拆分触发价格</label><input id="c_split_threshold" type="number" step="0.0001"></div>
+          <div class="field"><label>拆分倍数</label><input id="c_split_ratio" type="number" step="1" min="1"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>手续费</h3>
+        <div class="formGrid">
+          <div class="field"><label>买入费率（%）</label><input id="c_fee_rate" type="number" step="0.01"></div>
+          <div class="field"><label>最低手续费（元）</label><input id="c_min_fee" type="number" step="0.01"></div>
+          <div class="field"><label>最小买入金额</label><input id="c_min_buy_amount" type="number" step="0.01"></div>
+          <div class="field"><label>最大买入金额（0不限）</label><input id="c_max_buy_amount" type="number" step="0.01"></div>
+          <div class="field"><label>转出费率（%）</label><input id="c_transfer_fee_rate" type="number" step="0.01"></div>
+          <div class="field"><label>最小转出数量</label><input id="c_transfer_min" type="number" step="0.0001"></div>
+          <div class="field"><label>最大转出数量（0不限）</label><input id="c_transfer_max" type="number" step="0.0001"></div>
+          <div class="field"><label>单日转出上限（0不限）</label><input id="c_transfer_daily_limit" type="number" step="0.0001"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>支付兑换比例</h3>
+        <div class="formGrid">
+          <div class="field"><label>消费余额 1 :</label><input id="c_rate_balance" type="number" step="0.0001" min="0.0001"><div class="hint">1 消费余额可购买的交易所资产价值</div></div>
+          <div class="field"><label>积分 1 :</label><input id="c_rate_score" type="number" step="0.0001" min="0.0001"><div class="hint">1 积分可购买的交易所资产价值</div></div>
+          <div class="field"><label>复购金 1 :</label><input id="c_rate_repurchase" type="number" step="0.0001" min="0.0001"><div class="hint">1 复购金可购买的交易所资产价值</div></div>
+          <div class="field"><label>贡献值 1 :</label><input id="c_rate_contribution" type="number" step="0.0001" min="0.0001"><div class="hint">1 贡献值可购买的交易所资产价值</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>杠杆交易</h3>
+        <div class="switches">
+          <label class="switch"><input type="checkbox" id="c_leverage_status">杠杆交易</label>
+          <label class="switch"><input type="checkbox" id="c_liquidation_status">自动强制平仓</label>
+          <label class="switch"><input type="checkbox" id="c_auto_close_status">止盈止损自动平仓</label>
+        </div>
+        <div class="formGrid">
+          <div class="field"><label>杠杆倍数（逗号分隔）</label><input id="c_leverage_options" placeholder="2,5,10,20"><div class="hint">1~125 倍，如 2,5,10,20</div></div>
+          <div class="field"><label>开平仓费率（%）</label><input id="c_position_fee_rate" type="number" step="0.01" min="0"></div>
+          <div class="field"><label>维持保证金率（%）</label><input id="c_maintenance_margin_rate" type="number" step="0.01" min="0"></div>
+          <div class="field"><label>最小开仓保证金</label><input id="c_position_min_margin" type="number" step="0.01" min="0.01"></div>
+          <div class="field"><label>最大开仓保证金（0不限）</label><input id="c_position_max_margin" type="number" step="0.01" min="0"></div>
+        </div>
+        <div class="hint">强平价：多头 = 开仓价 × (1 - 1/杠杆 + 维持保证金率)，空头相反。</div>
+      </div>
+
+      <div class="card">
+        <h3>量化与公告</h3>
+        <div class="formGrid">
+          <div class="field"><label>策略默认金额</label><input id="c_quant_default_amount" type="number" step="0.01"></div>
+          <div class="field"><label>策略执行最低余额</label><input id="c_quant_min_balance" type="number" step="0.01"></div>
+          <div class="field" style="grid-column:span 2"><label>公告</label><input id="c_notice" maxlength="500"></div>
+          <div class="field" style="grid-column:span 4"><label>扩展配置（JSON，预留）</label><textarea id="c_extend" placeholder='{"future":true}'></textarea></div>
+          <div class="field" style="grid-column:span 4"><label>定时结算密钥（cron_key）</label><div><code id="c_cron_key">--</code> <button class="btn ghost" style="padding:5px 9px" id="copyCron">复制</button></div><div class="hint">计划任务：/api/exchange/index/cron?i=1&key=该密钥</div></div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn" id="saveConfig">保存配置</button>
+          <button class="btn ghost" id="reloadConfig">重新读取</button>
+          <button class="btn warn" id="runSettle">执行每日结算</button>
+          <span style="width:1px;height:24px;background:var(--line)"></span>
+          <div class="field" style="max-width:150px;margin:0"><label>手动拆分倍数</label><input id="manualRatio" type="number" step="1" min="2" placeholder="10"></div>
+          <button class="btn danger" id="runSplit">手动拆分</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-orders">
+      <div class="card"><div class="tableWrap" id="ordersTable"></div><div class="pager" id="ordersPager"></div></div>
+    </div>
+    <div class="pane" id="pane-daily">
+      <div class="card"><div class="tableWrap" id="dailyTable"></div><div class="pager" id="dailyPager"></div></div>
+    </div>
+    <div class="pane" id="pane-transfers">
+      <div class="card"><div class="tableWrap" id="transfersTable"></div><div class="pager" id="transfersPager"></div></div>
+    </div>
+    <div class="pane" id="pane-strategies">
+      <div class="card"><div class="tableWrap" id="strategiesTable"></div><div class="pager" id="strategiesPager"></div></div>
+    </div>
+    <div class="pane" id="pane-positions">
+      <div class="card"><div class="tableWrap" id="positionsTable"></div><div class="pager" id="positionsPager"></div></div>
+    </div>
+    <div class="pane" id="pane-liquidations">
+      <div class="card"><div class="tableWrap" id="liquidationsTable"></div><div class="pager" id="liquidationsPager"></div></div>
+    </div>
+    <div class="pane" id="pane-holders">
+      <div class="card"><div class="tableWrap" id="holdersTable"></div></div>
+    </div>
+    <div class="pane" id="pane-splits">
+      <div class="card"><div class="tableWrap" id="splitsTable"></div></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var BASE = '/jQHTgmukPy.php/bbfxshop/exchange/index/';
+  var state = { config:null, page:{orders:1,daily:1,transfers:1,strategies:1}, limit:20 };
+
+  function $(id){ return document.getElementById(id); }
+  function fmt(n,d){ return Number(n||0).toFixed(d==null?2:d); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function dt(ts){ if(!ts) return '--'; var d=new Date(Number(ts)*1000); return isNaN(d.getTime())?'--':d.toLocaleString(); }
+  function toast(msg, ok){
+    var el=$('toast'); el.textContent=msg;
+    el.style.borderColor = ok ? 'rgba(34,197,94,.45)' : 'rgba(239,68,68,.45)';
+    el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(function(){el.classList.remove('show');},2600);
+  }
+  function request(path, data, method){
+    var opt={ method:method||'GET', credentials:'include', headers:{} };
+    var url=BASE+path;
+    if(opt.method==='GET' && data){
+      var qs=Object.keys(data).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(data[k]);}).join('&');
+      url += (url.indexOf('?')>=0?'&':'?')+qs;
+    } else if(opt.method==='POST'){
+      var form=new URLSearchParams();
+      Object.keys(data||{}).forEach(function(k){
+        if(Array.isArray(data[k])){ data[k].forEach(function(v){form.append(k+'[]',v);}); }
+        else { form.append(k, data[k]); }
+      });
+      opt.body=form;
+    }
+    return fetch(url,opt).then(function(r){ return r.json(); });
+  }
+  function gate(res){
+    if(res && res.code===100){
+      try { window.top.location.href = '/jQHTgmukPy.php/index/login'; }
+      catch(e) { location.href = '/jQHTgmukPy.php/index/login'; }
+      return true;
+    }
+    return false;
+  }
+
+  function loadOverview(){
+    request('index').then(function(res){
+      if(gate(res)) return;
+      if(res.code!==1){ toast(res.message||'读取失败'); return; }
+      var d=res.data, m=d.market, s=d.stats;
+      state.config=d.config;
+      $('kPrice').textContent=fmt(m.price,4);
+      $('kSupply').textContent=fmt(m.total_supply,2);
+      $('kHolders').textContent=s.holders;
+      $('kTurnover').textContent=fmt(m.total_turnover,2);
+      $('kFee').textContent=fmt(m.total_fee,2);
+      $('kOrders').textContent=m.order_count;
+      $('kSplits').textContent=m.split_count;
+      $('kStrategies').textContent=s.strategies;
+      $('kTodayTurnover').textContent=fmt(s.today_turnover,2);
+      $('kTodayBuyers').textContent=s.today_buy_users||0;
+      $('kActiveStrategies').textContent=s.active_strategies||0;
+      $('kPendingStrategies').textContent=s.pending_strategies||0;
+      $('kOpenPositions').textContent=s.open_positions||0;
+      $('kPositionMargin').textContent=fmt(s.position_margin,2);
+      $('kPositionPnl').textContent=fmt(s.position_pnl,2);
+      $('kTodayLiquidations').textContent=s.today_liquidations||0;
+      renderConfig(d.config);
+    });
+  }
+  function renderConfig(c){
+    ['status','market_status','split_status','strategy_status','fee_status','pay_repurchase_status','pay_contribution_status','pay_balance_status','pay_score_status','transfer_status','transfer_balance_status','transfer_score_status','leverage_status','liquidation_status','auto_close_status'].forEach(function(k){
+      var el=$('c_'+k); if(el) el.checked = Number(c[k])===1;
+    });
+    $('c_price_start').value=c.price_start;
+    $('c_daily_growth_rate').value=(Number(c.daily_growth_rate)*100).toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
+    $('c_split_threshold').value=c.split_threshold;
+    $('c_split_ratio').value=c.split_ratio;
+    $('c_fee_rate').value=(Number(c.fee_rate)*100).toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
+    $('c_min_fee').value=c.min_fee;
+    $('c_min_buy_amount').value=c.min_buy_amount;
+    $('c_max_buy_amount').value=c.max_buy_amount;
+    $('c_transfer_fee_rate').value=(Number(c.transfer_fee_rate)*100).toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
+    $('c_transfer_min').value=c.transfer_min;
+    $('c_transfer_max').value=c.transfer_max;
+    $('c_transfer_daily_limit').value=c.transfer_daily_limit;
+    $('c_quant_default_amount').value=c.quant_default_amount;
+    $('c_quant_min_balance').value=c.quant_min_balance;
+    $('c_notice').value=c.notice||'';
+    $('c_extend').value=c.extend||'';
+    $('c_cron_key').textContent=c.cron_key||'--';
+    $('c_display_name').value=c.display_name||'';
+    $('c_quote_currency').value=c.quote_currency||'';
+    $('c_intraday_amplitude').value=(Number(c.intraday_amplitude||0)*100).toFixed(2);
+    $('c_kline_days').value=c.kline_days||30;
+    $('c_rate_balance').value=c.rate_balance;
+    $('c_rate_score').value=c.rate_score;
+    $('c_rate_repurchase').value=c.rate_repurchase;
+    $('c_rate_contribution').value=c.rate_contribution;
+    $('c_leverage_options').value=c.leverage_options||'2,5,10,20';
+    $('c_position_fee_rate').value=(Number(c.position_fee_rate||0)*100).toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
+    $('c_maintenance_margin_rate').value=(Number(c.maintenance_margin_rate||0)*100).toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
+    $('c_position_min_margin').value=c.position_min_margin;
+    $('c_position_max_margin').value=c.position_max_margin;
+  }
+
+  function saveConfig(){
+    var data={};
+    ['status','market_status','split_status','strategy_status','fee_status','pay_repurchase_status','pay_contribution_status','pay_balance_status','pay_score_status','transfer_status','transfer_balance_status','transfer_score_status','leverage_status','liquidation_status','auto_close_status'].forEach(function(k){
+      data[k]=$('c_'+k).checked?1:0;
+    });
+    data.price_start=$('c_price_start').value;
+    data.daily_growth_rate=Number($('c_daily_growth_rate').value||0)/100;
+    data.split_threshold=$('c_split_threshold').value;
+    data.split_ratio=$('c_split_ratio').value;
+    data.fee_rate=Number($('c_fee_rate').value||0)/100;
+    data.min_fee=$('c_min_fee').value;
+    data.min_buy_amount=$('c_min_buy_amount').value;
+    data.max_buy_amount=$('c_max_buy_amount').value;
+    data.transfer_fee_rate=Number($('c_transfer_fee_rate').value||0)/100;
+    data.transfer_min=$('c_transfer_min').value;
+    data.transfer_max=$('c_transfer_max').value;
+    data.transfer_daily_limit=$('c_transfer_daily_limit').value;
+    data.quant_default_amount=$('c_quant_default_amount').value;
+    data.quant_min_balance=$('c_quant_min_balance').value;
+    data.notice=$('c_notice').value;
+    data.display_name=$('c_display_name').value;
+    data.quote_currency=$('c_quote_currency').value;
+    data.intraday_amplitude=Number($('c_intraday_amplitude').value||0)/100;
+    data.kline_days=$('c_kline_days').value;
+    data.rate_balance=$('c_rate_balance').value;
+    data.rate_score=$('c_rate_score').value;
+    data.rate_repurchase=$('c_rate_repurchase').value;
+    data.rate_contribution=$('c_rate_contribution').value;
+    data.leverage_options=$('c_leverage_options').value;
+    data.position_fee_rate=Number($('c_position_fee_rate').value||0)/100;
+    data.maintenance_margin_rate=Number($('c_maintenance_margin_rate').value||0)/100;
+    data.position_min_margin=$('c_position_min_margin').value;
+    data.position_max_margin=$('c_position_max_margin').value;
+    var ext=$('c_extend').value.trim();
+    if(ext){
+      try{ JSON.parse(ext); }catch(e){ toast('扩展配置不是合法 JSON'); return; }
+      data.extend=ext;
+    } else { data.extend=''; }
+
+    var btn=$('saveConfig'); btn.disabled=true;
+    request('saveConfig',data,'POST').then(function(res){
+      btn.disabled=false;
+      toast(res.message||(res.code===1?'保存成功':'保存失败'), res.code===1);
+      if(res.code===1){ state.config=res.data; renderConfig(res.data); loadOverview(); }
+    }).catch(function(){ btn.disabled=false; toast('网络异常'); });
+  }
+
+  function runSettle(){
+    var btn=$('runSettle'); btn.disabled=true;
+    request('settle',{},'POST').then(function(res){
+      btn.disabled=false;
+      toast(res.message||'操作完成', res.code===1);
+      if(res.code===1){ loadOverview(); loadTable('daily'); }
+    }).catch(function(){ btn.disabled=false; toast('网络异常'); });
+  }
+  function runSplit(){
+    var ratio=$('manualRatio').value;
+    if(!confirm('确认执行资产拆分？将放大所有持仓数量并下调价格。')) return;
+    var btn=$('runSplit'); btn.disabled=true;
+    request('split',{ratio:ratio},'POST').then(function(res){
+      btn.disabled=false;
+      toast(res.message||'操作完成', res.code===1);
+      if(res.code===1){ loadOverview(); loadTable('splits'); }
+    }).catch(function(){ btn.disabled=false; toast('网络异常'); });
+  }
+  function runBackfill(){
+    var days=$('backfillDays').value||60;
+    if(!confirm('确认补全最近 '+days+' 天的历史K线？仅补充展示数据，不影响当前价格和用户资产。')) return;
+    var btn=$('runBackfill'); btn.disabled=true;
+    request('backfill',{days:days},'POST').then(function(res){
+      btn.disabled=false;
+      toast(res.message||'操作完成', res.code===1);
+      if(res.code===1){ loadOverview(); loadTable('daily'); }
+    }).catch(function(){ btn.disabled=false; toast('网络异常'); });
+  }
+
+  var tableMap={
+    orders:{path:'orders', id:'ordersTable', cols:'时间|用户|数量|价格|金额|手续费|实付|来源'},
+    daily:{path:'daily', id:'dailyTable', cols:'日期|开盘|最高|最低|收盘|成交量|成交额|持仓人数|拆分'},
+    transfers:{path:'transfers', id:'transfersTable', cols:'时间|用户|目标|数量|金额|手续费|到账'},
+    strategies:{path:'strategies', id:'strategiesTable', cols:'用户|名称|每期金额|状态|已执行|最近执行|错误|操作'},
+    positions:{path:'positions', id:'positionsTable', cols:'时间|用户|方向|杠杆|保证金|开仓价|标记价|未实现盈亏|ROE|强平价|止盈|止损|状态|操作'},
+    liquidations:{path:'liquidations', id:'liquidationsTable', cols:'时间|用户|方向|杠杆|开仓价|强平价|数量|保证金|损失'},
+    holders:{path:'holders', id:'holdersTable', cols:'用户|持仓数量|成本合计|均价|当前市值|浮动盈亏|收益率'},
+    splits:{path:'splits', id:'splitsTable', cols:'时间|拆分前价格|拆分后价格|倍数|拆分前总量|拆分后总量|持仓人数'}
+  };
+  function loadTable(name){
+    var cfg=tableMap[name]; if(!cfg) return;
+    var page=state.page[name]||1;
+    request(cfg.path,{page:page,limit:state.limit}).then(function(res){
+      if(gate(res)) return;
+      if(res.code!==1){ $(cfg.id).innerHTML='<div class="empty">'+(res.message||'读取失败')+'</div>'; return; }
+      var list=res.data.list||[];
+      var html='<table><thead><tr>';
+      cfg.cols.split('|').forEach(function(c){html+='<th>'+c+'</th>';});
+      html+='</tr></thead><tbody>';
+      if(!list.length){ html+='<tr><td colspan="'+cfg.cols.split('|').length+'"><div class="empty">暂无数据</div></td></tr>'; }
+      list.forEach(function(r){ html+='<tr>'+rowHtml(name,r)+'</tr>'; });
+      html+='</tbody></table>';
+      $(cfg.id).innerHTML=html;
+      if(name!=='holders'){ renderPager(name,res.data.total||0,page); }
+    });
+  }
+  function rowHtml(name,r){
+    if(name==='orders'){
+      return '<td>'+dt(r.createtime)+'</td><td>'+esc(r.username||r.user_id)+'</td><td>'+fmt(r.qty,4)+'</td><td>'+fmt(r.price,4)+'</td><td>'+fmt(r.amount,2)+'</td><td>'+fmt(r.fee,2)+'</td><td>'+fmt(r.pay_amount,2)+' '+(r.pay_type==='repurchase_currency'?'复购金':r.pay_type==='contribution_value'?'贡献值':r.pay_type==='balance'?'消费余额':r.pay_type==='score'?'积分':r.pay_type)+'</td><td>'+(r.source==='strategy'?'策略':'用户')+'</td>';
+    }
+    if(name==='daily'){
+      return '<td>'+r.day_date+'</td><td>'+fmt(r.open_price,4)+'</td><td>'+fmt(r.high_price,4)+'</td><td>'+fmt(r.low_price,4)+'</td><td>'+fmt(r.close_price,4)+'</td><td>'+fmt(r.volume,4)+'</td><td>'+fmt(r.turnover,2)+'</td><td>'+r.holders+'</td><td>'+(Number(r.split_ratio)>1?('1:'+r.split_ratio):'—')+'</td>';
+    }
+    if(name==='holders'){
+      var p=Number(r.profit||0), pp=Number(r.profit_percent||0), cls=p>=0?'green':'red';
+      return '<td>'+esc(r.username||r.mobile||r.nickname||r.user_id)+'</td><td>'+fmt(r.quantity,4)+'</td><td>'+fmt(r.total_cost,2)+'</td><td>'+fmt(r.avg_cost,4)+'</td><td>'+fmt(r.market_value,2)+'</td><td class="'+cls+'">'+(p>=0?'+':'')+fmt(p,2)+'</td><td class="'+cls+'">'+(pp>=0?'+':'')+fmt(pp,2)+'%</td>';
+    }
+    if(name==='transfers'){
+      return '<td>'+dt(r.createtime)+'</td><td>'+esc(r.username||r.user_id)+'</td><td>'+(r.target==='score'?'积分账户':'消费账户')+'</td><td>'+fmt(r.qty,4)+'</td><td>'+fmt(r.gross,2)+'</td><td>'+fmt(r.fee,2)+'</td><td>'+fmt(r.net,2)+'</td>';
+    }
+    if(name==='strategies'){
+      var on = Number(r.status)===1;
+      return '<td>'+esc(r.username||r.user_id)+'</td><td>'+esc(r.name)+'</td><td>'+fmt(r.amount,2)+'</td>'
+        +'<td class="'+(on?'green':'sub')+'">'+(on?'运行中':'已停用')+'</td><td>'+r.total_count+'</td><td>'+(r.last_run_date||'--')+'</td>'
+        +'<td class="red">'+esc(r.last_error||'')+'</td>'
+        +'<td><button class="btn ghost" style="padding:4px 8px" onclick="window.__st('+r.id+','+(on?0:1)+')">'+(on?'停用':'启用')+'</button> '
+        +'<button class="btn ghost" style="padding:4px 8px" onclick="window.__sd('+r.id+')">删除</button></td>';
+    }
+    if(name==='positions'){
+      var open=Number(r.status)===1;
+      var cls=Number(r.unrealized_pnl)>=0?'green':'red';
+      var st=open?'持仓中':(Number(r.status)===2?'已强平':'已平仓');
+      return '<td>'+dt(r.createtime)+'</td><td>'+esc(r.username||r.user_id)+'</td><td>'+(r.side==='short'?'空':'多')+'</td><td>'+fmt(r.leverage,0)+'X</td><td>'+fmt(r.margin,2)+'</td><td>'+fmt(r.open_price,4)+'</td><td>'+fmt(r.mark_price,4)+'</td><td class="'+cls+'">'+(Number(r.unrealized_pnl)>=0?'+':'')+fmt(r.unrealized_pnl,2)+'</td><td class="'+cls+'">'+(Number(r.roe)>=0?'+':'')+fmt(r.roe,2)+'%</td><td>'+fmt(r.liquidation_price,4)+'</td><td>'+(Number(r.tp_price)>0?fmt(r.tp_price,4):'--')+'</td><td>'+(Number(r.sl_price)>0?fmt(r.sl_price,4):'--')+'</td><td>'+st+'</td><td>'+(open?'<button class="btn danger" style="padding:4px 8px" onclick="window.__fc('+r.id+')">强制平仓</button>':'--')+'</td>';
+    }
+    if(name==='liquidations'){
+      return '<td>'+dt(r.createtime)+'</td><td>'+esc(r.username||r.user_id)+'</td><td>'+(r.side==='short'?'空':'多')+'</td><td>'+fmt(r.leverage,0)+'X</td><td>'+fmt(r.open_price,4)+'</td><td>'+fmt(r.close_price,4)+'</td><td>'+fmt(r.qty,4)+'</td><td>'+fmt(r.margin,2)+'</td><td class="red">'+fmt(r.loss,2)+'</td>';
+    }
+    if(name==='splits'){
+      return '<td>'+dt(r.createtime)+'</td><td>'+fmt(r.before_price,4)+'</td><td>'+fmt(r.after_price,4)+'</td><td>1:'+r.ratio+'</td><td>'+fmt(r.before_supply,4)+'</td><td>'+fmt(r.after_supply,4)+'</td><td>'+r.holders+'</td>';
+    }
+    return '';
+  }
+  function renderPager(name,total,page){
+    var el=$(name+'Pager'); if(!el) return;
+    var pages=Math.max(1,Math.ceil(total/state.limit));
+    el.innerHTML='<button class="btn ghost" style="padding:5px 10px" '+(page<=1?'disabled':'')+' onclick="window.__pg(\''+name+'\','+(page-1)+')">上一页</button>'
+      +'<span>'+page+' / '+pages+' · 共 '+total+' 条</span>'
+      +'<button class="btn ghost" style="padding:5px 10px" '+(page>=pages?'disabled':'')+' onclick="window.__pg(\''+name+'\','+(page+1)+')">下一页</button>';
+  }
+  window.__pg=function(name,page){ state.page[name]=page; loadTable(name); };
+  window.__st=function(id,status){
+    request('strategyStatus',{id:id,status:status},'POST').then(function(res){
+      toast(res.message||'操作完成',res.code===1);
+      if(res.code===1) loadTable('strategies');
+    });
+  };
+  window.__sd=function(id){
+    if(!confirm('确认删除该策略？')) return;
+    request('strategyDelete',{id:id},'POST').then(function(res){
+      toast(res.message||'操作完成',res.code===1);
+      if(res.code===1) loadTable('strategies');
+    });
+  };
+  window.__fc=function(id){
+    if(!confirm('确认强制平仓该仓位？将按当前价格结算。')) return;
+    request('forceClose',{id:id},'POST').then(function(res){
+      toast(res.message||'操作完成',res.code===1);
+      if(res.code===1){ loadTable('positions'); loadOverview(); }
+    });
+  };
+
+  function initTabs(){
+    document.querySelectorAll('.tab').forEach(function(el){
+      el.onclick=function(){
+        document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+        el.classList.add('on');
+        document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('on');});
+        var tab=el.getAttribute('data-tab');
+        $('pane-'+tab).classList.add('on');
+        if(tab==='config'){ loadOverview(); }
+        else { loadTable(tab); }
+      };
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded',function(){
+    initTabs();
+    $('saveConfig').onclick=saveConfig;
+    $('reloadConfig').onclick=loadOverview;
+    $('runSettle').onclick=runSettle;
+    $('runSplit').onclick=runSplit;
+    $('runBackfill').onclick=runBackfill;
+    $('copyCron').onclick=function(){
+      var t=$('c_cron_key').textContent;
+      if(!t||t==='--') return;
+      if(navigator.clipboard){ navigator.clipboard.writeText(t).then(function(){toast('已复制',true);}); }
+      else { window.prompt('复制密钥',t); }
+    };
+    request('index').then(function(res){
+      if(gate(res)) return;
+      $('main').classList.remove('hide');
+      loadOverview();
+    }).catch(function(){ toast('网络异常'); });
+  });
+})();
+</script>
+</body>
+</html>

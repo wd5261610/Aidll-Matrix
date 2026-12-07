@@ -1,0 +1,41 @@
+<?php return array(
+    'root' => array(
+        'pretty_version' => 'dev-master',
+        'version' => 'dev-master',
+        'type' => 'project',
+        'install_path' => __DIR__ . '/../../',
+        'aliases' => array(),
+        'reference' => '4c1b08be78eb6ba3d8047fd30e214fcb57f18ac1',
+        'name' => 'workerman/workerman-chat',
+        'dev' => true,
+    ),
+    'versions' => array(
+        'workerman/gateway-worker' => array(
+            'pretty_version' => 'v3.1.0',
+            'version' => '3.1.0.0',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../workerman/gateway-worker',
+            'aliases' => array(),
+            'reference' => '3364be5524f3ac49fa2356377ce4c0151371d063',
+            'dev_requirement' => false,
+        ),
+        'workerman/workerman' => array(
+            'pretty_version' => 'v4.1.11',
+            'version' => '4.1.11.0',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../workerman/workerman',
+            'aliases' => array(),
+            'reference' => '54aaf7f2a161f24f3339a722e0d3224ede466516',
+            'dev_requirement' => false,
+        ),
+        'workerman/workerman-chat' => array(
+            'pretty_version' => 'dev-master',
+            'version' => 'dev-master',
+            'type' => 'project',
+            'install_path' => __DIR__ . '/../../',
+            'aliases' => array(),
+            'reference' => '4c1b08be78eb6ba3d8047fd30e214fcb57f18ac1',
+            'dev_requirement' => false,
+        ),
+    ),
+);

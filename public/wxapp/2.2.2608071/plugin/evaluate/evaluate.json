@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "全部评价",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "u-parse": "/uni_modules/uview-ui/components/u-parse/u-parse",
+    "u-empty": "/uni_modules/uview-ui/components/u-empty/u-empty"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "生成数字人",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "u-icon": "/uni_modules/uview-ui/components/u-icon/u-icon",
+    "goods": "/components/goods/goods",
+    "u-popup": "/uni_modules/uview-ui/components/u-popup/u-popup",
+    "login-modal": "/components/login-modal/login-modal"
+  }
+}

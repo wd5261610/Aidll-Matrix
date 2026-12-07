@@ -1,0 +1,10 @@
+(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["components/merchantTabbar/merchantTabbar"],{"6ef3":function(e,n,t){"use strict";t.d(n,"b",(function(){return u})),t.d(n,"c",(function(){return r})),t.d(n,"a",(function(){return a}));var a={uTabbar:function(){return Promise.all([t.e("common/vendor"),t.e("uni_modules/uview-ui/components/u-tabbar/u-tabbar")]).then(t.bind(null,"1b05"))},uTabbarItem:function(){return Promise.all([t.e("common/vendor"),t.e("uni_modules/uview-ui/components/u-tabbar-item/u-tabbar-item")]).then(t.bind(null,"8cd5"))}},u=function(){var e=this.$createElement;this._self._c},r=[]},7632:function(e,n,t){"use strict";t.r(n);var a=t("6ef3"),u=t("cd71");for(var r in u)["default"].indexOf(r)<0&&function(e){t.d(n,e,(function(){return u[e]}))}(r);t("9570");var i=t("828b"),o=Object(i["a"])(u["default"],a["b"],a["c"],!1,null,"0a78eac2",null,!1,a["a"],void 0);n["default"]=o.exports},9570:function(e,n,t){"use strict";var a=t("b099"),u=t.n(a);u.a},b099:function(e,n,t){},c155:function(e,n,t){"use strict";Object.defineProperty(n,"__esModule",{value:!0}),n.default=void 0;var a={name:"merchantTabbar",props:{tabberIndex:{type:Number,default:0}},methods:{changeTabber:function(e){},handleTabbarClick:function(e){0==e?0!=this.tabberIndex&&this.$util.jump("/pages/order/index",4):1==e?1!=this.tabberIndex&&this.$util.jump("/pages/goods/index",4):2==e?2!=this.tabberIndex&&this.$util.jump("/pages/index/index",4):3==e&&3!=this.tabberIndex&&this.$util.jump("/pages/my/index",4)}}};n.default=a},cd71:function(e,n,t){"use strict";t.r(n);var a=t("c155"),u=t.n(a);for(var r in a)["default"].indexOf(r)<0&&function(e){t.d(n,e,(function(){return a[e]}))}(r);n["default"]=u.a}}]);
+;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
+    'components/merchantTabbar/merchantTabbar-create-component',
+    {
+        'components/merchantTabbar/merchantTabbar-create-component':(function(module, exports, __webpack_require__){
+            __webpack_require__('df3c')['createComponent'](__webpack_require__("7632"))
+        })
+    },
+    [['components/merchantTabbar/merchantTabbar-create-component']]
+]);

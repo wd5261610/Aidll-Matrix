@@ -1,0 +1,17 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "编辑商户",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "u-datetime-picker": "/uni_modules/uview-ui/components/u-datetime-picker/u-datetime-picker",
+    "u-input": "/uni_modules/uview-ui/components/u-input/u-input",
+    "form-layout": "/components/form/FormLayout",
+    "form-item": "/components/form/FormItem",
+    "form-switch-item": "/components/form/FormSwitchItem",
+    "form-region-item": "/components/form/FormRegionItem",
+    "red-button": "/components/form/RedButton",
+    "upload-image": "/components/form/UploadImage",
+    "muti-upload-images": "/components/form/MutiUploadImages",
+    "form-checkbox-item": "/components/form/FormCheckboxItem"
+  }
+}

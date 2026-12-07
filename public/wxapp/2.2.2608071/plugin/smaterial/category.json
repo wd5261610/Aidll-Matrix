@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "素材中心",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "tabbar": "/components/common/tabbar",
+    "sub-category": "/plugin/smaterial/components/SubCategory"
+  }
+}

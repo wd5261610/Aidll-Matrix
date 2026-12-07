@@ -1,0 +1,14 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "AI",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "nav-bar": "/plugin/ai/components/navBar",
+    "u-loading-icon": "/uni_modules/uview-ui/components/u-loading-icon/u-loading-icon",
+    "login-modal": "/components/login-modal/login-modal",
+    "zero-markdown-view": "/plugin/ai/components/zero-markdown-view/components/zero-markdown-view/zero-markdown-view",
+    "input-area": "/plugin/ai/components/InputArea",
+    "top-bar": "/plugin/ai/components/topBar",
+    "history-pop": "/plugin/ai/components/HistoryPop"
+  }
+}

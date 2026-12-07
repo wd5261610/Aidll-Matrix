@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "AI舌诊 专业版",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "goods": "/components/goods/goods",
+    "login-modal": "/components/login-modal/login-modal"
+  }
+}

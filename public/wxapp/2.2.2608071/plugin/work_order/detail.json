@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "工单详情",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "u-avatar": "/uni_modules/uview-ui/components/u-avatar/u-avatar",
+    "u-button": "/uni_modules/uview-ui/components/u-button/u-button",
+    "muti-upload-images": "/components/form/MutiUploadImages",
+    "form-select-item": "/components/form/FormSelectItem"
+  }
+}

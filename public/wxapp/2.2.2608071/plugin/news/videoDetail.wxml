@@ -1,0 +1,1 @@
+<view class="page-body"><block wx:if="{{info.id}}"><block><video style="width:100%;height:100%;" src="{{info.video}}" poster="{{info.thumb}}" autoplay="{{true}}" show-fullscreen-btn="{{true}}"></video></block></block></view>

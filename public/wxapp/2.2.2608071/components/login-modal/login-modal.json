@@ -1,0 +1,11 @@
+{
+  "component": true,
+  "usingComponents": {
+    "login-form": "/components/login-modal/startLogin/login",
+    "weixin-info-login": "/components/login-modal/startLogin/wxInfoLogin",
+    "wxapp-phone-login": "/components/login-modal/startLogin/wxappPhoneLogin",
+    "weixin-info-phone": "/components/login-modal/loginPop/wxInfoPhone",
+    "account-password": "/components/login-modal/loginPop/accountPassword",
+    "phone-code": "/components/login-modal/loginPop/phoneCode"
+  }
+}

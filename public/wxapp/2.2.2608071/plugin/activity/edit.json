@@ -1,0 +1,18 @@
+{
+  "navigationBarTitleText": "添加/编辑活动",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "u-input": "/uni_modules/uview-ui/components/u-input/u-input",
+    "u-button": "/uni_modules/uview-ui/components/u-button/u-button",
+    "u-datetime-picker": "/uni_modules/uview-ui/components/u-datetime-picker/u-datetime-picker",
+    "u-upload": "/uni_modules/uview-ui/components/u-upload/u-upload",
+    "form-layout": "/components/form/FormLayout",
+    "form-item": "/components/form/FormItem",
+    "red-button": "/components/form/RedButton",
+    "muti-upload-images": "/components/form/MutiUploadImages",
+    "muti-upload-videos": "/components/form/MutiUploadVideos",
+    "upload-image": "/components/form/UploadImage",
+    "cropper-and-upload-single-image": "/plugin/activity/components/CropperAndUploadSingleImage",
+    "form-select-item": "/components/form/FormSelectItem"
+  }
+}

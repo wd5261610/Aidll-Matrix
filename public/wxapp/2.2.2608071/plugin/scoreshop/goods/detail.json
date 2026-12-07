@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "商品详情",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "u-parse": "/uni_modules/uview-ui/components/u-parse/u-parse",
+    "login-modal": "/components/login-modal/login-modal",
+    "goods-picker": "/components/goods/goodsPicker"
+  }
+}

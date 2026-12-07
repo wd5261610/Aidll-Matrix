@@ -1,0 +1,10 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "会员卡领取",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "nav-bar": "/components/navBar/navBar",
+    "u-parse": "/uni_modules/uview-ui/components/u-parse/u-parse",
+    "login-modal": "/components/login-modal/login-modal"
+  }
+}

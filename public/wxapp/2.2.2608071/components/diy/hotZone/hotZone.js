@@ -1,0 +1,10 @@
+(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["components/diy/hotZone/hotZone"],{"186d":function(t,n,e){"use strict";e.r(n);var i=e("2e9b"),o=e("a5da");for(var u in o)["default"].indexOf(u)<0&&function(t){e.d(n,t,(function(){return o[t]}))}(u);e("8531"),e("6d12");var c=e("828b"),r=Object(c["a"])(o["default"],i["b"],i["c"],!1,null,"c0280204",null,!1,i["a"],void 0);n["default"]=r.exports},"2e9b":function(t,n,e){"use strict";e.d(n,"b",(function(){return i})),e.d(n,"c",(function(){return o})),e.d(n,"a",(function(){}));var i=function(){var t=this.$createElement;this._self._c},o=[]},"34c7":function(t,n,e){},"6d12":function(t,n,e){"use strict";var i=e("ca60"),o=e.n(i);o.a},"81a6":function(t,n,e){"use strict";(function(t){Object.defineProperty(n,"__esModule",{value:!0}),n.default=void 0;var e={name:"hotZone",props:{options:{type:Object,default:function(){return{name:"hotZone",data:[],style:{pdt:0,pdb:0,pdlr:0,height:200,heightauto:1,radius:0,imgpd:0,bgColor:"#fff",mgt:0,mglr:0}}}}},data:function(){return{screenWidth:0}},beforeMount:function(){this._initScreenWidth()},mounted:function(){},beforeDestroy:function(){},methods:{_initScreenWidth:function(){var n=t.getSystemInfoSync(),e=n.screenWidth-2*this.options.style.mglr-2*this.options.style.pdlr,i=375/n.screenWidth;this.screenWidth=e*i*2},_windowResizeCallback:function(){this._initScreenWidth()},jump:function(t){if("wxapp-contact"==t.url)return!1;this.$util.jump(t)}}};n.default=e}).call(this,e("df3c")["default"])},8531:function(t,n,e){"use strict";var i=e("34c7"),o=e.n(i);o.a},a5da:function(t,n,e){"use strict";e.r(n);var i=e("81a6"),o=e.n(i);for(var u in i)["default"].indexOf(u)<0&&function(t){e.d(n,t,(function(){return i[t]}))}(u);n["default"]=o.a},ca60:function(t,n,e){}}]);
+;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
+    'components/diy/hotZone/hotZone-create-component',
+    {
+        'components/diy/hotZone/hotZone-create-component':(function(module, exports, __webpack_require__){
+            __webpack_require__('df3c')['createComponent'](__webpack_require__("186d"))
+        })
+    },
+    [['components/diy/hotZone/hotZone-create-component']]
+]);

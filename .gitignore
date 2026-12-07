@@ -1,0 +1,57 @@
+# ---------------------------------------------------------------------------
+# Aidll Matrix .gitignore
+# 只忽略运行时、用户数据、备份和本地环境文件；框架与业务源码全部纳入版本库
+# ---------------------------------------------------------------------------
+
+# 运行时
+/runtime/*
+!/runtime/.gitkeep
+
+# 用户上传与生成数据
+/public/uploads/*
+!/public/uploads/.gitkeep
+/public/data/*
+!/public/data/.gitkeep
+/public/contract/
+/public/cert/
+
+# 本地环境与密钥
+.env
+.env.local
+*.pem
+*.key
+*.p12
+*.pfx
+apiclient_*
+.user.ini
+
+# 数据库转储与备份（保留结构文件和框架安装 SQL）
+*.sql
+!database/schema.sql
+!application/admin/command/Install/fastadmin.sql
+!addons/command/install.sql
+*.sql.gz
+*.bak
+*.backup
+/public/*.tar.gz
+/public/public_*.tar.gz
+/public/mobile/*.tar.gz
+/public/wxapp/*.zip
+*.zip
+
+# 日志
+*.log
+*.css.map
+
+# IDE / 系统文件
+.idea/
+.vscode/
+nbproject/
+.DS_Store
+Thumbs.db
+node_modules/
+composer.lock
+
+# 其他
+/public/wxappupload.txt
+/application/config-副本.php

@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "看广告领奖励",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "u-icon": "/uni_modules/uview-ui/components/u-icon/u-icon",
+    "u-empty": "/uni_modules/uview-ui/components/u-empty/u-empty",
+    "u-safe-bottom": "/uni_modules/uview-ui/components/u-safe-bottom/u-safe-bottom",
+    "login-modal": "/components/login-modal/login-modal",
+    "reward-popup": "/plugin1/reward_ad/components/reward-popup"
+  }
+}

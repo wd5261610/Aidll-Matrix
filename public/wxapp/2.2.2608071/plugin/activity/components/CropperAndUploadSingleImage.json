@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "u-popup": "/uni_modules/uview-ui/components/u-popup/u-popup",
+    "okingtz-cropper": "/plugin/activity/components/okingtz-cropper/components/okingtz-cropper/okingtz-cropper"
+  }
+}

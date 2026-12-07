@@ -1,0 +1,120 @@
+<style>
+    .inside-header{
+        /*background-color:#f9fafc!important;*/
+        background-color:transparent!important;
+    }
+    .search,.columns ,.columns-right{
+        display: none!important;
+    }
+    .ml{
+       margin-left:10px!important; 
+    }
+    .mr{
+       margin-right:10px!important; 
+    }
+    .platform{
+        /*background-image:url('/assets/images/platform-bg.jpg?1');*/
+        background-size: cover;
+        width:100%;
+        height:100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 0;
+        padding-top: 20px; 
+    }
+    
+</style> 
+ 
+<div class="platform">
+   
+    <div class="panel panel-default panel-intro" style="margin:0 auto;width:70%;padding-bottom:15px;">
+    {:build_heading()}
+
+    <div class="panel-body">
+        <div id="myTabContent" class="tab-content">
+            <div class="tab-pane fade active in" id="one">
+                <div class="widget-body no-padding">
+                    <div id="toolbar" class="toolbar">
+                        <a href="javascript:;" class="btn btn-lg btn-primary btn-refresh" title="{:__('Refresh')}" ><i class="fa fa-refresh"></i> </a>
+                        <a href="javascript:;" id="btn-renewlog" class="btn btn-lg btn-success btn-popup ml" title="更新日志" data-url="platform/renewlog" >更新日志</a>
+                        {if $version['version'] <= 2161}
+                        <a href="/wxapp/{$version['version_name']}.zip" id="btn-down" class="btn btn-lg btn-success ml" target="_blank">前端代码</a>
+                        {else}
+                        <a href="platform/downloadWxapp" id="btn-down" class="btn btn-lg btn-success ml" target="_blank">前端代码</a>
+                        {/if}
+                        <a href="javascript:;" id="btn-uploadWxapp" class="btn btn-lg btn-success ml" >上传代码</a>
+                        <a href="javascript:;" id="btn-copy-version" data-text="V {$version['version_name']}" class="btn btn-lg btn-info ml">V {$version['version_name']}</a>
+                        {if !empty($expirestime)}
+                        <a href="javascript:;" class="btn btn-lg btn-info ml">到期时间:{$expirestime}</a>
+                        {/if} 
+                        {if $admin.id == 1}
+                        <a href="javascript:;" id="btn-site" class="btn btn-lg btn-success btn-popup ml" title="站点设置" data-url="general/config" >站点设置</a>
+                        {/if}
+                    </div>
+                    <table id="table" class="table table-striped table-bordered table-hover table-nowrap"
+                           data-operate-edit="{:$auth->check('platform/edit')}"
+                           data-operate-del="{:$auth->check('platform/del')}"
+                           width="100%">
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+</div>
+
+<style>
+    .upgrade-popup{
+        width:100vw;
+        height:100vh;
+        position:fixed;
+        top:0;
+        left:0;
+        z-index:999999;
+        display:none;
+    }
+    .upgrade-content{
+        width:100%;
+        height:100%;
+        background-color:rgba(255,255,255,0.8);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        flex-direction: column;
+    }
+    .upgrade-progress{
+        width: 50%;
+        height: 20px;
+        border-radius: 10px;
+        background-color: #E2E2E2;
+    }
+    .upgrade-progress-line{
+        width: 0%;
+        height: 100%;
+        border-radius: 10px;
+        background-color: #18BC9C;
+        text-align: right;
+        box-sizing: border-box;
+        transition: width .2s ease-in-out;
+    }
+    .upgrade-progress-text{
+        color: #fff;
+        font-size: 14px;
+        font-weight: bold;
+        padding: 0 10px;
+    }
+    .upgrade-tips{
+        color: #000;
+        margin-top: 30px;
+    }
+</style>
+<div id="upgradem" class="upgrade-popup">
+    <div class="upgrade-content">
+        <div class="upgrade-progress">
+            <div class="upgrade-progress-line"><span class="upgrade-progress-text">0%</span></div>
+        </div>
+        <div class="upgrade-tips">更新中，请勿关闭浏览器</div>
+    </div>
+</div>

@@ -1,0 +1,10 @@
+(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["components/slides/slides"],{"171b":function(t,e,i){"use strict";i.r(e);var n=i("9dd4"),a=i("7295");for(var u in a)["default"].indexOf(u)<0&&function(t){i.d(e,t,(function(){return a[t]}))}(u);i("5eeb");var r=i("828b"),o=Object(r["a"])(a["default"],n["b"],n["c"],!1,null,null,null,!1,n["a"],void 0);e["default"]=o.exports},"5eeb":function(t,e,i){"use strict";var n=i("6f2a"),a=i.n(n);a.a},"6f2a":function(t,e,i){},7295:function(t,e,i){"use strict";i.r(e);var n=i("d040"),a=i.n(n);for(var u in n)["default"].indexOf(u)<0&&function(t){i.d(e,t,(function(){return n[t]}))}(u);e["default"]=a.a},"9dd4":function(t,e,i){"use strict";i.d(e,"b",(function(){return n})),i.d(e,"c",(function(){return a})),i.d(e,"a",(function(){}));var n=function(){var t=this.$createElement;this._self._c},a=[]},d040:function(t,e,i){"use strict";(function(t){Object.defineProperty(e,"__esModule",{value:!0}),e.default=void 0;var i={name:"slides",props:{list:{type:Array,value:[]},indicatordots:{type:Boolean,value:!1},indicatoractivecolor:{type:String,value:"#000000"},autoplay:{type:Boolean,value:!1},interval:{type:Number,value:5e3},duration:{type:Number,value:500},circular:{type:Boolean,value:!1}},data:function(){return{height:0,imgHeight:[]}},methods:{jump:function(t){this.$util.jump(t)},loadimg:function(e){var i=this,n=e.currentTarget.dataset.index;t.getSystemInfo({success:function(t){i.imgHeight[n]=t.windowWidth/e.detail.width*e.detail.height,0==n&&i.imgHeight[n]&&(i.height=i.imgHeight[n])}})},swiper:function(t){var e=this.imgHeight[t.detail.current];e&&(this.height=e)}}};e.default=i}).call(this,i("df3c")["default"])}}]);
+;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
+    'components/slides/slides-create-component',
+    {
+        'components/slides/slides-create-component':(function(module, exports, __webpack_require__){
+            __webpack_require__('df3c')['createComponent'](__webpack_require__("171b"))
+        })
+    },
+    [['components/slides/slides-create-component']]
+]);

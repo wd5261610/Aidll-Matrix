@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "拼团商品",
+  "usingComponents": {
+    "u-search": "/uni_modules/uview-ui/components/u-search/u-search",
+    "u-icon": "/uni_modules/uview-ui/components/u-icon/u-icon",
+    "u-empty": "/uni_modules/uview-ui/components/u-empty/u-empty",
+    "merchant-tabbar": "/components/merchantTabbar/merchantTabbar"
+  }
+}

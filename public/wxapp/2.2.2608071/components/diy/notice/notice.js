@@ -1,0 +1,10 @@
+(global["webpackJsonp"]=global["webpackJsonp"]||[]).push([["components/diy/notice/notice"],{"11be":function(n,t,e){"use strict";e.d(t,"b",(function(){return u})),e.d(t,"c",(function(){return i})),e.d(t,"a",(function(){return o}));var o={uNoticeBar:function(){return Promise.all([e.e("common/vendor"),e.e("uni_modules/uview-ui/components/u-notice-bar/u-notice-bar")]).then(e.bind(null,"38b4"))}},u=function(){var n=this.$createElement;this._self._c},i=[]},"880b":function(n,t,e){"use strict";e.r(t);var o=e("e0bf"),u=e.n(o);for(var i in o)["default"].indexOf(i)<0&&function(n){e.d(t,n,(function(){return o[n]}))}(i);t["default"]=u.a},e0bf:function(n,t,e){"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.default=void 0;var o={props:{options:{type:Object,default:function(){return{name:"notice",data:{row:{content:"这是一个通知公告！！！",link:{url:"",name:""}},column:["这是第一个通知公告！！！","这是第二个通知公告！！！","这是第三个通知公告！！！"],column_links:[{url:"",name:""},{url:"",name:""},{url:"",name:""}]},style:{bgColor:"#fdf6ec",color:"#f9ae3d",pdt:0,pdb:0,pdlr:0,mgt:0,mglr:0,direction:"row",step:"0",speed:80,fontSize:14,duration:2e3}}}}},name:"notice",data:function(){return{}},methods:{onNotice:function(n){"column"==this.options.style.direction?this.jump(this.options.data.column_links[n]):this.jump(this.options.data.row.link)},jump:function(n){if("wxapp-contact"==n.url)return!1;this.$util.jump(n)}}};t.default=o},e7ae:function(n,t,e){"use strict";e.r(t);var o=e("11be"),u=e("880b");for(var i in u)["default"].indexOf(i)<0&&function(n){e.d(t,n,(function(){return u[n]}))}(i);var r=e("828b"),c=Object(r["a"])(u["default"],o["b"],o["c"],!1,null,null,null,!1,o["a"],void 0);t["default"]=c.exports}}]);
+;(global["webpackJsonp"] = global["webpackJsonp"] || []).push([
+    'components/diy/notice/notice-create-component',
+    {
+        'components/diy/notice/notice-create-component':(function(module, exports, __webpack_require__){
+            __webpack_require__('df3c')['createComponent'](__webpack_require__("e7ae"))
+        })
+    },
+    [['components/diy/notice/notice-create-component']]
+]);

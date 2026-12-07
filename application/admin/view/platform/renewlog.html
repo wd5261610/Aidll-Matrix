@@ -1,0 +1,38 @@
+<style>
+    .log{
+        padding: 15px;
+        width: 100%;
+        background-color: #f2f2f2;
+    }
+    .log div{
+        box-sizing: border-box;
+    }
+    .log-it{
+        width: 100%;
+        height: auto;
+        padding: 15px;
+        background-color: #fff;
+        margin-bottom: 15px;
+    }
+    .log-ti{
+        font-size: 20px;
+        font-weight: bold;
+    }
+    .log-time{
+        font-size: 14px;
+        padding-bottom: 5px;
+        color:#999;
+    }
+    .log-it:last-child{
+        margin-bottom: 0;
+    }
+</style>
+<div class="log">
+    {foreach $list as $key => $item}
+    <div class="log-it">
+        <div class="log-ti">版本号：{$item.version_name}</div>
+        <div class="log-time">更新时间：{$item.createtime}</div>
+        <div class="log-content">{$item.content}</div>
+    </div>
+    {/foreach}
+</div>

@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "总业绩",
+  "usingComponents": {
+    "u-tabs": "/uni_modules/uview-ui/components/u-tabs/u-tabs",
+    "u-safe-bottom": "/uni_modules/uview-ui/components/u-safe-bottom/u-safe-bottom",
+    "u-empty": "/uni_modules/uview-ui/components/u-empty/u-empty"
+  }
+}

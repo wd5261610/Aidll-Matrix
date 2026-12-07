@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "舌诊报告",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "u-icon": "/uni_modules/uview-ui/components/u-icon/u-icon",
+    "u-transition": "/uni_modules/uview-ui/components/u-transition/u-transition"
+  }
+}

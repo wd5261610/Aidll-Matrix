@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "支付",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "u-parse": "/uni_modules/uview-ui/components/u-parse/u-parse",
+    "sanshui-payment-password": "/components/sanshui-payment-password/sanshui-payment-password",
+    "u-popup": "/uni_modules/uview-ui/components/u-popup/u-popup",
+    "u-input": "/uni_modules/uview-ui/components/u-input/u-input",
+    "upload-image": "/components/form/UploadImage"
+  }
+}

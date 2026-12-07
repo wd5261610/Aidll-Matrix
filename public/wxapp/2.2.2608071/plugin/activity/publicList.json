@@ -1,0 +1,12 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "nav-bar": "/components/navBar/navBar",
+    "u-line-progress": "/uni_modules/uview-ui/components/u-line-progress/u-line-progress",
+    "u-empty": "/uni_modules/uview-ui/components/u-empty/u-empty",
+    "login-modal": "/components/login-modal/login-modal",
+    "tabbar": "/components/common/tabbar"
+  }
+}

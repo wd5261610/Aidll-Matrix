@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "创建工单",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "u-steps": "/uni_modules/uview-ui/components/u-steps/u-steps",
+    "u-steps-item": "/uni_modules/uview-ui/components/u-steps-item/u-steps-item",
+    "u-icon": "/uni_modules/uview-ui/components/u-icon/u-icon",
+    "create-form": "/plugin/work_order/components/createForm"
+  }
+}

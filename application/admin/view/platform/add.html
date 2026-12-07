@@ -1,0 +1,346 @@
+<form id="add-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+    <div class="panel-heading">
+        <ul class="nav nav-tabs">
+            <li class="active"><a href="#base" data-toggle="tab">基础配置</a></li>
+            <li><a href="#wxapp" data-toggle="tab">小程序配置</a></li>
+            <li><a href="#gzh" data-toggle="tab">公众号配置</a></li>
+            <li><a href="#service_provider" data-toggle="tab">服务商支付</a></li>
+            <li><a href="#zfb" data-toggle="tab">支付宝支付</a></li>
+            <li><a href="#wap_pay" data-toggle="tab">微信H5支付</a></li>
+        </ul>
+    </div>
+    <div class="panel-body">
+        <div id="myTabContent" class="tab-content">
+            <div class="tab-pane fade active in" id="base">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('Name')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-name" data-rule="required" class="form-control" name="row[name]" type="text">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('Type')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                                    
+                        <select  id="c-type" data-rule="required" class="form-control selectpicker" multiple="" name="row[type][]">
+                            {foreach name="typeList" item="vo"}
+                                <option value="{$key}" {in name="key" value=""}selected{/in}>{$vo}</option>
+                            {/foreach}
+                        </select>
+            
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('Status')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        
+                        <div class="radio">
+                        {foreach name="statusList" item="vo"}
+                        <label for="row[status]-{$key}"><input id="row[status]-{$key}" name="row[status]" type="radio" value="{$key}" {in name="key" value="1"}checked{/in} /> {$vo}</label> 
+                        {/foreach}
+                        </div>
+            
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="wxapp">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('Wxapp_appid')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-wxapp_AppId" class="form-control" name="row[wxapp_AppId]" type="text">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('Wxapp_appsecret')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-wxapp_AppSecret" class="form-control" name="row[wxapp_AppSecret]" type="text">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('Wxapp_mch_id')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-wxapp_mch_id" class="form-control" name="row[wxapp_mch_id]" type="text" value="">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('商户号支付秘钥')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-wxapp_paykey" class="form-control" name="row[wxapp_paykey]" type="text">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('支付证书apiclient_cert.pem')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <div class="input-group">
+                            <input id="c-wxapp_cert" class="form-control" size="50" name="row[wxapp_cert]" type="text">
+                            <div class="input-group-addon no-border no-padding">
+                                <span><button type="button" id="faupload-wxapp_cert" class="btn btn-danger faupload" data-input-id="c-wxapp_cert" data-multiple="false" data-preview-id="p-wxapp_cert"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                                <span><button type="button" id="fachoose-wxapp_cert" class="btn btn-primary fachoose" data-input-id="c-wxapp_cert" data-multiple="false"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                            </div>
+                            <span class="msg-box n-right" for="c-wxapp_cert"></span>
+                        </div>
+                        <ul class="row list-inline faupload-preview" id="p-wxapp_cert"></ul>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('支付秘钥apiclient_key.pem')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <div class="input-group">
+                            <input id="c-wxapp_certkey" class="form-control" size="50" name="row[wxapp_certkey]" type="text">
+                            <div class="input-group-addon no-border no-padding">
+                                <span><button type="button" id="faupload-wxapp_certkey" class="btn btn-danger faupload" data-input-id="c-wxapp_certkey" data-multiple="false" data-preview-id="p-wxapp_certkey"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                                <span><button type="button" id="fachoose-wxapp_certkey" class="btn btn-primary fachoose" data-input-id="c-wxapp_certkey" data-multiple="false"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                            </div>
+                            <span class="msg-box n-right" for="c-wxapp_certkey"></span>
+                        </div>
+                        <ul class="row list-inline faupload-preview" id="p-wxapp_certkey"></ul>
+                        <div style="color:#f55;font-size:12px;padding-top:10px;">
+                            提示：公众号和小程序并行时，可配置同一个微信商户号
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('小程序代码上传密钥')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <div class="input-group">
+                            <input id="c-wxapp_upload_privateKey" class="form-control" size="50" name="row[wxapp_upload_privateKey]" type="text">
+                            <div class="input-group-addon no-border no-padding">
+                                <span><button type="button" id="faupload-wxapp_upload_privateKey" class="btn btn-danger faupload" data-input-id="c-wxapp_upload_privateKey" data-multiple="false" data-preview-id="p-wxapp_upload_privateKey"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                                <span><button type="button" id="fachoose-wxapp_upload_privateKey" class="btn btn-primary fachoose" data-input-id="c-wxapp_upload_privateKey" data-multiple="false"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                            </div>
+                            <span class="msg-box n-right" for="c-wxapp_upload_privateKey"></span>
+                        </div>
+                        <ul class="row list-inline faupload-preview" id="p-wxapp_upload_privateKey"></ul>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="gzh">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('Appid')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-AppId" class="form-control" name="row[AppId]" type="text">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('Appsecret')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-AppSecret" class="form-control" name="row[AppSecret]" type="text">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('公众号商户号')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-mch_id" class="form-control" name="row[mch_id]" type="text" value="">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('商户号支付秘钥')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-paykey" class="form-control" name="row[paykey]" type="text" value="">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('支付证书apiclient_cert.pem')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <div class="input-group">
+                            <input id="c-cert" class="form-control" size="50" name="row[cert]" type="text" value="">
+                            <div class="input-group-addon no-border no-padding">
+                                <span><button type="button" id="faupload-cert" class="btn btn-danger faupload" data-input-id="c-cert" data-multiple="false" data-preview-id="p-cert"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                                <span><button type="button" id="fachoose-cert" class="btn btn-primary fachoose" data-input-id="c-cert" data-multiple="false"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                            </div>
+                            <span class="msg-box n-right" for="c-cert"></span>
+                        </div>
+                        <ul class="row list-inline faupload-preview" id="p-cert"></ul>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('支付秘钥apiclient_key.pem')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <div class="input-group">
+                            <input id="c-certkey" class="form-control" size="50" name="row[certkey]" type="text" value="">
+                            <div class="input-group-addon no-border no-padding">
+                                <span><button type="button" id="faupload-certkey" class="btn btn-danger faupload" data-input-id="c-certkey" data-multiple="false" data-preview-id="p-certkey"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                                <span><button type="button" id="fachoose-certkey" class="btn btn-primary fachoose" data-input-id="c-certkey" data-multiple="false"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                            </div>
+                            <span class="msg-box n-right" for="c-certkey"></span>
+                        </div>
+                        <ul class="row list-inline faupload-preview" id="p-certkey"></ul>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="service_provider">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('服务商支付')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        {:build_radios('row[service_provider_status]', ['1'=>__('开启'), '0'=>__('关闭')], 0)}
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('服务商APPID')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-service_provider_appid" class="form-control" name="row[service_provider_appid]" type="text" value="">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('服务商商户号')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-service_provider_mchid" class="form-control" name="row[service_provider_mchid]" type="text" value="">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('服务商支付秘钥')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-service_provider_paykey" class="form-control" name="row[service_provider_paykey]" type="text" value="">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('支付证书apiclient_cert.pem')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <div class="input-group">
+                            <input id="c-service_provider_cert" class="form-control" size="50" name="row[service_provider_cert]" type="text" value="">
+                            <div class="input-group-addon no-border no-padding">
+                                <span><button type="button" id="faupload-service_provider_cert" class="btn btn-danger faupload" data-input-id="c-service_provider_cert" data-multiple="false" data-preview-id="p-service_provider_cert"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                                <span><button type="button" id="fachoose-service_provider_cert" class="btn btn-primary fachoose" data-input-id="c-service_provider_cert" data-multiple="false"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                            </div>
+                            <span class="msg-box n-right" for="c-service_provider_cert"></span>
+                        </div>
+                        <ul class="row list-inline faupload-preview" id="p-service_provider_cert"></ul>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('支付秘钥apiclient_key.pem')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <div class="input-group">
+                            <input id="c-service_provider_certkey" class="form-control" size="50" name="row[service_provider_certkey]" type="text" value="">
+                            <div class="input-group-addon no-border no-padding">
+                                <span><button type="button" id="faupload-service_provider_certkey" class="btn btn-danger faupload" data-input-id="c-service_provider_certkey" data-multiple="false" data-preview-id="p-service_provider_certkey"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                                <span><button type="button" id="fachoose-service_provider_certkey" class="btn btn-primary fachoose" data-input-id="c-service_provider_certkey" data-multiple="false"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                            </div>
+                            <span class="msg-box n-right" for="c-service_provider_certkey"></span>
+                        </div>
+                        <ul class="row list-inline faupload-preview" id="p-service_provider_certkey"></ul>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="zfb">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('支付宝应用ID')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-zfb_appid" class="form-control" name="row[zfb_appid]" type="text" value="">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('支付宝应用私钥')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-zfb_privateKey" class="form-control" name="row[zfb_privateKey]" type="text" value="">
+                    </div>
+                </div>
+                <div class="form-group hide">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('支付宝应用证书')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <div class="input-group">
+                            <input id="c-zfb_app_cert" class="form-control" size="50" name="row[zfb_app_cert]" type="text" value="">
+                            <div class="input-group-addon no-border no-padding">
+                                <span><button type="button" id="faupload-zfb_app_cert" class="btn btn-danger faupload" data-input-id="c-zfb_app_cert" data-multiple="false" data-preview-id="p-zfb_app_cert"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                                <span><button type="button" id="fachoose-zfb_app_cert" class="btn btn-primary fachoose" data-input-id="c-zfb_app_cert" data-multiple="false"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                            </div>
+                            <span class="msg-box n-right" for="c-zfb_app_cert"></span>
+                        </div>
+                        <ul class="row list-inline faupload-preview" id="p-zfb_app_cert"></ul>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('支付宝公钥证书')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <div class="input-group">
+                            <input id="c-zfb_publickey_cert" class="form-control" size="50" name="row[zfb_publickey_cert]" type="text" value="">
+                            <div class="input-group-addon no-border no-padding">
+                                <span><button type="button" id="faupload-zfb_publickey_cert" class="btn btn-danger faupload" data-input-id="c-zfb_publickey_cert" data-multiple="false" data-preview-id="p-zfb_publickey_cert"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                                <span><button type="button" id="fachoose-zfb_publickey_cert" class="btn btn-primary fachoose" data-input-id="c-zfb_publickey_cert" data-multiple="false"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                            </div>
+                            <span class="msg-box n-right" for="c-zfb_publickey_cert"></span>
+                        </div>
+                        <ul class="row list-inline faupload-preview" id="p-zfb_publickey_cert"></ul>
+                    </div>
+                </div>
+                <div class="form-group hide">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('支付宝根证书')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <div class="input-group">
+                            <input id="c-zfb_root_cert" class="form-control" size="50" name="row[zfb_root_cert]" type="text" value="">
+                            <div class="input-group-addon no-border no-padding">
+                                <span><button type="button" id="faupload-zfb_root_cert" class="btn btn-danger faupload" data-input-id="c-zfb_root_cert" data-multiple="false" data-preview-id="p-zfb_root_cert"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                                <span><button type="button" id="fachoose-zfb_root_cert" class="btn btn-primary fachoose" data-input-id="c-zfb_root_cert" data-multiple="false"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                            </div>
+                            <span class="msg-box n-right" for="c-zfb_root_cert"></span>
+                        </div>
+                        <ul class="row list-inline faupload-preview" id="p-zfb_root_cert"></ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-pane fade" id="wap_pay">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">AppId:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-wap_AppId" class="form-control" name="row[wap_AppId]" type="text" value="">
+                    </div>
+                </div>
+                <div class="form-group hide">
+                    <label class="control-label col-xs-12 col-sm-3">AppSecret:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-wap_AppSecret" class="form-control" name="row[wap_AppSecret]" type="text" value="">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">商户号:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-wap_mch_id" class="form-control" name="row[wap_mch_id]" type="text" value="">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('支付秘钥')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input id="c-wap_paykey" class="form-control" name="row[wap_paykey]" type="text" value="">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('支付证书apiclient_cert.pem')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <div class="input-group">
+                            <input id="c-wap_cert" class="form-control" size="50" name="row[wap_cert]" type="text" value="">
+                            <div class="input-group-addon no-border no-padding">
+                                <span><button type="button" id="faupload-wap_cert" class="btn btn-danger faupload" data-input-id="c-wap_cert" data-multiple="false" data-preview-id="p-wap_cert"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                                <span><button type="button" id="fachoose-wap_cert" class="btn btn-primary fachoose" data-input-id="c-wap_cert" data-multiple="false"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                            </div>
+                            <span class="msg-box n-right" for="c-wap_cert"></span>
+                        </div>
+                        <ul class="row list-inline faupload-preview" id="p-wap_cert"></ul>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-3">{:__('支付秘钥apiclient_key.pem')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <div class="input-group">
+                            <input id="c-wap_certkey" class="form-control" size="50" name="row[wap_certkey]" type="text" value="">
+                            <div class="input-group-addon no-border no-padding">
+                                <span><button type="button" id="faupload-wap_certkey" class="btn btn-danger faupload" data-input-id="c-wap_certkey" data-multiple="false" data-preview-id="p-wap_certkey"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                                <span><button type="button" id="fachoose-wap_certkey" class="btn btn-primary fachoose" data-input-id="c-wap_certkey" data-multiple="false"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                            </div>
+                            <span class="msg-box n-right" for="c-wap_certkey"></span>
+                        </div>
+                        <ul class="row list-inline faupload-preview" id="p-wap_certkey"></ul>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-3"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-primary btn-embossed disabled">{:__('OK')}</button>
+        </div>
+    </div>
+</form>

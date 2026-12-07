@@ -1,0 +1,15 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "首页",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "u-popup": "/uni_modules/uview-ui/components/u-popup/u-popup",
+    "u-icon": "/uni_modules/uview-ui/components/u-icon/u-icon",
+    "u-empty": "/uni_modules/uview-ui/components/u-empty/u-empty",
+    "wx-withdrawl": "/components/WxWithdrawl/WxWithdrawl",
+    "notice-dialog": "/components/common/noticeDialog",
+    "udialog": "/components/common/udialog",
+    "diypage": "/pages/diypage/index",
+    "weixin-withdrawl": "/components/WxWithdrawl/WxWithdrawl"
+  }
+}

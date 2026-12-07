@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "编辑分类",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "form-layout": "/components/form/FormLayout",
+    "form-item": "/components/form/FormItem",
+    "red-button": "/components/form/RedButton",
+    "form-select-item": "/components/form/FormSelectItem"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "拼团列表",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "u-empty": "/uni_modules/uview-ui/components/u-empty/u-empty",
+    "login-modal": "/components/login-modal/login-modal",
+    "tabbar": "/components/common/tabbar"
+  }
+}

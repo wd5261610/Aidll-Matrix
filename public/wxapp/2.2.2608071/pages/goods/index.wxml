@@ -1,0 +1,1 @@
+<view class="padding-lr-sm"><page-goods vue-id="214f12d4-1" list="{{list}}" bind:__l="__l"></page-goods></view>

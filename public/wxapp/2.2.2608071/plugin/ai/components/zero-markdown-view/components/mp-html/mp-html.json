@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "node": "/plugin/ai/components/zero-markdown-view/components/mp-html/node/node"
+  }
+}

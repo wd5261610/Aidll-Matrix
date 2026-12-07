@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "分类管理",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "search": "/components/search/search",
+    "u-skeleton": "/uni_modules/uview-ui/components/u-skeleton/u-skeleton",
+    "goods": "/components/goods/goods",
+    "login-modal": "/components/login-modal/login-modal",
+    "tabbar": "/components/common/tabbar"
+  }
+}

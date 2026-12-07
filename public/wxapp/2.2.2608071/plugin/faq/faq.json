@@ -1,0 +1,8 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "常见问题",
+  "usingComponents": {
+    "nav-bar": "/components/navBar/navBar",
+    "u-empty": "/uni_modules/uview-ui/components/u-empty/u-empty"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "navigationBarTitleText": "商品管理",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "u-alert": "/uni_modules/uview-ui/components/u-alert/u-alert",
+    "u-input": "/uni_modules/uview-ui/components/u-input/u-input",
+    "u-button": "/uni_modules/uview-ui/components/u-button/u-button",
+    "u-form": "/uni_modules/uview-ui/components/u-form/u-form",
+    "u-form-item": "/uni_modules/uview-ui/components/u-form-item/u-form-item",
+    "form-layout": "/components/form/FormLayout",
+    "form-item": "/components/form/FormItem",
+    "red-button": "/components/form/RedButton",
+    "form-select-item": "/components/form/FormSelectItem",
+    "muti-upload-images": "/components/form/MutiUploadImages",
+    "muti-upload-videos": "/components/form/MutiUploadVideos",
+    "upload-image": "/components/form/UploadImage",
+    "form-switch-item": "/components/form/FormSwitchItem",
+    "form-checkbox-item": "/components/form/FormCheckboxItem"
+  }
+}

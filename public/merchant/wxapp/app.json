@@ -1,0 +1,76 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/auth/login",
+    "pages/my/index",
+    "pages/my/post",
+    "pages/goods/index",
+    "pages/goods/category",
+    "pages/goods/postCate",
+    "pages/goods/postGoods",
+    "pages/order/index",
+    "pages/order/detail",
+    "pages/verification/index",
+    "pages/withdrawal/list",
+    "pages/withdrawal/submit",
+    "pages/order/refund",
+    "pages/order/delivery",
+    "pages/pintuan/goods",
+    "pages/pintuan/post",
+    "pages/pintuan/order"
+  ],
+  "subPackages": [],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "tabBar": {
+    "color": "#898989",
+    "selectedColor": "#e10e0e",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/order/index",
+        "text": "订单",
+        "iconPath": "static/tabbar/order.png",
+        "selectedIconPath": "static/tabbar/order-on.png"
+      },
+      {
+        "pagePath": "pages/goods/index",
+        "text": "商品",
+        "iconPath": "static/tabbar/goods.png",
+        "selectedIconPath": "static/tabbar/goods-on.png"
+      },
+      {
+        "pagePath": "pages/index/index",
+        "text": "店铺",
+        "iconPath": "static/tabbar/home.png",
+        "selectedIconPath": "static/tabbar/home-on.png"
+      },
+      {
+        "pagePath": "pages/my/index",
+        "text": "我的",
+        "iconPath": "static/tabbar/user.png",
+        "selectedIconPath": "static/tabbar/user-on.png"
+      }
+    ]
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于小程序位置接口的效果展示"
+    },
+    "scope.address": {
+      "desc": "需要获取您的收货地址以完成订单"
+    }
+  },
+  "requiredPrivateInfos": [
+    "chooseLocation",
+    "getLocation",
+    "chooseAddress"
+  ],
+  "usingComponents": {}
+}
