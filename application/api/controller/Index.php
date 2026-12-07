@@ -72,7 +72,6 @@ class Index extends Base
 
         // $result = \app\common\model\bbfxshop\Sabonus::setSabonusCommission(true);
 
-        // $result = stripUrlDomain('https://img.zangxinkeji.com/uploads/20260803/16b97c81c6cfd246e662310cd6bb9af2ieZarb6fDoYKMq1H.pfx');
 
         echo "<pre>";
         print_r($result);die;

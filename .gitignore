@@ -55,3 +55,12 @@ composer.lock
 # 其他
 /public/wxappupload.txt
 /application/config-副本.php
+
+# 生产调试、临时与可疑文件
+/public/bb111.txt
+/public/pay555.txt
+/public/pay_err1.txt
+/public/td111.txt
+/public/clip-*.php
+/public/clip-*.html
+/public/ymgate.php

@@ -182,7 +182,7 @@ protected static $signkey="\x39\x71\x32\x30\x2D\x6A\x61\x70\x66\x77\x71\x39\x66\
                 $plugin['icon'] = preg_replace('#^https?://[^/]+/#i', $scheme . '://' . $host . '/', $plugin['icon']);
             }
             if (!empty($plugin['pay_desc'])) {
-                $plugin['pay_desc'] = preg_replace('#https?://(?:www\.)?zangxinkeji\.com#i', $scheme . '://' . $host, $plugin['pay_desc']);
+                $plugin['pay_desc'] = preg_replace('#https?://(?:www\.)?[^/\s]+#i', $scheme . '://' . $host, $plugin['pay_desc']);
             }
         }
         unset($plugin);
