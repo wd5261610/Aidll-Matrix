@@ -60,7 +60,7 @@ redis
 
 ```bash
 cd /www/wwwroot
-git clone <你的仓库地址>
+git clone https://github.com/wd5261610/Aidll-Matrix.git
 cd Aidll-Matrix
 ```
 

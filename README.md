@@ -10,6 +10,8 @@
 ![MySQL](https://img.shields.io/badge/MySQL-5.7%2B-4479a1)
 ![License](https://img.shields.io/badge/License-Apache--2.0-blue)
 
+**GitHub 仓库**：<https://github.com/wd5261610/Aidll-Matrix>
+
 ---
 
 ## 1. 项目简介
@@ -342,7 +344,7 @@ Aidll-Matrix/
 ### 7.2 获取代码
 
 ```bash
-git clone <你的仓库地址>
+git clone https://github.com/wd5261610/Aidll-Matrix.git
 cd Aidll-Matrix
 ```
 
