@@ -12,6 +12,8 @@
 
 **GitHub 仓库**：<https://github.com/wd5261610/Aidll-Matrix>
 
+**语言**：简体中文 | [English](README_EN.md)
+
 ---
 
 ## 1. 项目简介
@@ -326,7 +328,8 @@ Aidll-Matrix/
 ├── .env.sample                  # 环境变量样例
 ├── composer.json
 ├── LICENSE
-└── README.md
+├── README.md
+└── README_EN.md                 # 英文说明
 ```
 
 ---
