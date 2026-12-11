@@ -1,8 +1,8 @@
 # Aidll Matrix
 
-> **Aidll 聚合平台** · 基于 FastAdmin / ThinkPHP 5.0 的多插件业务系统源码。
+> **Aidll Aggregation Platform** · Multi-plugin business source code built on FastAdmin / ThinkPHP 5.0.
 >
-> 商城、分销、排队、云仓、拼团、抽奖、任务、门店、商户、内容、数字人、交易所等模块统一在一个后台与一套用户体系下运行。
+> Mall, distribution, queue-reward, cloud warehouse, group buying, lottery, task, store, merchant, content, digital human and exchange modules all run on one admin panel and one unified user system.
 
 ![PHP](https://img.shields.io/badge/PHP-7.2%2B-777bb4)
 ![ThinkPHP](https://img.shields.io/badge/ThinkPHP-5.0.25-1f9d55)
@@ -10,273 +10,274 @@
 ![MySQL](https://img.shields.io/badge/MySQL-5.7%2B-4479a1)
 ![License](https://img.shields.io/badge/License-Apache--2.0-blue)
 
-**GitHub 仓库**：<https://github.com/wd5261610/Aidll-Matrix>
+**GitHub repository**: <https://github.com/wd5261610/Aidll-Matrix>
 
-**语言**：简体中文 | [English](README_EN.md)
-
----
-
-## 1. 项目简介
-
-**Aidll Matrix** 是一套生产环境使用的完整业务代码集合。项目以 FastAdmin 为后台基础框架，采用 ThinkPHP 5.0 多模块结构，包含大量 `bbfxshop` 业务插件，覆盖电商、社交裂变、线下门店、内容运营和数字资产交易等场景。
-
-项目以 FastAdmin 为后台基础框架，采用 ThinkPHP 5.0 多模块结构，包含 100+ 个可独立启用的 `bbfxshop` 业务插件，主要覆盖：
-
-- **商城与订单**：商品、分类、评价、卡密、订单、售后、物流、电子面单、打印；
-- **分销与奖励**：链动 2+1/3+1、双轨、321、级差、平级、分红、排队、复购、云仓、资金池；
-- **营销与活动**：积分商城、优惠券、拼团、砍价、限时特价、抽奖、签到、排行榜、礼品；
-- **内容与 AI**：文章视频、短视频、评论、分享素材、AI 问答、AI 数字人、AI 舌诊；
-- **多商户与门店**：多商户、商户商品、商户提现、门店、经销商、核销；
-- **资金与支付**：充值、提现、财务明细、支付配置、分渠支付路由、资金池；
-- **数字资产交易所**：现货、四种支付渠道、量化定投、杠杆、止盈止损、强制平仓、K 线指标。
-
-交易所只是其中一个模块，完整的 100+ 插件清单与功能说明见 [插件与业务模块清单](docs/PLUGINS.md)。
-
-> **说明**：本仓库是**脱敏后的源码快照**，用于代码归档、二次开发和部署参考。仓库不包含生产用户数据、上传文件、支付证书、数据库业务数据和运行时缓存。
+**Languages**: English | [简体中文](README_zh-CN.md)
 
 ---
 
-## 2. 仓库范围与脱敏说明
+## 1. Project Overview
 
-为了避免泄露用户隐私和生产密钥，本仓库**不包含**以下内容：
+**Aidll Matrix** is a complete, production-grade business codebase. It uses FastAdmin as the admin foundation and ThinkPHP 5.0's multi-module structure, and ships more than 100 independently enableable `bbfxshop` business plugins covering e-commerce, social fission, offline stores, content operations and digital-asset trading.
 
-| 已排除内容 | 原因 |
+The project is built on FastAdmin as the admin framework with a ThinkPHP 5.0 multi-module layout. It contains 100+ independently enableable `bbfxshop` plugins, mainly covering:
+
+- **Mall and orders**: products, categories, reviews, card keys, orders, after-sales, logistics, e-waybills, printing;
+- **Distribution and rewards**: chain 2+1 / 3+1, dual-track, 321, differential, same-level, dividend, queue, repurchase, cloud warehouse, capital pool;
+- **Marketing and campaigns**: points mall, coupons, group buying, bargaining, flash sales, lottery, check-in, leaderboards, gifts;
+- **Content and AI**: articles and videos, short videos, comments, share assets, AI Q&A, AI digital human, AI tongue diagnosis;
+- **Multi-merchant and stores**: multi-merchant, merchant products, merchant withdrawals, stores, distributors, redemption;
+- **Funds and payments**: recharge, withdrawal, financial statements, payment configuration, channel payment routing, capital pool;
+- **Digital-asset exchange**: spot trading, four payment channels, quantitative DCA, leverage, take-profit/stop-loss, forced liquidation, K-line indicators.
+
+The exchange is only one module. For the complete catalog of 100+ plugins and their capabilities, see [Plugin & Business Module Catalog](docs/PLUGINS.md).
+
+> **Note**: This repository is a **sanitized source snapshot** intended for code archiving, secondary development and deployment reference. It contains no production user data, uploaded files, payment certificates, database business data or runtime caches.
+
+---
+
+## 2. Repository Scope and Sanitization
+
+To avoid leaking user privacy and production secrets, this repository **excludes** the following:
+
+| Excluded content | Reason |
 | --- | --- |
-| `public/uploads/` | 用户上传的图片、视频、附件等 |
-| `public/data/` | 用户头像、二维码等生成数据 |
-| `public/contract/` | 用户签署的合同文件 |
-| `public/cert/` | 支付证书、私钥等敏感文件 |
-| `runtime/` | 框架运行时缓存、日志、编译文件 |
-| 生产数据库数据 | 用户、订单、资金、钱包等业务数据 |
-| `public/*.sql` | 生产数据库转储 |
-| `extend/miniprogram-ci/` | 体积较大的第三方小程序 CI 依赖 |
-| `public/wxapp/` 历史版本 | 仅保留最新小程序源码 `2.2.2608071` |
-| `application/config-副本.php` | 重复配置且含密钥 |
-| `public/ymgate.php` | 支付网关代理文件，含硬编码凭据 |
-| `public/pay*.txt`、`public/bb*.txt`、`public/td*.txt` | 支付/调试临时文件，可能含订单与 IP |
-| `public/clip-*.php`、`public/clip-*.html` | 来路不明的跳转/iframe 文件 |
+| `public/uploads/` | User-uploaded images, videos and attachments |
+| `public/data/` | Generated data such as avatars and QR codes |
+| `public/contract/` | Contracts signed by users |
+| `public/cert/` | Payment certificates and private keys |
+| `runtime/` | Framework runtime caches, logs and compiled files |
+| Production database data | Users, orders, funds, wallets and other business data |
+| `public/*.sql` | Production database dumps |
+| `extend/miniprogram-ci/` | Large third-party mini-program CI dependency |
+| Historical versions of `public/wxapp/` | Only the latest mini-program source `2.2.2608071` is kept |
+| `application/config-副本.php` | Duplicate configuration containing secrets |
+| `public/ymgate.php` | Payment gateway proxy with hard-coded credentials |
+| `public/pay*.txt`, `public/bb*.txt`, `public/td*.txt` | Temporary payment/debug files that may contain orders and IPs |
+| `public/clip-*.php`, `public/clip-*.html` | Unknown redirect/iframe files |
 
-仓库中的关键配置已替换为占位符：
+Key configuration values in the repository have been replaced with placeholders:
 
-- `application/database.php`：数据库密码默认值为空，通过 `.env` 注入；
-- `application/config.php`：Token 加密 Key 改为 `CHANGE_ME_TOKEN_KEY`；
-- `.env.sample`：提供完整的环境变量样例；
-- 生产域名、账号、支付网关口令已移除或替换为 `your-domain.com` 等占位符。
+- `application/database.php`: the database password defaults to empty and is injected via `.env`;
+- `application/config.php`: the token encryption key is replaced with `CHANGE_ME_TOKEN_KEY`;
+- `.env.sample`: provides a complete set of environment variable samples;
+- Production domains, accounts and payment gateway credentials have been removed or replaced with placeholders such as `your-domain.com`.
 
-> **重要**：本仓库是公开仓库。部署前必须修改数据库密码、Token Key、后台管理员密码、支付渠道密钥，并确认没有把生产 `.env` 提交到 Git。
+> **Important**: This is a public repository. Before deployment you must change the database password, token key, admin password and payment channel secrets, and confirm that no production `.env` file has been committed to Git.
 
 ---
 
-## 3. 功能总览
+## 3. Feature Overview
 
-系统后台按业务域划分为数据总览、用户管理、商品管理、订单管理、分销基础、应用管理、页面装修、权限管理、商城配置、数据统计、财务管理、系统信息、门店管理等模块。后台菜单与操作权限合计 600+ 项，以下按业务域说明具体功能。
+The admin panel is organized by business domain: data overview, user management, product management, order management, distribution foundations, application management, page builder, permission management, mall configuration, statistics, finance, system information and store management. There are 600+ admin menu entries and action permissions in total. The following sections describe the features by domain.
 
-### 3.1 数据总览与统计
+### 3.1 Data Overview and Statistics
 
-- **数据总览**：用户数、订单数、销售额、佣金、提现、库存等核心经营指标；
-- **数据大屏**：可视化大屏展示，支持独立配置；
-- **数据统计**：奖金统计、商品统计、订单统计、用户统计、利润统计；
-- **财务汇总**：余额、积分、佣金、复购金、预存、提现等资金维度统计；
-- **排行榜**：用户业绩、团队业绩、分红排行。
+- **Data overview**: core operating metrics such as users, orders, sales, commissions, withdrawals and inventory;
+- **Data screen**: visual dashboard with independent configuration;
+- **Statistics**: bonus statistics, product statistics, order statistics, user statistics and profit statistics;
+- **Financial summary**: statistics across balance, points, commission, repurchase fund, deposit and withdrawal dimensions;
+- **Leaderboards**: user performance, team performance and dividend rankings.
 
-### 3.2 用户与会员
+### 3.2 Users and Membership
 
-- **用户列表**：搜索、筛选、编辑、状态管理、导入、导出、模板下载、刷新等级；
-- **用户资产**：余额、积分、复购金、贡献值、云仓库存、会员卡；
-- **关系链**：推荐人、上级、团队、分销树、业绩与团队查看；
-- **分销身份**：设置分销商、删除身份、分销审核、分销订单；
-- **会员体系**：会员卡、购买记录、等级、签到有礼、签到记录；
-- **用户服务**：收货地址、提现账号、实名认证、消息通知、意见反馈、工单。
+- **User list**: search, filter, edit, status management, import, export, template download and level refresh;
+- **User assets**: balance, points, repurchase fund, contribution value, cloud warehouse inventory and membership cards;
+- **Relationship chain**: referrer, upline, team, distribution tree, performance and team views;
+- **Distributor identity**: assign distributor, remove identity, distribution review and distribution orders;
+- **Membership system**: membership cards, purchase records, levels, check-in rewards and check-in records;
+- **User services**: shipping addresses, withdrawal accounts, real-name verification, notifications, feedback and tickets.
 
-### 3.3 商品与订单
+### 3.3 Products and Orders
 
-- **商品管理**：商品列表、商品分类、商品评价、商品收藏、规格/SKU、库存、卡密；
-- **订单管理**：订单列表、订单详情、修改备注、物流单号导入、物流查询、打印小票、订单导出、售后订单；
-- **配送能力**：运费模板、电子面单、快递公司、打印机管理、打印设置、发货；
-- **营销商品**：秒杀、限时特价、拼团商品、砍价商品、拼团免单、返利拼团、礼品、预约商品；
-- **活动报名**：活动列表、报名列表、报名审核。
+- **Product management**: product list, categories, reviews, favorites, specs/SKUs, inventory and card keys;
+- **Order management**: order list, order details, remark editing, tracking number import, logistics lookup, receipt printing, order export and after-sales orders;
+- **Fulfillment**: shipping templates, e-waybills, courier companies, printer management, print settings and shipping;
+- **Promotional products**: flash sales, limited-time offers, group-buy products, bargain products, free group buying, rebate group buying, gifts and booking products;
+- **Event registration**: event list, registration list and registration review.
 
-### 3.4 分销与奖励模式
+### 3.4 Distribution and Reward Models
 
-分销与奖励是本系统最庞大的部分，后台已实现多种模式，可按业务组合启用：
+Distribution and rewards are the largest part of the system. Many models are implemented and can be enabled in any business combination:
 
-| 类别 | 已实现功能 |
+| Category | Implemented features |
 | --- | --- |
-| 分销基础 | 全局配置、等级配置、海报配置、分销树、分销商设置、分销订单、业绩/团队查看 |
-| 直推与团队 | 直推业绩奖、直推见单奖、直推团队奖、下二代奖、下二代福利奖、见单奖、见单推荐奖、分享奖、团建奖、人脉互助 |
-| 级差与平级 | 级差奖、层级级差、平级奖、阶梯平级奖、内缩平级奖、复购平级奖、合并等级、超越奖 |
-| 分红体系 | 加权分红、灵动加权分红、股份加权分红、业绩占比分红、分红管理奖、项目分红、提现分红、静态返还、累计返还奖 |
-| 特色模式 | 链动 2+1、链动 3+1、双轨模式、321 模式、新三三复制、超级卖货、疯狂卖货、排队免单、排队奖、返利拼团、拼团免单、云仓、复购金、复购见单、复购奖、储值利息、押金、资金池、销售配额、出局倍数、模式预设 |
-| 抽奖与活跃 | 转盘抽奖、现金抽奖、动态红包、签到有礼、任务系统、排行榜、积分奖励、积分业绩、分销积分 |
+| Distribution foundations | Global settings, level settings, poster settings, distribution tree, distributor setup, distribution orders, performance/team views |
+| Direct referral and team | Direct referral performance bonus, direct referral order bonus, direct referral team bonus, second-generation bonus, second-generation welfare bonus, order bonus, order referral bonus, sharing bonus, team building bonus, network mutual aid |
+| Differential and same-level | Differential bonus, tiered differential, same-level bonus, stepped same-level bonus, inward-shrinking same-level bonus, repurchase same-level bonus, merged levels, surpassing bonus |
+| Dividend system | Weighted dividend, dynamic weighted dividend, share-weighted dividend, performance-share dividend, dividend management bonus, project dividend, withdrawal dividend, static return, cumulative return bonus |
+| Signature models | Chain 2+1, chain 3+1, dual-track, 321 model, new three-three replication, super selling, crazy selling, queue free-order, queue bonus, rebate group buying, free group buying, cloud warehouse, repurchase fund, repurchase order bonus, repurchase bonus, stored-value interest, deposit, capital pool, sales quota, exit multiple, model presets |
+| Lottery and engagement | Wheel lottery, cash lottery, dynamic red packets, check-in rewards, task system, leaderboards, points rewards, points performance, distribution points |
 
-### 3.5 应用与营销工具
+### 3.5 Applications and Marketing Tools
 
-- **积分商城**：基本设置、商品管理、商品分类、兑换记录；
-- **优惠券**：优惠券设置、优惠券管理、手动发放、发放配置、用户优惠券；
-- **内容运营**：文章列表、视频列表、分类列表、短视频、评论列表、分享素材、素材分类；
-- **互动工具**：活动弹窗、活动单页、自定义表单、意见反馈、工单、电子合同、超级聊天；
-- **AI 能力**：AI 问答、AI 数字人、AI 数字人语音、AI 舌诊、舌诊记录；
-- **其他工具**：扫码验真、防伪码管理、图片合规检测、地图配置、短信、消息通知、激励广告。
+- **Points mall**: basic settings, product management, product categories and redemption records;
+- **Coupons**: coupon settings, coupon management, manual issuance, issuance configuration and user coupons;
+- **Content operations**: article list, video list, category list, short videos, comment list, share assets and asset categories;
+- **Engagement tools**: campaign pop-ups, campaign landing pages, custom forms, feedback, tickets, e-contracts and super chat;
+- **AI capabilities**: AI Q&A, AI digital human, AI digital-human voice, AI tongue diagnosis and tongue diagnosis records;
+- **Other tools**: scan-to-verify authenticity, anti-counterfeit code management, image compliance detection, map configuration, SMS, notifications and rewarded ads.
 
-### 3.6 多商户、门店与配送
+### 3.6 Multi-Merchant, Stores and Delivery
 
-- **多商户**：基础设置、商户管理、商户商品、商品分类、轮播管理、提现管理、商户后台；
-- **门店管理**：门店列表、门店编辑、经销商管理、门店核销；
-- **配送履约**：配送方式、电子面单、快递公司、打印机、运费模板；
-- **线下场景**：到店预约、活动报名、扫码验真、电子合同签署。
+- **Multi-merchant**: basic settings, merchant management, merchant products, product categories, banner management, withdrawal management and merchant backend;
+- **Store management**: store list, store editing, distributor management and in-store redemption;
+- **Delivery fulfillment**: delivery methods, e-waybills, courier companies, printers and shipping templates;
+- **Offline scenarios**: in-store booking, event registration, scan-to-verify and e-contract signing.
 
-### 3.7 财务与支付
+### 3.7 Finance and Payments
 
-- **提现管理**：余额提现、积分提现、佣金提现、提现审核；
-- **财务明细**：预存记录、复购金记录、余额明细、积分明细、佣金明细；
-- **充值管理**：余额充值、积分充值、充值审核；
-- **支付配置**：支付开关、微信支付、微信公众号支付、微信小程序支付、服务商支付、支付宝支付、微信 H5 支付、分渠支付路由；
-- **资金工具**：资金池、押金、浮动金额、储值利息、预存释放、贡献增值。
+- **Withdrawal management**: balance withdrawal, points withdrawal, commission withdrawal and withdrawal review;
+- **Financial statements**: deposit records, repurchase fund records, balance details, points details and commission details;
+- **Recharge management**: balance recharge, points recharge and recharge review;
+- **Payment configuration**: payment switches, WeChat Pay, WeChat official-account Pay, WeChat mini-program Pay, service-provider Pay, Alipay, WeChat H5 Pay and channel payment routing;
+- **Funds tools**: capital pool, deposit, floating amount, stored-value interest, deposit release and contribution appreciation.
 
-### 3.8 页面装修与内容
+### 3.8 Page Builder and Content
 
-- **页面装修**：页面列表、装修编辑、设置默认页面、样式风格、前端入口、前端模板；
-- **文案与视觉**：文字替换、海报配置、活动弹窗、幻灯片、分享素材；
-- **内容频道**：文章、视频、短视频、评论、分类、收藏、点赞；
-- **消息触达**：站内通知、消息发送、短信、公众号/小程序订阅消息。
+- **Page builder**: page list, visual editing, default page settings, style themes, front-end entries and front-end templates;
+- **Copy and visuals**: text replacement, poster configuration, campaign pop-ups, slides and share assets;
+- **Content channels**: articles, videos, short videos, comments, categories, favorites and likes;
+- **Messaging**: in-site notifications, message sending, SMS and official-account/mini-program subscription messages.
 
-### 3.9 系统与权限
+### 3.9 System and Permissions
 
-- **权限体系**：管理员、角色管理、权限列表、操作日志；
-- **基础配置**：站点基础配置、支付相关、消息通知、电子面单、打印、快递公司、地图配置、清除数据；
-- **渠道配置**：微信公众号、微信小程序、公众号支付、小程序支付、服务商支付、支付宝支付、微信 H5 支付；
-- **系统维护**：环境信息、后台登录页、授权激活、系统更新、鸣谢；
-- **多站点**：通过 `uniacid` 实现站点/租户数据隔离。
+- **Permission system**: administrators, role management, permission list and operation logs;
+- **Basic configuration**: site basics, payments, notifications, e-waybills, printing, courier companies, map configuration and data cleanup;
+- **Channel configuration**: WeChat official account, WeChat mini program, official-account Pay, mini-program Pay, service-provider Pay, Alipay and WeChat H5 Pay;
+- **System maintenance**: environment information, admin login page, license activation, system updates and acknowledgements;
+- **Multi-site**: per-site/tenant data isolation via `uniacid`.
 
-### 3.10 数字资产交易所
+### 3.10 Digital-Asset Exchange
 
-- 现货买入/转出；
-- 四种支付渠道与可配置兑换比例；
-- 量化定投策略；
-- 杠杆逐仓交易（做多/做空）；
-- 止盈止损、平仓策略；
-- 自动强制平仓与后台手动强平；
-- K 线 MA / BOLL / MACD / RSI 指标；
-- 后台交易所管理台、持仓、强平记录、拆分记录。
+- Spot buy / transfer-out;
+- Four payment channels with configurable conversion ratios;
+- Quantitative DCA strategies;
+- Isolated-margin leveraged trading (long/short);
+- Take-profit/stop-loss and close strategies;
+- Automatic forced liquidation plus manual forced liquidation in the admin panel;
+- K-line MA / BOLL / MACD / RSI indicators;
+- Admin exchange console, positions, liquidation records and split records.
 
-交易所的配置、公式、接口与数据表详见 [交易所模块详解](docs/EXCHANGE.md)。
+For exchange configuration, formulas, APIs and data tables, see [Exchange Module Guide](docs/EXCHANGE.md).
 
 ---
 
-## 4. 插件生态与模块清单
+## 4. Plugin Ecosystem and Module Inventory
 
-本项目不是单一交易所系统，交易所只是其中一个模块。后台“应用管理”中有 100+ 个可独立启用的业务插件，覆盖分销奖励、营销活动、内容运营、AI 工具、多商户、门店、资金与数字资产等场景。
+This project is not a single-purpose exchange system; the exchange is only one module. The admin "Application Management" section contains 100+ independently enableable plugins covering distribution rewards, marketing campaigns, content operations, AI tools, multi-merchant, stores, funds and digital assets.
 
-### 4.1 插件分类
+### 4.1 Plugin Categories
 
-| 分类 | 代表插件 | 说明 |
+| Category | Representative plugins | Description |
 | --- | --- | --- |
-| 分销与奖励 | 链动 2+1、链动 3+1、双轨、321、级差、平级、分红、排队、复购、云仓、资金池、押金 | 50+ 种分销与奖励模式，可按业务组合 |
-| 营销与活动 | 积分商城、优惠券、拼团、砍价、限时特价、抽奖、签到、排行榜、礼品 | 拉新、促活、转化 |
-| 内容与 AI | 文章视频、短视频、评论、分享素材、AI 问答、AI 数字人、AI 舌诊 | 内容运营与 AI 工具 |
-| 多商户与门店 | 多商户、商户商品、商户提现、门店、经销商、核销 | 平台化与线下场景 |
-| 资金与支付 | 充值、提现、财务明细、支付配置、分渠支付路由、资金池 | 资金流转与支付路由 |
-| 系统与工具 | 用户、商品、订单、页面装修、权限、统计、工单、电子合同 | 商城基础与后台工具 |
-| 数字资产 | 交易所现货、支付渠道、量化定投、杠杆、止盈止损、强制平仓 | 数字资产交易模块 |
+| Distribution and rewards | Chain 2+1, chain 3+1, dual-track, 321, differential, same-level, dividend, queue, repurchase, cloud warehouse, capital pool, deposit | 50+ distribution and reward models, combinable |
+| Marketing and campaigns | Points mall, coupons, group buying, bargaining, flash sales, lottery, check-in, leaderboards, gifts | Acquisition, engagement, conversion |
+| Content and AI | Articles/videos, short videos, comments, share assets, AI Q&A, AI digital human, AI tongue diagnosis | Content operations and AI tools |
+| Multi-merchant and stores | Multi-merchant, merchant products, merchant withdrawals, stores, distributors, redemption | Platform operations and offline scenarios |
+| Funds and payments | Recharge, withdrawal, financial statements, payment configuration, channel payment routing, capital pool | Fund flow and payment routing |
+| System and tools | Users, products, orders, page builder, permissions, statistics, tickets, e-contracts | Mall foundations and admin tools |
+| Digital assets | Exchange spot, payment channels, quantitative DCA, leverage, TP/SL, forced liquidation | Digital-asset trading module |
 
-### 4.2 分销与奖励插件
+### 4.2 Distribution and Reward Plugins
 
-- **链动 2+1 / 链动 3+1**：团队裂变模式，配置晋升与奖励规则；
-- **双轨模式 / 321 模式 / 新三三复制**：左右区、三三复制等团队结构；
-- **级差奖 / 层级级差 / 平级奖 / 阶梯平级奖 / 内缩平级奖 / 复购平级奖**：多层级、平级与复购场景奖励；
-- **直推业绩奖 / 直推见单奖 / 直推团队奖 / 下二代奖 / 下二代福利奖**：直推与下二代奖励；
-- **见单奖 / 见单推荐奖 / 分享奖 / 团建奖 / 管理奖 / 超越奖**：见单、推荐、团队管理奖励；
-- **加权分红 / 灵动加权分红 / 股份加权分红 / 阶梯加权分红 / 业绩占比分红 / 项目分红 / 分红管理奖**：多种分红体系；
-- **排队奖 / 排队免单 / 复购奖 / 复购见单 / 复购金**：排队与复购奖励；
-- **静态返还 / 累计返还奖 / 返还奖 / 预存释放 / 储值利息**：返还与预存释放；
-- **云仓 / 销售配额 / 区域代理 / 资金池 / 押金 / 浮动金额 / 动态红包**：云仓、配额、代理与资金工具；
-- **贡献值 / 贡献增值 / 积分业绩 / 积分奖励 / 分销积分**：贡献值与积分奖励。
+- **Chain 2+1 / Chain 3+1**: team fission models with promotion and reward rules;
+- **Dual-track / 321 / New three-three replication**: left-right and three-three team structures;
+- **Differential / tiered differential / same-level / stepped same-level / inward-shrinking same-level / repurchase same-level**: rewards across multiple levels and repurchase scenarios;
+- **Direct referral performance / direct referral order / direct referral team / second generation / second-generation welfare**: referral and second-generation rewards;
+- **Order bonus / order referral bonus / sharing bonus / team building bonus / management bonus / surpassing bonus**: order, referral and team management rewards;
+- **Weighted dividend / dynamic weighted dividend / share-weighted dividend / stepped weighted dividend / performance-share dividend / project dividend / dividend management bonus**: multiple dividend systems;
+- **Queue bonus / queue free-order / repurchase bonus / repurchase order bonus / repurchase fund**: queue and repurchase rewards;
+- **Static return / cumulative return bonus / return bonus / deposit release / stored-value interest**: returns and deposit release;
+- **Cloud warehouse / sales quota / regional agent / capital pool / deposit / floating amount / dynamic red packet**: cloud warehouse, quota, agency and funds tools;
+- **Contribution value / contribution appreciation / points performance / points rewards / distribution points**: contribution and points rewards.
 
-### 4.3 营销与活动插件
+### 4.3 Marketing and Campaign Plugins
 
-- **积分商城**：积分兑换商品、分类、兑换记录；
-- **优惠券**：优惠券设置、管理、手动发放、发放配置、用户优惠券；
-- **拼团活动 / 拼团免单 / 返利拼团**：多人拼团、免单与返利；
-- **砍价活动 / 限时特价**：好友砍价、限时特价商品；
-- **现金抽奖 / 转盘抽奖**：现金抽奖、转盘抽奖、指定中奖；
-- **签到有礼 / 排行榜 / 激励广告 / 礼品 / 会员卡**：签到、排行、广告奖励与会员卡；
-- **活动报名 / 活动弹窗 / 自定义表单 / 常见问题**：活动与互动工具；
-- **分享素材 / 消息通知 / 图片合规检测 / 扫码验真**：分享、通知、合规与防伪。
+- **Points mall**: points redemption, categories and redemption records;
+- **Coupons**: settings, management, manual issuance, issuance configuration and user coupons;
+- **Group buying / free group buying / rebate group buying**: multi-person group buying, free orders and rebates;
+- **Bargaining / limited-time offers**: friend-assist bargaining and time-limited deals;
+- **Cash lottery / wheel lottery**: cash draws, wheel draws and designated winners;
+- **Check-in rewards / leaderboards / rewarded ads / gifts / membership cards**: engagement and loyalty tools;
+- **Event registration / campaign pop-ups / custom forms / FAQ**: campaign and interaction tools;
+- **Share assets / notifications / image compliance detection / scan-to-verify**: sharing, messaging, compliance and anti-counterfeiting.
 
-### 4.4 内容与 AI 插件
+### 4.4 Content and AI Plugins
 
-- **文章视频 / 短视频**：文章、视频、分类、评论；
-- **超级聊天**：聊天与互动配置；
-- **AI 问答 / AI 数字人 / AI 舌诊**：AI 问答、数字人、舌诊记录；
-- **工单 / 电子合同 / 意见反馈**：客服工单、电子合同、用户反馈。
+- **Articles and videos / short videos**: articles, videos, categories and comments;
+- **Super chat**: chat and interaction configuration;
+- **AI Q&A / AI digital human / AI tongue diagnosis**: AI Q&A, digital human and diagnosis records;
+- **Tickets / e-contracts / feedback**: support tickets, e-contracts and user feedback.
 
-### 4.5 商城、订单与履约
+### 4.5 Mall, Orders and Fulfillment
 
-- **用户管理**：用户列表、云仓库存、导入导出、刷新等级；
-- **分销用户 / 分销审核**：分销身份、订单、业绩、团队、审核；
-- **商品管理 / 商品分类 / 商品评价 / 商品收藏**：商品、卡密、评价与收藏；
-- **订单管理 / 售后订单**：订单详情、物流单号导入、打印小票、备注、物流查询、导出、售后；
-- **运费模板 / 快递公司 / 电子面单 / 打印设置 / 打印机管理**：配送与打印；
-- **分销基础**：全局配置、等级配置、海报配置、分销树。
+- **User management**: user list, cloud warehouse inventory, import/export and level refresh;
+- **Distribution users / distribution review**: distributor identity, orders, performance, teams and review;
+- **Products / categories / reviews / favorites**: products, card keys, reviews and favorites;
+- **Orders / after-sales orders**: order details, tracking number import, receipt printing, remarks, logistics lookup, export and after-sales;
+- **Shipping templates / courier companies / e-waybills / print settings / printer management**: delivery and printing;
+- **Distribution foundations**: global settings, level settings, poster settings and distribution tree.
 
-### 4.6 多商户、门店与配送
+### 4.6 Multi-Merchant, Stores and Delivery
 
-- **多商户**：基础设置、商户管理、商户商品、商品分类、提现管理、商户后台；
-- **门店管理 / 经销商**：门店、经销商、查看、编辑、删除；
-- **核销 / 电子面单 / 配送**：到店核销与配送履约。
+- **Multi-merchant**: basic settings, merchant management, merchant products, product categories, withdrawal management and merchant backend;
+- **Stores / distributors**: stores, distributors, view, edit and delete;
+- **Redemption / e-waybills / delivery**: in-store redemption and delivery fulfillment.
 
-### 4.7 资金、支付与财务
+### 4.7 Funds, Payments and Finance
 
-- **提现管理**：余额提现、积分提现、提现审核；
-- **财务明细**：预存记录、复购金记录、余额明细、积分明细、佣金明细；
-- **充值管理**：余额充值、积分充值、充值审核；
-- **支付相关 / 系统信息-支付**：支付开关、微信公众号支付、小程序支付、服务商支付、支付宝支付、微信 H5 支付；
-- **分渠支付路由**：多通道支付路由；
-- **资金池 / 押金 / 浮动金额 / 储值利息**：资金沉淀与增值工具。
+- **Withdrawal management**: balance withdrawal, points withdrawal and withdrawal review;
+- **Financial statements**: deposit records, repurchase fund records, balance details, points details and commission details;
+- **Recharge management**: balance recharge, points recharge and recharge review;
+- **Payments / system info – payments**: payment switches, WeChat official-account Pay, mini-program Pay, service-provider Pay, Alipay and WeChat H5 Pay;
+- **Channel payment routing**: multi-channel payment routing;
+- **Capital pool / deposit / floating amount / stored-value interest**: fund retention and appreciation tools.
 
-### 4.8 页面、权限与系统工具
+### 4.8 Pages, Permissions and System Tools
 
-- **数据总览 / 数据大屏 / 数据统计**：经营数据、可视化大屏、奖金/商品/订单/用户/利润统计；
-- **页面装修 / 样式风格 / 前端入口 / 文字替换 / 前端模板**：页面可视化装修；
-- **权限管理**：操作日志、管理员、角色管理、权限列表；
-- **商城配置**：基础配置、消息通知、电子面单、打印设置、打印机管理、快递公司、清除数据、地图配置；
-- **系统信息**：后台登录页、微信公众号、微信小程序、环境信息、激活授权、系统更新。
+- **Data overview / data screen / statistics**: business data, visual dashboards and bonus/product/order/user/profit statistics;
+- **Page builder / style themes / front-end entries / text replacement / front-end templates**: visual page building;
+- **Permission management**: operation logs, administrators, role management and permission list;
+- **Mall configuration**: basic settings, notifications, e-waybills, print settings, printer management, courier companies, data cleanup and map configuration;
+- **System information**: admin login page, WeChat official account, WeChat mini program, environment information, license activation and system updates.
 
-### 4.9 数字资产交易所
+### 4.9 Digital-Asset Exchange
 
-交易所是本项目的其中一个插件，包含：
+The exchange is one plugin of this project and includes:
 
-- 现货买入/转出；
-- 消费余额、积分、复购金、贡献值四种支付渠道；
-- 可配置兑换比例与手续费；
-- 量化定投策略；
-- 逐仓杠杆（做多/做空、2X–125X）；
-- 止盈止损、平仓策略；
-- 自动强制平仓、后台手动强平；
-- K 线 MA / BOLL / MACD / RSI；
-- 后台交易所管理台、持仓、强平记录、拆分记录。
+- Spot buy / transfer-out;
+- Four payment channels: consumption balance, points, repurchase fund and contribution value;
+- Configurable conversion ratios and fees;
+- Quantitative DCA strategies;
+- Isolated-margin leverage (long/short, 2X–125X);
+- Take-profit/stop-loss and close strategies;
+- Automatic forced liquidation and manual forced liquidation in the admin panel;
+- K-line MA / BOLL / MACD / RSI;
+- Admin exchange console, positions, liquidation records and split records.
 
-详细配置、公式、接口和数据表见 [交易所模块详解](docs/EXCHANGE.md)。
+For detailed configuration, formulas, APIs and data tables, see [Exchange Module Guide](docs/EXCHANGE.md).
 
-> 完整 100+ 插件清单、后台功能与组合建议见 [插件与业务模块清单](docs/PLUGINS.md)。
+> For the full catalog of 100+ plugins, admin features and combination suggestions, see [Plugin & Business Module Catalog](docs/PLUGINS.md).
 
 ---
 
-## 5. 技术栈
-| 层级 | 技术 |
-| --- | --- |
-| 语言 | PHP 7.2+ |
-| 框架 | ThinkPHP 5.0.25 |
-| 后台 | FastAdmin 1.x（Bootstrap / AdminLTE / RequireJS） |
-| 数据库 | MySQL 5.7 / 8.0，表前缀 `fa_` |
-| 缓存 | 文件缓存，可选 Redis |
-| 队列 | ThinkPHP Queue（可选） |
-| 前端 | 原生 HTML/CSS/JS、Canvas K 线、jQuery、Bootstrap |
-| 小程序 | 微信小程序原生源码（`public/wxapp/2.2.2608071`） |
-| Web 服务器 | Nginx / Apache |
-| 支付/云服务 | 微信支付、支付宝、阿里云、腾讯云、七牛等 SDK |
+## 5. Tech Stack
 
-PHP 扩展要求：
+| Layer | Technology |
+| --- | --- |
+| Language | PHP 7.2+ |
+| Framework | ThinkPHP 5.0.25 |
+| Admin panel | FastAdmin 1.x (Bootstrap / AdminLTE / RequireJS) |
+| Database | MySQL 5.7 / 8.0, table prefix `fa_` |
+| Cache | File cache, Redis optional |
+| Queue | ThinkPHP Queue (optional) |
+| Front end | Native HTML/CSS/JS, Canvas K-line, jQuery, Bootstrap |
+| Mini program | Native WeChat mini-program source (`public/wxapp/2.2.2608071`) |
+| Web server | Nginx / Apache |
+| Payments and cloud | WeChat Pay, Alipay, Alibaba Cloud, Tencent Cloud, Qiniu and other SDKs |
+
+Required PHP extensions:
 
 ```text
 pdo_mysql, mbstring, curl, openssl, bcmath, gd, fileinfo, zip, json, xml
@@ -284,80 +285,80 @@ pdo_mysql, mbstring, curl, openssl, bcmath, gd, fileinfo, zip, json, xml
 
 ---
 
-## 6. 目录结构
+## 6. Directory Structure
 
 ```text
 Aidll-Matrix/
-├── application/                 # 应用代码
-│   ├── admin/                   # 后台控制器
-│   │   ├── controller/bbfxshop/ # 业务后台控制器
-│   │   └── command/Install/     # FastAdmin 安装命令与 SQL
-│   ├── api/                     # API 控制器
-│   │   └── controller/exchange/  # 交易所 API
-│   ├── common/                  # 公共模型、服务、函数
-│   │   ├── model/bbfxshop/       # 业务模型（商城、分销、交易所等）
+├── application/                 # Application code
+│   ├── admin/                   # Admin controllers
+│   │   ├── controller/bbfxshop/ # Business admin controllers
+│   │   └── command/Install/     # FastAdmin install command and SQL
+│   ├── api/                     # API controllers
+│   │   └── controller/exchange/  # Exchange API
+│   ├── common/                  # Shared models, services, helpers
+│   │   ├── model/bbfxshop/       # Business models (mall, distribution, exchange, etc.)
 │   │   └── ...
-│   ├── data/                    # 后台内嵌模板（含交易所管理台）
-│   ├── extra/                   # 站点、上传、队列等配置
-│   ├── index/                   # 前台入口
-│   ├── config.php               # 应用配置
-│   └── database.php             # 数据库配置（密码走 .env）
-├── addons/                      # FastAdmin 插件
-├── extend/                      # 第三方 SDK / 扩展
-├── thinkphp/                    # ThinkPHP 5.0 框架
-├── vendor/                      # Composer 依赖（已包含，便于复现旧环境）
-├── public/                      # Web 根目录
-│   ├── admin/                   # 后台静态资源
-│   ├── mobile/                  # 移动端静态资源
-│   ├── merchant/                # 商户端静态资源
-│   ├── exchange/                # 交易所 H5
-│   ├── assets/                  # 公共静态资源
-│   ├── datascreen/              # 数据大屏
-│   ├── wxapp/                   # 小程序源码（保留最新版）
-│   ├── uploads/                 # 上传目录（空，运行时生成）
-│   ├── index.php                # Web 入口
+│   ├── data/                    # Embedded admin templates (including exchange console)
+│   ├── extra/                   # Site, upload, queue configuration
+│   ├── index/                   # Front-end entry
+│   ├── config.php               # Application configuration
+│   └── database.php             # Database configuration (password via .env)
+├── addons/                      # FastAdmin plugins
+├── extend/                      # Third-party SDKs / extensions
+├── thinkphp/                    # ThinkPHP 5.0 framework
+├── vendor/                      # Composer dependencies (bundled for reproducibility)
+├── public/                      # Web root
+│   ├── admin/                   # Admin static assets
+│   ├── mobile/                  # Mobile static assets
+│   ├── merchant/                # Merchant-side static assets
+│   ├── exchange/                # Exchange H5
+│   ├── assets/                  # Shared static assets
+│   ├── datascreen/              # Data screen
+│   ├── wxapp/                   # Mini-program source (latest version only)
+│   ├── uploads/                 # Upload directory (empty, created at runtime)
+│   ├── index.php                # Web entry
 │   └── .htaccess
 ├── database/
-│   ├── schema.sql              # 数据库结构（仅结构）
+│   ├── schema.sql              # Database schema (structure only)
 │   └── README.md
 ├── docs/
-│   ├── ARCHITECTURE.md         # 架构说明
-│   ├── EXCHANGE.md             # 交易所模块详细说明
-│   ├── DEPLOYMENT.md           # 部署与运维
-│   └── nginx.conf.example      # Nginx 示例
-├── .env.sample                  # 环境变量样例
+│   ├── ARCHITECTURE.md         # Architecture notes
+│   ├── EXCHANGE.md             # Exchange module guide
+│   ├── DEPLOYMENT.md           # Deployment and operations
+│   └── nginx.conf.example      # Nginx sample
+├── .env.sample                  # Environment variable sample
 ├── composer.json
 ├── LICENSE
-├── README.md
-└── README_EN.md                 # 英文说明
+├── README.md                   # English README (default)
+└── README_zh-CN.md             # 简体中文
 ```
 
 ---
 
-## 7. 快速开始
+## 7. Quick Start
 
-### 7.1 环境要求
+### 7.1 Requirements
 
-- Linux（推荐 CentOS 7+ / Ubuntu 20.04+）
-- PHP 7.2–7.4（生产环境使用 PHP 7.2）
+- Linux (CentOS 7+ / Ubuntu 20.04+ recommended)
+- PHP 7.2–7.4 (production uses PHP 7.2)
 - MySQL 5.7+ / 8.0
-- Nginx 或 Apache
-- 建议 2 核 4G 以上，磁盘根据上传文件规模规划
+- Nginx or Apache
+- 2 cores / 4 GB RAM or more recommended; disk sized according to upload volume
 
-### 7.2 获取代码
+### 7.2 Get the Code
 
 ```bash
 git clone https://github.com/wd5261610/Aidll-Matrix.git
 cd Aidll-Matrix
 ```
 
-### 7.3 配置环境变量
+### 7.3 Configure Environment Variables
 
 ```bash
 cp .env.sample .env
 ```
 
-编辑 `.env`：
+Edit `.env`:
 
 ```ini
 [app]
@@ -369,68 +370,68 @@ url = https://your-domain.com
 hostname = 127.0.0.1
 database = aidll_cn
 username = aidll_cn
-password = 你的数据库密码
+password = your-database-password
 hostport = 3306
 prefix = fa_
 charset = utf8mb4
 
 [token]
-key = 使用 openssl rand -hex 32 生成
+key = generate with openssl rand -hex 32
 ```
 
-生成 Token Key：
+Generate a token key:
 
 ```bash
 openssl rand -hex 32
 ```
 
-### 7.4 导入数据库结构
+### 7.4 Import the Database Schema
 
 ```bash
 mysql -u root -p -e "CREATE DATABASE aidll_cn DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
 mysql -u root -p aidll_cn < database/schema.sql
 ```
 
-> `database/schema.sql` 仅包含表结构，不包含生产数据。首次部署后需要在后台完成站点、支付、交易所等配置。
+> `database/schema.sql` contains table structures only, no production data. After the first deployment, complete site, payment and exchange configuration in the admin panel.
 
-### 7.5 目录权限
+### 7.5 Directory Permissions
 
 ```bash
 chown -R www:www runtime public/uploads public/data
 chmod -R 775 runtime public/uploads public/data
 ```
 
-### 7.6 配置 Web 服务器
+### 7.6 Configure the Web Server
 
-将站点根目录指向：
+Point the site root to:
 
 ```text
 /path/to/Aidll-Matrix/public
 ```
 
-Nginx 示例见 [`docs/nginx.conf.example`](docs/nginx.conf.example)，部署细节见 [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)。
+See [`docs/nginx.conf.example`](docs/nginx.conf.example) for an Nginx sample and [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for deployment details.
 
-### 7.7 访问入口
+### 7.7 Entry Points
 
-| 入口 | 地址 |
+| Entry | URL |
 | --- | --- |
-| 后台 | `https://your-domain.com/admin` |
-| 交易所 H5 | `https://your-domain.com/exchange/` |
-| 交易所 API | `https://your-domain.com/api/exchange/index/index?i=1` |
+| Admin panel | `https://your-domain.com/admin` |
+| Exchange H5 | `https://your-domain.com/exchange/` |
+| Exchange API | `https://your-domain.com/api/exchange/index/index?i=1` |
 
-后台账号来自数据库 `fa_admin` 表。首次部署后请立即修改默认密码，并开启管理员登录限制。
+Admin accounts come from the `fa_admin` table. Change the default password immediately after deployment and enable admin login restrictions.
 
-### 7.8 定时任务
+### 7.8 Scheduled Tasks
 
-交易所结算接口建议每分钟执行一次：
+The exchange settlement endpoint should run once per minute:
 
 ```cron
-* * * * * curl -s "https://your-domain.com/api/exchange/index/cron?i=1&key=你的cron_key" >/dev/null 2>&1
+* * * * * curl -s "https://your-domain.com/api/exchange/index/cron?i=1&key=your_cron_key" >/dev/null 2>&1
 ```
 
-`cron_key` 在交易所后台配置中设置。H5 每秒的 `tick` 也会触发持仓结算，因此即使 cron 短暂失败，强平仍会由前端轮询兜底。
+Set `cron_key` in the exchange admin configuration. The H5 `tick` call every second also triggers position settlement, so forced liquidation still works via front-end polling even if cron fails briefly.
 
-如启用队列，可增加：
+If the queue is enabled, add:
 
 ```cron
 * * * * * cd /path/to/Aidll-Matrix && php think queue:work --queue default --tries 3 --timeout 60 >/dev/null 2>&1
@@ -438,161 +439,163 @@ Nginx 示例见 [`docs/nginx.conf.example`](docs/nginx.conf.example)，部署细
 
 ---
 
-## 8. 交易所后台配置
+## 8. Exchange Admin Configuration
 
-进入后台：
+Open the admin panel:
 
 ```text
-后台 → 交易所管理 → 配置
+Admin → Exchange Management → Configuration
 ```
 
-### 8.1 基础配置
+### 8.1 Basic Settings
 
-- 交易所名称、显示名称、计价货币；
-- 市场状态、拆分状态、策略状态；
-- 买入/转出手续费率；
-- 支付渠道开关与兑换比例；
-- 价格浮动参数；
-- 定时结算 `cron_key`。
+- Exchange name, display name and quote currency;
+- Market status, split status and strategy status;
+- Buy/transfer-out fee rates;
+- Payment channel switches and conversion ratios;
+- Price fluctuation parameters;
+- Scheduled settlement `cron_key`.
 
-### 8.2 杠杆配置
+### 8.2 Leverage Settings
 
-- 杠杆交易开关；
-- 自动强制平仓开关；
-- 止盈止损自动平仓开关；
-- 杠杆倍数列表（逗号分隔，如 `2,5,10,20`）；
-- 开平仓费率（%）；
-- 维持保证金率（%）；
-- 最小/最大开仓保证金。
+- Leverage trading switch;
+- Automatic forced liquidation switch;
+- Automatic TP/SL close switch;
+- Leverage multiples list (comma-separated, e.g. `2,5,10,20`);
+- Open/close fee rates (%);
+- Maintenance margin rate (%);
+- Minimum/maximum opening margin.
 
-### 8.3 持仓与强平
+### 8.3 Positions and Liquidation
 
-后台提供：
+The admin panel provides:
 
-- 概览 KPI：杠杆持仓数、持仓保证金、未实现盈亏、今日强平；
-- 杠杆持仓列表：方向、杠杆、保证金、开仓价、标记价、盈亏、ROE、强平价、止盈止损、状态；
-- 强平记录列表；
-- 手动强制平仓按钮。
+- Overview KPIs: leveraged positions, position margin, unrealized PnL and liquidations today;
+- Leveraged position list: direction, leverage, margin, entry price, mark price, PnL, ROE, liquidation price, TP/SL and status;
+- Liquidation record list;
+- Manual forced liquidation button.
 
 ---
 
-## 9. 小程序源码
+## 9. Mini-Program Source
 
-最新小程序源码位于：
+The latest mini-program source is located at:
 
 ```text
 public/wxapp/2.2.2608071/
 ```
 
-包含：
+It includes:
 
-- `pages/`、`pagesS/`：页面；
-- `components/`：组件；
-- `plugin/`、`plugin1/`：插件模块；
-- `app.json`、`app.js`、`app.wxss`：小程序入口；
-- `siteinfo.js`：站点域名与 uniacid 配置。
+- `pages/`, `pagesS/`: pages;
+- `components/`: components;
+- `plugin/`, `plugin1/`: plugin modules;
+- `app.json`, `app.js`, `app.wxss`: mini-program entry files;
+- `siteinfo.js`: site domain and `uniacid` configuration.
 
-使用微信开发者工具导入该目录即可预览。发布前请修改 `siteinfo.js` 中的 `siteroot`，并在微信公众平台配置合法域名。
+Import this directory with WeChat DevTools to preview. Before publishing, update `siteroot` in `siteinfo.js` and configure legal domains in the WeChat Official Accounts Platform.
 
-> 历史版本目录与 `.zip` 发布包未纳入仓库，避免重复和体积膨胀。
+> Historical version directories and `.zip` release packages are not included in the repository to avoid duplication and size bloat.
 
 ---
 
-## 10. 开发与维护建议
+## 10. Development and Maintenance Tips
 
-### 10.1 修改配置后清缓存
+### 10.1 Clear Cache After Configuration Changes
 
-FastAdmin / ThinkPHP 会缓存部分配置。修改 `.env` 或后台配置后，如未生效，可清理：
+FastAdmin / ThinkPHP caches part of the configuration. If changes to `.env` or admin settings do not take effect, clear the cache:
 
 ```bash
 rm -rf runtime/cache/* runtime/temp/*
 ```
 
-后台“系统 → 清除缓存”也可执行。
+You can also use "System → Clear Cache" in the admin panel.
 
-### 10.2 日志
+### 10.2 Logs
 
-运行日志位于：
+Runtime logs are located at:
 
 ```text
 runtime/log/
 ```
 
-排查支付、结算、API 异常时优先查看当日日志。
+Check the current day's log first when troubleshooting payment, settlement or API issues.
 
-### 10.3 交易所价格
+### 10.3 Exchange Prices
 
-价格由 `tick` 接口按配置的涨跌幅逐秒浮动。若价格异常，检查：
+Prices fluctuate per second via the `tick` endpoint according to the configured change rate. If prices are abnormal, check:
 
-- 市场表 `fa_bbfx_exchange_market`；
-- 后台价格浮动配置；
-- `runtime/log` 中的 `Exchange` 相关错误。
+- The market table `fa_bbfx_exchange_market`;
+- The admin price fluctuation settings;
+- `Exchange`-related errors in `runtime/log`.
 
-### 10.4 持仓结算
+### 10.4 Position Settlement
 
-若强平未触发，检查：
+If forced liquidation is not triggered, check:
 
-- `leverage_status`、`liquidation_status`、`auto_close_status` 是否为 1；
-- `cron` 是否执行；
-- H5 是否正常调用 `tick`；
-- 持仓的 `liquidation_price` 是否正确；
-- `fa_bbfx_exchange_liquidation` 是否有记录。
-
----
-
-## 11. 安全清单
-
-部署前逐项确认：
-
-- [ ] 修改数据库密码，且 `.env` 未提交到 Git；
-- [ ] 修改 `token.key`，不要使用仓库默认值；
-- [ ] 修改后台管理员密码，删除无用管理员；
-- [ ] 后台开启 HTTPS，限制 `/admin` 访问 IP；
-- [ ] 关闭 `app.debug` 和 `app.trace`；
-- [ ] 不在 Web 根目录放置 `.sql`、`.env`、证书、备份文件；
-- [ ] 支付证书放在 Web 根目录之外，或配置 Nginx 禁止访问；
-- [ ] 上传目录禁止执行 PHP；
-- [ ] 定期备份数据库与上传文件；
-- [ ] 删除 `public/` 下的调试文件（`pay*.txt`、`td*.txt`、`bb*.txt`、`clip-*.php` 等）；
-- [ ] 支付网关代理、隐藏后台入口等文件不要提交到公开仓库，密钥使用环境变量；
-- [ ] 定期轮换支付网关、商户号、API 密钥；
-- [ ] 公开仓库中不要提交任何生产密钥、用户数据、合同和证书。
+- Whether `leverage_status`, `liquidation_status` and `auto_close_status` are all 1;
+- Whether `cron` is running;
+- Whether the H5 page calls `tick` normally;
+- Whether each position's `liquidation_price` is correct;
+- Whether `fa_bbfx_exchange_liquidation` contains records.
 
 ---
 
-## 12. 文档索引
+## 11. Security Checklist
 
-- [插件与业务模块清单](docs/PLUGINS.md)
-- [架构说明](docs/ARCHITECTURE.md)
-- [交易所模块详细说明](docs/EXCHANGE.md)
-- [部署与运维](docs/DEPLOYMENT.md)
-- [Nginx 示例](docs/nginx.conf.example)
-- [数据库说明](database/README.md)
-- [小程序说明](public/wxapp/README.md)
+Confirm each item before deployment:
+
+- [ ] Change the database password and make sure `.env` is not committed to Git;
+- [ ] Change `token.key`; never use the repository default;
+- [ ] Change the admin password and remove unused administrators;
+- [ ] Enable HTTPS and restrict `/admin` access by IP;
+- [ ] Disable `app.debug` and `app.trace`;
+- [ ] Do not place `.sql`, `.env`, certificates or backups in the web root;
+- [ ] Store payment certificates outside the web root, or deny access via Nginx;
+- [ ] Disable PHP execution in upload directories;
+- [ ] Back up the database and uploaded files regularly;
+- [ ] Delete debug files under `public/` (`pay*.txt`, `td*.txt`, `bb*.txt`, `clip-*.php`, etc.);
+- [ ] Never commit payment gateway proxies or hidden admin entries to public repositories; use environment variables for secrets;
+- [ ] Rotate payment gateway credentials, merchant IDs and API keys regularly;
+- [ ] Never commit production secrets, user data, contracts or certificates to a public repository.
 
 ---
 
-## 13. 版本记录
+## 12. Documentation Index
+
+- [Plugin & Business Module Catalog](docs/PLUGINS.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Exchange Module Guide](docs/EXCHANGE.md)
+- [Deployment and Operations](docs/DEPLOYMENT.md)
+- [Nginx Sample](docs/nginx.conf.example)
+- [Database Notes](database/README.md)
+- [Mini-Program Notes](public/wxapp/README.md)
+
+> Detailed documentation (`docs/*.md`) is currently written in Chinese.
+
+---
+
+## 13. Changelog
 
 ### 2026-12-07
 
-- 导入生产源码快照；
-- 增加交易所杠杆交易、止盈止损、强制平仓；
-- 增加 BOLL / MACD / RSI 指标；
-- 增加交易所后台持仓、强平记录与手动强平；
-- README 增加完整插件生态与 100+ 插件清单；
-- 脱敏生产域名、账号信息与调试文件；
-- 完成配置脱敏与数据库结构导出；
-- 补充 README、架构、交易所、部署文档。
+- Imported the production source snapshot;
+- Added exchange leveraged trading, take-profit/stop-loss and forced liquidation;
+- Added BOLL / MACD / RSI indicators;
+- Added exchange admin positions, liquidation records and manual liquidation;
+- Expanded the README with the full plugin ecosystem and 100+ plugin catalog;
+- Sanitized production domains, accounts and debug files;
+- Completed configuration sanitization and database schema export;
+- Added README, architecture, exchange and deployment documentation.
 
 ---
 
-## 14. 许可证
+## 14. License
 
-本项目基于 FastAdmin / ThinkPHP 生态，仓库根目录保留 Apache-2.0 LICENSE。
+This project is built on the FastAdmin / ThinkPHP ecosystem, and the Apache-2.0 LICENSE is kept in the repository root.
 
-仓库中的第三方 SDK（微信支付、支付宝、阿里云、腾讯云、七牛等）遵循其各自许可证。使用和二次分发前请确认相关授权。
+Third-party SDKs in the repository (WeChat Pay, Alipay, Alibaba Cloud, Tencent Cloud, Qiniu, etc.) follow their respective licenses. Verify the relevant authorizations before use or redistribution.
 
 ---
 
-> **免责声明**：本项目包含金融/数字资产相关业务代码，仅供学习、研究和自有项目开发参考。部署到生产环境前，请自行完成合规、安全、资金与风控评估。
+> **Disclaimer**: This project contains financial / digital-asset related business code and is provided only for learning, research and reference in your own projects. Before deploying to production, complete your own compliance, security, funding and risk-control assessments.
