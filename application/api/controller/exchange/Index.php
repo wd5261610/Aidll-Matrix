@@ -92,11 +92,20 @@ class Index extends Base
 
     /**
      * 自动行情浮动（每秒最多一次），供 H5 轮询
+     * 推进行情与持仓结算需要 cron_key 或已登录用户，匿名请求只返回当前行情快照
      */
     public function tick()
     {
-        $market = Exchange::tick();
-        Exchange::settlePositions();
+        $cfg = Exchange::getConfig();
+        $key = trim((string)$this->param('key/s'));
+        $authorized = (!empty($cfg['cron_key']) && !empty($key) && hash_equals($cfg['cron_key'], $key))
+            || $this->auth->isLogin();
+        if ($authorized) {
+            $market = Exchange::tick();
+            Exchange::settlePositions();
+        } else {
+            $market = Exchange::ensureMarket();
+        }
         $price = round((float)$market['price'], 4);
         $open = round((float)$market['open_price'], 4);
         if ($open <= 0) {

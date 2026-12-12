@@ -7,6 +7,7 @@
 -- 说明    : 仅补 type=1 的 Ajax 接口规则，不新增 type=0 页面节点，
 --           因为后台 SPA 尚未包含这 7 个插件的页面。
 --           可重复执行：已存在的 rule 会通过 NOT EXISTS 跳过。
+--           含 7 个骨架插件与 yabonus（业绩分红）共 16 条规则。
 -- ============================================================================
 
 SET NAMES utf8mb4;
@@ -70,3 +71,7 @@ WHERE NOT EXISTS (SELECT 1 FROM `fa_bbfx_auth` WHERE `rule` = 'repscore/config/g
 INSERT INTO `fa_bbfx_auth` (`name`, `pid`, `rule`, `type`, `sort`)
 SELECT '复购积分配置保存', 0, 'repscore/config/set', 1, 0 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM `fa_bbfx_auth` WHERE `rule` = 'repscore/config/set' AND `type` = 1);
+
+INSERT INTO `fa_bbfx_auth` (`name`, `pid`, `rule`, `type`, `sort`)
+SELECT '业绩分红配置保存', 0, 'yabonus/config/set', 1, 0 FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM `fa_bbfx_auth` WHERE `rule` = 'yabonus/config/set' AND `type` = 1);

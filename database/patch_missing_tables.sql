@@ -5,8 +5,8 @@
 -- 目标库  : 表前缀 fa_，字符集 utf8（与现有 bbfx 业务表一致）
 -- 使用方式: mysql -u USER -p DB_NAME < database/patch_missing_tables.sql
 -- 说明    : 全部使用 CREATE TABLE IF NOT EXISTS，可重复执行，不影响已有数据。
---           其中 bbfx_adopt_order / bbfx_land_order 代码仅做 count 存在性判断，
---           没有写入逻辑，字段按通用订单表设计，后续若接入业务需再补字段。
+--           2026-12-12 起 turntable_lottery 旧模块已删除，依赖它的 4 张表随之移出本补丁，
+--           当前共 6 张表：scoreshop 规格 3 张 + 签到规则 + 扫码验真订单 + 用户业绩。
 -- ============================================================================
 
 SET NAMES utf8mb4;
@@ -98,47 +98,7 @@ CREATE TABLE IF NOT EXISTS `fa_bbfx_skqrcode_order` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='扫码验真订单表';
 
 -- ---------------------------------------------------------------------------
--- 6. 转盘抽奖活动配置（admin/controller/bbfxshop/turntable_lottery/Config.php）
---    单站点单条配置，prize 为序列化奖品数组，starttime/endtime 为可 strtotime 的字符串
--- ---------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS `fa_bbfx_turntable_lottery_activity` (
-  `id` int(10) NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `uniacid` int(10) NOT NULL DEFAULT '0' COMMENT '平台ID',
-  `status` int(10) NOT NULL DEFAULT '0' COMMENT '状态:1=开启,0=关闭',
-  `rule` text COMMENT '活动规则（富文本）',
-  `image` varchar(255) DEFAULT NULL COMMENT '活动背景图',
-  `starttime` varchar(30) DEFAULT NULL COMMENT '开始时间',
-  `endtime` varchar(30) DEFAULT NULL COMMENT '结束时间',
-  `condition_type` int(10) NOT NULL DEFAULT '0' COMMENT '参与条件:1=当日有订单',
-  `prize_type` int(10) NOT NULL DEFAULT '0' COMMENT '奖品类型:1=销售额比例',
-  `prize` text COMMENT '奖品配置（序列化）',
-  `createtime` int(11) NOT NULL DEFAULT '0' COMMENT '创建时间',
-  `updatetime` int(11) NOT NULL DEFAULT '0' COMMENT '更新时间',
-  PRIMARY KEY (`id`),
-  KEY `idx_uniacid` (`uniacid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='转盘抽奖活动配置表';
-
--- ---------------------------------------------------------------------------
--- 7. 转盘抽奖记录（TurntableLottery::luckdraw 写入，后台按 uniacid/user_id 列表）
--- ---------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS `fa_bbfx_turntable_lottery_activity_record` (
-  `id` int(10) NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `uniacid` int(10) NOT NULL DEFAULT '0' COMMENT '平台ID',
-  `user_id` int(10) NOT NULL DEFAULT '0' COMMENT '用户ID',
-  `pid` int(10) NOT NULL DEFAULT '0' COMMENT '活动ID',
-  `prize_type` int(10) NOT NULL DEFAULT '0' COMMENT '奖品类型',
-  `prize` text COMMENT '中奖数据（序列化）',
-  `prize_title` varchar(100) DEFAULT NULL COMMENT '奖品名称',
-  `status` int(10) NOT NULL DEFAULT '0' COMMENT '状态:0=待发放,1=已发放',
-  `info` text COMMENT '活动快照（序列化）',
-  `createtime` int(11) NOT NULL DEFAULT '0' COMMENT '抽奖时间',
-  PRIMARY KEY (`id`),
-  KEY `idx_uniacid_user_time` (`uniacid`, `user_id`, `createtime`),
-  KEY `idx_pid` (`pid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='转盘抽奖记录表';
-
--- ---------------------------------------------------------------------------
--- 8. 用户业绩（common/model/bbfxshop/User.php: 按 uniacid+user_id+type+date 查询）
+-- 6. 用户业绩（common/model/bbfxshop/User.php: 按 uniacid+user_id+type+date 查询）
 -- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS `fa_bbfx_user_achievement` (
   `id` int(10) NOT NULL AUTO_INCREMENT COMMENT 'ID',
@@ -152,45 +112,5 @@ CREATE TABLE IF NOT EXISTS `fa_bbfx_user_achievement` (
   PRIMARY KEY (`id`),
   KEY `idx_uniacid_user_type_date` (`uniacid`, `user_id`, `type`, `date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户业绩表';
-
--- ---------------------------------------------------------------------------
--- 9. 领养类订单（TurntableLottery::isMeetconditions 仅做 count 判断）
--- ---------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS `fa_bbfx_adopt_order` (
-  `id` int(10) NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `uniacid` int(10) NOT NULL DEFAULT '0' COMMENT '平台ID',
-  `order_no` varchar(50) NOT NULL DEFAULT '' COMMENT '订单号',
-  `user_id` int(10) NOT NULL DEFAULT '0' COMMENT '用户ID',
-  `goods_id` int(10) NOT NULL DEFAULT '0' COMMENT '商品ID',
-  `price` decimal(10,2) unsigned NOT NULL DEFAULT '0.00' COMMENT '订单金额',
-  `status` int(10) NOT NULL DEFAULT '0' COMMENT '订单状态',
-  `paytype` int(10) NOT NULL DEFAULT '0' COMMENT '支付方式',
-  `paytime` int(11) NOT NULL DEFAULT '0' COMMENT '支付时间',
-  `createtime` int(11) NOT NULL DEFAULT '0' COMMENT '创建时间',
-  `updatetime` int(11) NOT NULL DEFAULT '0' COMMENT '更新时间',
-  PRIMARY KEY (`id`),
-  KEY `idx_order_no` (`order_no`),
-  KEY `idx_uniacid_user_status` (`uniacid`, `user_id`, `status`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='领养类订单表';
-
--- ---------------------------------------------------------------------------
--- 10. 土地类订单（同上，仅做 count 判断）
--- ---------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS `fa_bbfx_land_order` (
-  `id` int(10) NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `uniacid` int(10) NOT NULL DEFAULT '0' COMMENT '平台ID',
-  `order_no` varchar(50) NOT NULL DEFAULT '' COMMENT '订单号',
-  `user_id` int(10) NOT NULL DEFAULT '0' COMMENT '用户ID',
-  `goods_id` int(10) NOT NULL DEFAULT '0' COMMENT '商品ID',
-  `price` decimal(10,2) unsigned NOT NULL DEFAULT '0.00' COMMENT '订单金额',
-  `status` int(10) NOT NULL DEFAULT '0' COMMENT '订单状态',
-  `paytype` int(10) NOT NULL DEFAULT '0' COMMENT '支付方式',
-  `paytime` int(11) NOT NULL DEFAULT '0' COMMENT '支付时间',
-  `createtime` int(11) NOT NULL DEFAULT '0' COMMENT '创建时间',
-  `updatetime` int(11) NOT NULL DEFAULT '0' COMMENT '更新时间',
-  PRIMARY KEY (`id`),
-  KEY `idx_order_no` (`order_no`),
-  KEY `idx_uniacid_user_status` (`uniacid`, `user_id`, `status`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='土地类订单表';
 
 SET FOREIGN_KEY_CHECKS = 1;

@@ -8,19 +8,19 @@
 
 | 指标 | 数值 |
 | --- | --- |
-| 注册插件 | 108 |
+| 注册插件 | 109 |
 | 后台插件控制器目录 | 106 |
 | API 插件控制器目录 | 60 |
-| 插件模型文件 | 136 |
-| PHP 语法检查 | 1552 / 1552 通过（PHP 8.3 lint；生产运行 PHP 7.2） |
+| 插件模型文件 | 135 |
+| PHP 语法检查 | 全量通过（PHP 8.3 lint；生产运行 PHP 7.2） |
 | 已实现 | 97 |
 | 已实现但引用了缺失表 | 1 |
 | 合并到其他模块 | 3 |
 | 已补后端骨架（原先无实现） | 7 |
-| 被代码引用但库中不存在的表 | 10 |
+| 被代码引用但库中不存在的表 | 6 |
 
 整体判断：插件主体结构完整，语法无错误，当前已启用功能近期日志无异常。
-P0 的 10 张缺失表已提供建表补丁；P1 的 7 个空插件已补后端骨架，业务算法与后台页面仍待实现。
+P0 的 6 张缺失表已在生产库建好；P1 的 7 个空插件已补后端骨架，业务算法与后台页面仍待实现；`yabonus` 已补注册项。
 
 ## 二、P0：代码引用但数据库不存在的表
 
@@ -28,20 +28,16 @@ P0 的 10 张缺失表已提供建表补丁；P1 的 7 个空插件已补后端�
 
 | 表名 | 影响功能 | 引用文件 |
 | --- | --- | --- |
-| `bbfx_adopt_order` | 领养类订单：下单与抽奖条件判断 | `application/common/model/bbfxshop/TurntableLottery.php` |
-| `bbfx_land_order` | 土地类订单：下单与抽奖条件判断 | `application/common/model/bbfxshop/TurntableLottery.php` |
 | `bbfx_scoreshop_goods_spec` | 积分商城：商品规格列表 | `application/api/controller/scoreshop/Goods.php` |
 | `bbfx_scoreshop_goods_spec_item` | 积分商城：规格值 | `application/api/controller/scoreshop/Goods.php` |
 | `bbfx_scoreshop_goods_spec_sku` | 积分商城：规格 SKU 与库存 | `application/api/controller/scoreshop/Goods.php`<br>`application/common/model/bbfxshop/Scoreshop.php` |
 | `bbfx_sign_rule` | 签到：签到规则配置与保存 | `application/admin/controller/bbfxshop/Config.php` |
 | `bbfx_skqrcode_order` | 扫码验真：验真订单创建与结算 | `application/common/model/bbfxshop/Skqrcode.php` |
-| `bbfx_turntable_lottery_activity` | 转盘抽奖：活动配置 | `application/admin/controller/bbfxshop/turntable_lottery/Config.php` |
-| `bbfx_turntable_lottery_activity_record` | 转盘抽奖：抽奖记录与列表 | `application/admin/controller/bbfxshop/turntable_lottery/User.php`<br>`application/common/model/bbfxshop/TurntableLottery.php` |
 | `bbfx_user_achievement` | 用户业绩：每日业绩统计 | `application/common/model/bbfxshop/User.php` |
 
-说明：以上 10 张表需要按代码实际读写的字段反推 DDL，补入 `database/schema.sql` 并在生产库执行；建议先在测试库验证，再上线。
+说明：以上 6 张表按代码实际读写的字段反推 DDL，补入 `database/schema.sql` 并在生产库执行。原先随 `turntable_lottery` 旧模块出现的 4 张表（`bbfx_turntable_lottery_activity*`、`bbfx_adopt_order`、`bbfx_land_order`）已随该模块删除而移出补丁。
 
-建表脚本已生成：[`database/patch_missing_tables.sql`](../database/patch_missing_tables.sql)。已在临时 MySQL 5.7 实例（导入完整 `schema.sql` 后）验证：建表成功、10 张表全部存在、可重复执行，并用代码等价的 select/insert/update/count 语句逐表验证通过。**2026-12-12 已在生产库 `aidll_cn` 执行，表数 294 → 308。**
+建表脚本：[`database/patch_missing_tables.sql`](../database/patch_missing_tables.sql)。已在临时 MySQL 5.7 实例与生产库 `aidll_cn` 执行验证，可重复执行。**2026-12-12 生产库表数 294 → 304。**
 
 ## 三、P1：注册但原先无实现的插件
 
@@ -79,11 +75,11 @@ P0 的 10 张缺失表已提供建表补丁；P1 的 7 个空插件已补后端�
 
 ## 四、P2：注册与代码不一致
 
-**有目录但未在注册表登记的模块**（多为平台核心模块，属正常；其中 `turntable_lottery`、`yabonus` 为历史遗留）：
+**有目录但未在注册表登记的模块**（均为平台核心模块，属正常）：
 
-`goods`、`message`、`order`、`returns`、`sale`、`store`、`turntable_lottery`、`user`、`yabonus`
+`goods`、`message`、`order`、`returns`、`sale`、`store`、`user`
 
-其中 `turntable_lottery`（转盘抽奖旧实现）依赖的 2 张表已缺失，注册表对应插件为 `luckywheel`，建议确认后清理旧目录；`yabonus` 有实现但无注册项，需确认是否已被 `abonus` 系列替代。
+`turntable_lottery` 旧目录（后台 + API + 模型）已于 2026-12-12 删除，转盘抽奖统一由注册表内的 `luckywheel` 提供；`yabonus` 已补注册项（ID 36，`status=0` 未启用）。
 
 **疑似孤立表**（库中存在、代码中无静态引用，可能为动态表名或历史遗留）：
 
@@ -236,11 +232,13 @@ P0 的 10 张缺失表已提供建表补丁；P1 的 7 个空插件已补后端�
 | 插件图标 | 生成 8 个 400×400 占位图标（`glibrary`、`takeaway`、`paidan`、`referralaward`、`pwelfare`、`abaodan`、`repscore`、`develop`），后台插件列表不再出现空图标，后续可替换为正式设计稿 |
 | 插件权限记录 | 新增 [`database/patch_plugin_auth.sql`](../database/patch_plugin_auth.sql)，为 7 个骨架插件补 15 条 `type=1` 接口规则并已执行（幂等，二次执行不重复插入）；只补 Ajax 规则、不补 `type=0` 页面节点，避免后台菜单出现空页面 |
 
-仍存留、需业务决策的 3 项（不属可直接修复的缺陷）：
+### 7.3 第三轮清理（2026-12-12）
 
-- `turntable_lottery` 旧目录（后台 + API + 模型）与已注册的 `luckywheel` 重复：前端产物中已无任何引用，但可能仍有历史 H5 客户端调用旧接口，删除会破坏存量客户端，故保留；其 2 张表已随 P0 补齐，接口可正常读写；
-- `yabonus` 有后台控制器与模型、但注册表无对应条目：注册需要产品编号、价格、图标等运营信息，无法从代码推导，故保留待确认；
-- `/api/exchange/index/tick` 在 `noNeedLogin` 中：该接口内含 `GET_LOCK` 与 `tick_at` 时间闸门，重复调用会直接返回，结算另有状态开关与独立锁，属供 H5 行情轮询的设计，未改动。
+| 项 | 处理 |
+| --- | --- |
+| `turntable_lottery` 旧模块 | 删除后台 `bbfxshop/turntable_lottery/`（Config、User）、API `turntable_lottery/`、模型 `TurntableLottery.php`；生产库同步删除随之失效的 4 张空表（`bbfx_turntable_lottery_activity*`、`bbfx_adopt_order`、`bbfx_land_order`），表数 308 → **304** |
+| `yabonus` 未注册 | 在 `plugin_data.json` 补 ID 36「业绩分红」（type=2，`status=0` 未启用），生成 `plugin-yabonus.png`，并补 `yabonus/config/set` 权限记录 |
+| `tick` 接口 | 匿名请求改为只返回当前行情快照；推进行情与持仓结算需 `cron_key` 或已登录用户，避免被外部高频触发结算，H5 行情展示不受影响 |
 
 ## 八、建议修复顺序
 
