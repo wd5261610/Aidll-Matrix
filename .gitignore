@@ -28,6 +28,7 @@ apiclient_*
 # 数据库转储与备份（保留结构文件和框架安装 SQL）
 *.sql
 !database/schema.sql
+!database/patch_missing_tables.sql
 !application/admin/command/Install/fastadmin.sql
 !addons/command/install.sql
 *.sql.gz

@@ -3,6 +3,7 @@
 ## 1. 文件
 
 - `schema.sql`：生产数据库的**结构导出**，包含全部表、索引和字段注释。
+- `patch_missing_tables.sql`：补齐 10 张代码引用但库中缺失的表（P0 补丁），可重复执行。
 - 不包含任何业务数据、用户数据、订单、资金流水或配置内容。
 
 ## 2. 导入
@@ -10,6 +11,7 @@
 ```bash
 mysql -u root -p -e "CREATE DATABASE aidll_cn DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
 mysql -u root -p aidll_cn < database/schema.sql
+mysql -u root -p aidll_cn < database/patch_missing_tables.sql
 ```
 
 导入后：
