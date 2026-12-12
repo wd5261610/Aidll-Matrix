@@ -14,7 +14,7 @@ public static function getSet()
             $Lb3tIGC=\app\common\model\bbfxshop\Common::getConfig(true);
             $AA_AAA=$Lb3tIGC;
         }
-        if (!in_array('merchant',$AA_AAA['pay_plugin'])) {
+        if (!in_array('merchant',(array)$AA_AAA['pay_plugin'])) {
             $Lb3zAGC=array();
             return $Lb3zAGC;
         }

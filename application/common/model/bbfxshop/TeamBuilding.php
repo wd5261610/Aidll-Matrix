@@ -14,7 +14,7 @@ public static function getSet()
             $BbbtIGK=\app\common\model\bbfxshop\Common::getConfig(true);
             $A__A_AAA_=$BbbtIGK;
         }
-        if (!in_array('team_building',$A__A_AAA_['pay_plugin'])) {
+        if (!in_array('team_building',(array)$A__A_AAA_['pay_plugin'])) {
             $BbbzAGK=array();
             return $BbbzAGK;
         }

@@ -14,7 +14,7 @@ public static function getSet()
             $Yb1tIGA=\app\common\model\bbfxshop\Common::getConfig(true);
             $AAA_AAAA__=$Yb1tIGA;
         }
-        if (!in_array('ladderpingji',$AAA_AAAA__['pay_plugin'])) {
+        if (!in_array('ladderpingji',(array)$AAA_AAAA__['pay_plugin'])) {
             $Yb1zAGA=array();
             return $Yb1zAGA;
         }

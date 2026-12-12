@@ -1,6 +1,12 @@
 <?php
 // decompiled from Yajin.php.decrypted.php
 namespace app\common\model\bbfxshop;
+if (!defined('AAA_AAA_A__')) {
+    define('AAA_AAA_A__', 54);
+}
+if (!defined(__NAMESPACE__ . '\\AAA_AAA_A__')) {
+    define(__NAMESPACE__ . '\\AAA_AAA_A__', 54);
+}
 use think\Model;
 use think\Db;
 use app\common\model\bbfxshop\User;
@@ -23,7 +29,7 @@ public static function getSet()
             $config2=$config;
         }
         $yajin='yajin';
-        if (!in_array($yajin,$config2['pay_plugin'])) {
+        if (!in_array($yajin,(array)$config2['pay_plugin'])) {
             $result=array();
             return $result;
         }

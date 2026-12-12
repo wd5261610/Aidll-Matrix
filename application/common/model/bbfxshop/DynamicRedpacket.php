@@ -18,7 +18,7 @@ public static function getSet()
             $config2=$config;
         }
         $dynamicRedpacket='dynamic_redpacket';
-        if (!in_array($dynamicRedpacket,$config2['pay_plugin'])) {
+        if (!in_array($dynamicRedpacket,(array)$config2['pay_plugin'])) {
             $result=array();
             return $result;
         }

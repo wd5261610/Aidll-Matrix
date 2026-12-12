@@ -14,7 +14,7 @@ public static function getSet()
             $BbbtIGK=\app\common\model\bbfxshop\Common::getConfig(true);
             $A_A____AA=$BbbtIGK;
         }
-        if (!in_array('directpush_achievement',$A_A____AA['pay_plugin'])) {
+        if (!in_array('directpush_achievement',(array)$A_A____AA['pay_plugin'])) {
             $BbbzAGK=array();
             return $BbbzAGK;
         }

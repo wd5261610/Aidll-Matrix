@@ -28,7 +28,7 @@ public static function getSet()
             $config2=$config;
         }
         $v4='crazy';
-        $v2=!in_array($v4,$config2['pay_plugin']);
+        $v2=!in_array($v4,(array)$config2['pay_plugin']);
         if ($v2) {
             $result=array();
             return $result;

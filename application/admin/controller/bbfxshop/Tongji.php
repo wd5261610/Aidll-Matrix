@@ -541,23 +541,23 @@ class Tongji extends Base
             ['title'=>'普通订单','value'=>0],
             ['title'=>'后台录单','value'=>7],
         ];
-        if(in_array('seckill',$pay_plugin)){
+        if(in_array('seckill',(array)$pay_plugin)){
             $order_source[] = ['title'=>'秒杀订单','value'=>1];
         }
-        if(in_array('cloud_warehouse',$pay_plugin)){
+        if(in_array('cloud_warehouse',(array)$pay_plugin)){
             $order_source[] = ['title'=>'云仓提货订单','value'=>2];
             $order_source[] = ['title'=>'云仓进货订单','value'=>8];
         }
-        if(in_array('pintuan',$pay_plugin)){
+        if(in_array('pintuan',(array)$pay_plugin)){
             $order_source[] = ['title'=>'拼团订单','value'=>3];
         }
-        if(in_array('crazy',$pay_plugin)){
+        if(in_array('crazy',(array)$pay_plugin)){
             $order_source[] = ['title'=>'疯狂卖货模式复购单','value'=>4];
         }
-        if(in_array('super_maihuo',$pay_plugin)){
+        if(in_array('super_maihuo',(array)$pay_plugin)){
             $order_source[] = ['title'=>'超级卖货模式复购单','value'=>5];
         }
-        if(in_array('gift',$pay_plugin)){
+        if(in_array('gift',(array)$pay_plugin)){
             $order_source[] = ['title'=>'礼品订单','value'=>6];
         }
 

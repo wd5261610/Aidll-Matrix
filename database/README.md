@@ -4,6 +4,8 @@
 
 - `schema.sql`：生产数据库的**结构导出**，包含全部表、索引和字段注释。
 - `patch_missing_tables.sql`：补齐 10 张代码引用但库中缺失的表（P0 补丁），可重复执行。
+- `patch_p1_plugins.sql`：P1 空插件的 4 张配置表（glibrary / referralaward / abaodan / repscore），可重复执行。
+- `patch_plugin_auth.sql`：7 个骨架插件的后台接口权限记录（仅 `type=1` 的 Ajax 规则），可重复执行。
 - 不包含任何业务数据、用户数据、订单、资金流水或配置内容。
 
 ## 2. 导入
@@ -12,6 +14,8 @@
 mysql -u root -p -e "CREATE DATABASE aidll_cn DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;"
 mysql -u root -p aidll_cn < database/schema.sql
 mysql -u root -p aidll_cn < database/patch_missing_tables.sql
+mysql -u root -p aidll_cn < database/patch_p1_plugins.sql
+mysql -u root -p aidll_cn < database/patch_plugin_auth.sql
 ```
 
 导入后：

@@ -14,7 +14,7 @@ public static $goods_ids=[];public static function getSet()
             $Yb1tIGA=\app\common\model\bbfxshop\Common::getConfig(true);
             $AAAA_AAAA_=$Yb1tIGA;
         }
-        if (!in_array('laddermanage',$AAAA_AAAA_['pay_plugin'])) {
+        if (!in_array('laddermanage',(array)$AAAA_AAAA_['pay_plugin'])) {
             $Yb1zAGA=array();
             return $Yb1zAGA;
         }

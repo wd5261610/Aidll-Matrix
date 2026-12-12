@@ -1,6 +1,12 @@
 <?php
 // decompiled from Appoint.php.decrypted.php
 namespace app\common\model\bbfxshop;
+if (!defined('AAA__A_AA___A')) {
+    define('AAA__A_AA___A', 49);
+}
+if (!defined(__NAMESPACE__ . '\\AAA__A_AA___A')) {
+    define(__NAMESPACE__ . '\\AAA__A_AA___A', 49);
+}
 use think\Model;
 use think\Db;
 use app\common\model\bbfxshop\User;
@@ -25,7 +31,7 @@ public static function getSet()
             $config2=$config;
         }
         $appoint='appoint';
-        if (!in_array($appoint,$config2['pay_plugin'])) {
+        if (!in_array($appoint,(array)$config2['pay_plugin'])) {
             $result=array();
             return $result;
         }

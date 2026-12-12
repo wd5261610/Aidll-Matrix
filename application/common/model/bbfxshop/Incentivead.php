@@ -17,7 +17,7 @@ class Incentivead extends Model
             $base = \app\common\model\bbfxshop\Common::getConfig(true);
         }
 
-        if(!in_array('incentivead',$base['pay_plugin'])){
+        if(!in_array('incentivead',(array)$base['pay_plugin'])){
             return []; 
         }
         

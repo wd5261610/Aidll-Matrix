@@ -14,7 +14,7 @@ public static function getSet()
             $VbktIGT=\app\common\model\bbfxshop\Common::getConfig(true);
             $A____AA__=$VbktIGT;
         }
-        if (!in_array('below',$A____AA__['pay_plugin'])) {
+        if (!in_array('below',(array)$A____AA__['pay_plugin'])) {
             $VbkzAGT=array();
             return $VbkzAGT;
         }

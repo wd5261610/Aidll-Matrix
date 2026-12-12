@@ -25,7 +25,7 @@ public static function getSet()
             $config2=$config;
         }
         $v1='contribution';
-        if (!in_array($v1,$config2['pay_plugin'])) {
+        if (!in_array($v1,(array)$config2['pay_plugin'])) {
             $result=array();
             return $result;
         }

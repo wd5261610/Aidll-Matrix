@@ -29,6 +29,8 @@ apiclient_*
 *.sql
 !database/schema.sql
 !database/patch_missing_tables.sql
+!database/patch_p1_plugins.sql
+!database/patch_plugin_auth.sql
 !application/admin/command/Install/fastadmin.sql
 !addons/command/install.sql
 *.sql.gz
@@ -65,3 +67,6 @@ composer.lock
 /public/clip-*.php
 /public/clip-*.html
 /public/ymgate.php
+# 业务代码调试时误写进网站根目录的临时输出（保留微信域名校验文件）
+/public/*.txt
+!/public/MP_verify_*.txt

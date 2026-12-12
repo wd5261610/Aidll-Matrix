@@ -14,7 +14,7 @@ public static function getSet()
             $ZaitIFS=\app\common\model\bbfxshop\Common::getConfig(true);
             $A_AA___AA=$ZaitIFS;
         }
-        if (!in_array('capitalpool',$A_AA___AA['pay_plugin'])) {
+        if (!in_array('capitalpool',(array)$A_AA___AA['pay_plugin'])) {
             $ZaizAFS=array();
             return $ZaizAFS;
         }

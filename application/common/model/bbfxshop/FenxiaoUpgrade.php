@@ -15,7 +15,7 @@ protected $name="\x62\x62\x66\x78\x5F\x66\x65\x6E\x78\x69\x61\x6F";protected sta
             $OcxtII5=\app\common\model\bbfxshop\Common::getConfig(true);
             $AA__AA_AAA=$OcxtII5;
         }
-        $OcxI5=!in_array('fenxiao',$AA__AA_AAA['pay_plugin']);
+        $OcxI5=!in_array('fenxiao',(array)$AA__AA_AAA['pay_plugin']);
         if ($OcxI5) {
             $OcxzAI5=array();
             return $OcxzAI5;

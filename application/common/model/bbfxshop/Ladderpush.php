@@ -14,7 +14,7 @@ public static function getSet()
             $ZastIG2=\app\common\model\bbfxshop\Common::getConfig(true);
             $A_A__=$ZastIG2;
         }
-        if (!in_array('ladderpush',$A_A__['pay_plugin'])) {
+        if (!in_array('ladderpush',(array)$A_A__['pay_plugin'])) {
             $ZaszAG2=array();
             return $ZaszAG2;
         }

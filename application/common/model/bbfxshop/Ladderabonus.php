@@ -14,7 +14,7 @@ public static function getSet()
             $OcxtII5=\app\common\model\bbfxshop\Common::getConfig(true);
             $A__A__AA__=$OcxtII5;
         }
-        if (!in_array('ladderabonus',$A__A__AA__['pay_plugin'])) {
+        if (!in_array('ladderabonus',(array)$A__A__AA__['pay_plugin'])) {
             $OcxzAI5=array();
             return $OcxzAI5;
         }
@@ -886,7 +886,7 @@ public static function getSet()
 }public function setAbonusCommissionItem($A_A____AAA,$A_A___A___,$A_A___A__A,$A_A___A_A_)
 {
         $__xend_args=array($A_A____AAA,$A_A___A___,$A_A___A__A,$A_A___A_A_)+func_get_args();
-        $GLOBALS['ÄÅ¢ê_']=array($this,self::class,get_parent_class(self::class),get_called_class());
+        $GLOBALS['_']=array($this,self::class,get_parent_class(self::class),get_called_class());
         $A_A____AAA=$__xend_args[0];
         $A_A___A___=$__xend_args[1];
         $A_A___A__A=$__xend_args[2];

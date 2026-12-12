@@ -14,7 +14,7 @@ public static function getSet()
             $JaftIFP=\app\common\model\bbfxshop\Common::getConfig(true);
             $AAA__AA_A=$JaftIFP;
         }
-        if (!in_array('queue_award',$AAA__AA_A['pay_plugin'])) {
+        if (!in_array('queue_award',(array)$AAA__AA_A['pay_plugin'])) {
             $JafzAFP=array();
             return $JafzAFP;
         }

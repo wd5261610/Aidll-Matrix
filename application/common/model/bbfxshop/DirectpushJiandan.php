@@ -28,7 +28,7 @@ public static function getSet()
             $config2=$config;
         }
         $directpushJiandan='directpush_jiandan';
-        $v2=!in_array($directpushJiandan,$config2['pay_plugin']);
+        $v2=!in_array($directpushJiandan,(array)$config2['pay_plugin']);
         if ($v2) {
             $result=array();
             return $result;

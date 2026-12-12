@@ -14,7 +14,7 @@ public static function getSet()
             $VbktIGT=\app\common\model\bbfxshop\Common::getConfig(true);
             $A__A_____=$VbktIGT;
         }
-        if (!in_array('fenxiao',$A__A_____['pay_plugin'])) {
+        if (!in_array('fenxiao',(array)$A__A_____['pay_plugin'])) {
             $VbkzAGT=array();
             return $VbkzAGT;
         }

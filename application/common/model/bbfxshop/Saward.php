@@ -14,7 +14,7 @@ public static function getSet()
             $T6xtICB=\app\common\model\bbfxshop\Common::getConfig(true);
             $A_AA__AA=$T6xtICB;
         }
-        if (!in_array('saward',$A_AA__AA['pay_plugin'])) {
+        if (!in_array('saward',(array)$A_AA__AA['pay_plugin'])) {
             $T6xzACB=array();
             return $T6xzACB;
         }

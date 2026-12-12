@@ -16,7 +16,7 @@ class Bargain extends Model
             $base = \app\common\model\bbfxshop\Common::getConfig(true);
         }
 
-        if(!in_array('bargain',$base['pay_plugin'])){
+        if(!in_array('bargain',(array)$base['pay_plugin'])){
             return []; 
         }
         

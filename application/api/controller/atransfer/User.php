@@ -4,7 +4,6 @@ namespace app\api\controller\atransfer;
 
 use app\api\controller\Base;
 use think\Db;
-use app\common\model\bbfxshop\UserModel;
 use app\common\model\bbfxshop\Fenxiao;
 use app\common\model\bbfxshop\Order;
 

@@ -1617,6 +1617,7 @@ function ihttp_parse_url($url, $set_default_port = false) {
 
 function ihttp_response_parse($data, $chunked = false) {
 	$rlt = array();
+	$rlt['headers'] = array();
 
 	$headermeta = explode('HTTP/', $data);
 	if (count($headermeta) > 2) {

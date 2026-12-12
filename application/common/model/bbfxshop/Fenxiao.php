@@ -14,7 +14,7 @@ public static function getSet()
             $OcxtII5=\app\common\model\bbfxshop\Common::getConfig(true);
             $A__AA__AA__=$OcxtII5;
         }
-        if (!in_array('fenxiao',$A__AA__AA__['pay_plugin'])) {
+        if (!in_array('fenxiao',(array)$A__AA__AA__['pay_plugin'])) {
             $OcxzAI5=array();
             return $OcxzAI5;
         }

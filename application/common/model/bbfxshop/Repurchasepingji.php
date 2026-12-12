@@ -1,6 +1,12 @@
 <?php
 // decompiled from Repurchasepingji.php.decrypted.php
 namespace app\common\model\bbfxshop;
+if (!defined('A____A_A_A_AA_')) {
+    define('A____A_A_A_AA_', 51);
+}
+if (!defined(__NAMESPACE__ . '\\A____A_A_A_AA_')) {
+    define(__NAMESPACE__ . '\\A____A_A_A_AA_', 51);
+}
 use think\Model;
 use think\Db;
 use app\common\model\bbfxshop\User;
@@ -19,7 +25,7 @@ public static function getSet()
             $config2=$config;
         }
         $repurchasepingji='repurchasepingji';
-        if (!in_array($repurchasepingji,$config2['pay_plugin'])) {
+        if (!in_array($repurchasepingji,(array)$config2['pay_plugin'])) {
             $result=array();
             return $result;
         }

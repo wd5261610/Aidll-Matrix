@@ -14,7 +14,7 @@ public static function getSet()
             $Wc1tIH9=\app\common\model\bbfxshop\Common::getConfig(true);
             $AA_AAA=$Wc1tIH9;
         }
-        if (!in_array('yies_mode',$AA_AAA['pay_plugin'])) {
+        if (!in_array('yies_mode',(array)$AA_AAA['pay_plugin'])) {
             $Wc1zAH9=array();
             return $Wc1zAH9;
         }

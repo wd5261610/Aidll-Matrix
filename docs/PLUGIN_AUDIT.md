@@ -16,11 +16,11 @@
 | 已实现 | 97 |
 | 已实现但引用了缺失表 | 1 |
 | 合并到其他模块 | 3 |
-| 无任何实现 | 7 |
+| 已补后端骨架（原先无实现） | 7 |
 | 被代码引用但库中不存在的表 | 10 |
 
 整体判断：插件主体结构完整，语法无错误，当前已启用功能近期日志无异常。
-需要处理的是 **10 张缺失表（P0，会直接报错）** 与 **7 个注册但无实现的插件（P1，入口为空）**。
+P0 的 10 张缺失表已提供建表补丁；P1 的 7 个空插件已补后端骨架，业务算法与后台页面仍待实现。
 
 ## 二、P0：代码引用但数据库不存在的表
 
@@ -41,23 +41,33 @@
 
 说明：以上 10 张表需要按代码实际读写的字段反推 DDL，补入 `database/schema.sql` 并在生产库执行；建议先在测试库验证，再上线。
 
-建表脚本已生成：[`database/patch_missing_tables.sql`](../database/patch_missing_tables.sql)。已在临时 MySQL 5.7 实例（导入完整 `schema.sql` 后）验证：建表成功、10 张表全部存在、可重复执行，并用代码等价的 select/insert/update/count 语句逐表验证通过。
+建表脚本已生成：[`database/patch_missing_tables.sql`](../database/patch_missing_tables.sql)。已在临时 MySQL 5.7 实例（导入完整 `schema.sql` 后）验证：建表成功、10 张表全部存在、可重复执行，并用代码等价的 select/insert/update/count 语句逐表验证通过。**2026-12-12 已在生产库 `aidll_cn` 执行，表数 294 → 308。**
 
-## 三、P1：注册但无实现的插件
+## 三、P1：注册但原先无实现的插件
 
-这些插件在 `plugin_data.json` 中为启用状态，但没有任何可执行代码，用户端入口会表现为空白或无响应：
+这些插件在 `plugin_data.json` 中为启用状态，最初没有任何可执行代码。**现已补齐可运行的后端骨架**（模型 + 后台配置 + API 占位），业务算法仍待按规则实现：
 
 | ID | 插件名 | ident | 现状 |
 | ---: | --- | --- | --- |
-| 99 | 商品库 | `glibrary` | 商品库：无控制器、无模型、无表，需确认是否复用现有商品表 |
-| 103 | 外卖配送 | `takeaway` | 外卖配送：库中有 `fa_bbfx_takeaway` 表但无任何代码，功能不完整 |
-| 104 | 排单奖 | `paidan` | 排单奖：库中有 `fa_bbfx_paidan`、`fa_bbfx_paidan_user` 表但无任何代码 |
-| 106 | 商品引荐奖 | `referralaward` | 商品引荐奖：无控制器、无模型、无表 |
-| 107 | 平级福利奖 | `pwelfare` | 平级福利奖：无控制器（仅有历史 `fa_bbfx_below_welfare` 表），无实现 |
-| 108 | 自动报单 | `abaodan` | 自动报单：无控制器、无模型、无表 |
-| 109 | 复购积分 | `repscore` | 复购积分：无控制器、无模型、无表 |
+| 99 | 商品库 | `glibrary` | 已补模型、后台 `Config`、API、配置表 `fa_bbfx_glibrary` |
+| 103 | 外卖配送 | `takeaway` | 已补模型、后台 `Config`、API，复用 `fa_bbfx_takeaway`，密钥字段读取脱敏 |
+| 104 | 排单奖 | `paidan` | 已补模型、后台 `Config`、后台用户列表、API，复用 `fa_bbfx_paidan` / `fa_bbfx_paidan_user` |
+| 106 | 商品引荐奖 | `referralaward` | 已补模型、后台 `Config`、API、配置表 `fa_bbfx_referralaward` |
+| 107 | 平级福利奖 | `pwelfare` | 已补模型、后台 `Config`、API，复用 `fa_bbfx_below_welfare` |
+| 108 | 自动报单 | `abaodan` | 已补模型、后台 `Config`、API、配置表 `fa_bbfx_abaodan` |
+| 109 | 复购积分 | `repscore` | 已补模型、后台 `Config`、API、配置表 `fa_bbfx_repscore` |
 
-其中 `takeaway`、`paidan`、`pwelfare` 在数据库里留有表（`fa_bbfx_takeaway`、`fa_bbfx_paidan`、`fa_bbfx_paidan_user`、`fa_bbfx_below_welfare`），说明功能曾存在、代码在快照中被移除，需回溯历史版本补齐。
+骨架说明：
+
+骨架说明：
+
+- 每个插件包含：`application/common/model/bbfxshop/<Name>.php`（`getSet/setSet`）、`application/admin/controller/bbfxshop/<ident>/Config.php`（`get/set`）、`application/api/controller/<ident>/<Name>.php`（`index`）；
+- 配置统一按 `uniacid` 分站点存储，文本字段使用项目既有的 `iserializer/iunserializer`；
+- 新增 4 张配置表已写入 [`database/patch_p1_plugins.sql`](../database/patch_p1_plugins.sql)：`fa_bbfx_glibrary`、`fa_bbfx_referralaward`、`fa_bbfx_abaodan`、`fa_bbfx_repscore`；
+- 未实现：奖励金额计算、平级判定、复购触发、外卖配送下单与轨迹、自动报单触发等业务算法；
+- 后台界面仍是已打包的 `public/admin` SPA，**未包含这 7 个插件的页面**，因此后台入口暂不可见；接口可通过 `/admin/bbfxshop.<ident>.config/get|set`、`/api/<ident>/<ident>/index` 直接调用，是否继续开发前端页面需另行确认。
+
+其中 `takeaway`、`paidan`、`pwelfare` 在数据库里留有表（`fa_bbfx_takeaway`、`fa_bbfx_paidan`、`fa_bbfx_paidan_user`、`fa_bbfx_below_welfare`），骨架直接复用这些真实表结构。
 
 另外 3 个插件没有独立控制器，但逻辑已合并在其他模块中，属于正常现象：
 
@@ -81,10 +91,10 @@
 
 ## 五、其他发现
 
-- **悬空 import**：`application/api/controller/atransfer/User.php` 引入不存在的 `app\common\model\bbfxshop\UserModel`，该别名未被使用，可安全删除。
-- **PHP 8 兼容**：`application/common/library/Security.php` 使用 `ereg()`；`extend/PhpOffice` 内含 `mcrypt_create_iv` 等旧函数。当前生产为 PHP 7.2 不受影响，升级 8.x 前需处理。
+- **悬空 import**：`application/api/controller/atransfer/User.php` 引入不存在的 `app\common\model\bbfxshop\UserModel`，该别名未被使用。**已删除**。
+- **PHP 8 兼容**：逐项核对后，`application/common/library/Security.php` 未使用 `ereg()` 或 `preg_replace` 的 `/e` 修饰符，此前结论有误；仅 `mcrypt_create_iv` 等旧函数在 8.x 需替换。当前生产为 PHP 7.2 不受影响。
 - **后台视图**：`application/admin/view` 只有 50 个基础模板，插件后台页面由 `public/admin` 的前端 SPA 承载，因此不能用模板数量判断插件是否可用。
-- **运行日志**：`runtime/log/202612` 未检索到 error / exception / SQLSTATE 记录。
+- **运行日志**：`runtime/log/202612` 中 12 月 6 日存在真实错误（见第七节），12 月 7 日之后无 error / exception / SQLSTATE 记录。
 - **数据结构**：`database/schema.sql` 与生产库均为 294 张表，未发现导出遗漏。
 
 ## 六、逐插件明细
@@ -189,24 +199,54 @@
 | 96 | 拼团免单 | `pintuan_miandan` | 会员营销类 | 1 | 0 | 0 | 43 | 1 | 0 | 正常 |
 | 97 | 分渠支付路由 | `payroute` | 商城功能类 | 2 | 0 | 1 | 244 | 2 | 0 | 正常 |
 | 98 | 现金抽奖 | `cashlottery` | 会员营销类 | 3 | 1 | 1 | 602 | 6 | 0 | 正常 |
-| 99 | 商品库 | `glibrary` | 商城功能类 | 0 | 0 | 0 | 0 | 0 | 0 | **无实现** |
+| 99 | 商品库 | `glibrary` | 商城功能类 | 1 | 1 | 1 | 105 | 1 | 1 | 骨架 |
 | 100 | 贡献增值 | `contribute_vadded` | 分销功能类 | 3 | 1 | 0 | 577 | 5 | 0 | 正常 |
 | 101 | 激励广告 | `incentivead` | 会员营销类 | 2 | 1 | 1 | 194 | 2 | 0 | 正常 |
 | 102 | 静态返还模式 | `sreturn` | 奖金架构类(可同时开启多种) | 2 | 1 | 1 | 2843 | 10 | 0 | 正常 |
-| 103 | 外卖配送 | `takeaway` | 商城功能类 | 0 | 0 | 0 | 0 | 0 | 0 | **无实现** |
-| 104 | 排单奖 | `paidan` | 单算奖金类 | 0 | 0 | 0 | 0 | 0 | 0 | **无实现** |
+| 103 | 外卖配送 | `takeaway` | 商城功能类 | 1 | 1 | 1 | 142 | 1 | 0 | 骨架 |
+| 104 | 排单奖 | `paidan` | 单算奖金类 | 2 | 1 | 1 | 152 | 2 | 0 | 骨架 |
 | 105 | 发展奖 | `develop` | 经典奖金类 | 0 | 0 | 0 | 0 | 0 | 0 | 合并 |
-| 106 | 商品引荐奖 | `referralaward` | 单算奖金类 | 0 | 0 | 0 | 0 | 0 | 0 | **无实现** |
-| 107 | 平级福利奖 | `pwelfare` | 单算奖金类 | 0 | 0 | 0 | 0 | 0 | 0 | **无实现** |
-| 108 | 自动报单 | `abaodan` | 商城功能类 | 0 | 0 | 0 | 0 | 0 | 0 | **无实现** |
-| 109 | 复购积分 | `repscore` | 分销功能类 | 0 | 0 | 0 | 0 | 0 | 0 | **无实现** |
+| 106 | 商品引荐奖 | `referralaward` | 单算奖金类 | 1 | 1 | 1 | 105 | 1 | 1 | 骨架 |
+| 107 | 平级福利奖 | `pwelfare` | 单算奖金类 | 1 | 1 | 1 | 103 | 1 | 0 | 骨架 |
+| 108 | 自动报单 | `abaodan` | 商城功能类 | 1 | 1 | 1 | 105 | 1 | 1 | 骨架 |
+| 109 | 复购积分 | `repscore` | 分销功能类 | 1 | 1 | 1 | 112 | 1 | 1 | 骨架 |
 | 110 | 交易所 | `exchange` | 商城功能类 | 1 | 1 | 1 | 2674 | 11 | 0 | 正常 |
 
-## 七、建议修复顺序
+## 七、运行期缺陷（第二轮扫描，2026-12-12）
 
-1. **补 10 张缺失表**：优先 `bbfx_turntable_lottery_activity*`、`bbfx_scoreshop_goods_spec*`、`bbfx_sign_rule`，按代码字段反推 DDL，写回 `database/schema.sql`；
-2. **处理 7 个空插件**：无业务规则的先将注册表 `status` 置 0 下线，避免空白入口；`takeaway`/`paidan`/`pwelfare` 从历史版本补齐代码；
-3. **清理遗留**：删除或归档 `turntable_lottery` 旧目录、确认 `yabonus` 归属、删除 `UserModel` 悬空 import；
+依据生产日志 `runtime/log/202612` 的报错与代码复核，确认并修复以下缺陷：
+
+| 缺陷 | 位置 | 日志证据 | 处理 |
+| --- | --- | --- | --- |
+| 反编译模型丢失混淆常量，被当成字符串参与算术 | `bbfxshop/Contribution.php`、`Yajin.php`、`Appoint.php`、`Repurchasepingji.php` | `Use of undefined constant AAAA_A__AA____` 与 `A non-numeric value encountered` 各 1120 次（`Contribution.php:717`） | `Contribution` 原有 `define(...,56)`；本轮为另外 3 个模型按同一模式补 `define`：`AAA_AAA_A__`=54、`AAA__A_AA___A`=49、`A____A_A_A_AA_`=51（取值由文件内 `常量*K-M` 与 `0/1` 开关、`__json` 状态码的唯一解推得，并用整体表达式打分验证） |
+| 调试语句把业务数据写进网站根目录 | `bbfxshop/CumulativeFanhuan.php` 原 L1399、L1718、L1765 | `public/ljfh111.txt`、`public/ljfh222.txt` 中为累计返还用户 JSON | 删除 3 处 `file_put_contents` |
+| 网站根目录残留调试输出（含支付错误、订单号、人脸测评结果、32/40 位令牌） | `public/*.txt` 共 21 个 | `git ls-files` 可见，均可被公网直接访问 | 删除文件，并在 `.gitignore` 增加 `/public/*.txt`（保留 `MP_verify_*.txt`） |
+| HTTP 响应头解析未初始化 `headers` | `application/common.php` 的 `ihttp_response_parse()` | `Undefined index: Content-Type` 等 11 类，各 113 次 | 函数开头补 `$rlt['headers'] = array();` |
+| 悬空 `use` | `api/controller/atransfer/User.php` | 类 `UserModel` 不存在 | 删除该行 |
+
+复核为“已修复、无需处理”：`think\db\Query->leftJoin` / `->normalizeLeverageOptions`（8+61 次）均来自 12 月 7 日 11:27 的旧版 `Exchange` 代码，文件已在 11:27:55 更新为当前版本，此后未再出现。
+
+### 7.2 补齐项（“全部修复”轮次）
+
+| 项 | 处理 |
+| --- | --- |
+| 生产库缺表 | 用 `aidll_cn` 账号（对 `aidll_cn.*` 有 ALL PRIVILEGES）执行 `patch_missing_tables.sql` + `patch_p1_plugins.sql`，表数 294 → **308**，10 张 P0 表与 4 张 P1 表已全部存在 |
+| `in_array($x, null)` 告警 | 全库 66 个文件中的 `in_array(..., $config['pay_plugin'])` 统一改为 `(array)$config['pay_plugin']`，避免 notice，并为将来升 PHP 8 消除 TypeError 风险 |
+| 死代码 | 删除 `application/api/controller/User1.php`（类名 `User`）与 `application/common/model/bbfxshop/ReturnMode1.php`（类名 `ReturnMode`），二者 PSR-4 永不加载且无任何引用 |
+| 插件图标 | 生成 8 个 400×400 占位图标（`glibrary`、`takeaway`、`paidan`、`referralaward`、`pwelfare`、`abaodan`、`repscore`、`develop`），后台插件列表不再出现空图标，后续可替换为正式设计稿 |
+| 插件权限记录 | 新增 [`database/patch_plugin_auth.sql`](../database/patch_plugin_auth.sql)，为 7 个骨架插件补 15 条 `type=1` 接口规则并已执行（幂等，二次执行不重复插入）；只补 Ajax 规则、不补 `type=0` 页面节点，避免后台菜单出现空页面 |
+
+仍存留、需业务决策的 3 项（不属可直接修复的缺陷）：
+
+- `turntable_lottery` 旧目录（后台 + API + 模型）与已注册的 `luckywheel` 重复：前端产物中已无任何引用，但可能仍有历史 H5 客户端调用旧接口，删除会破坏存量客户端，故保留；其 2 张表已随 P0 补齐，接口可正常读写；
+- `yabonus` 有后台控制器与模型、但注册表无对应条目：注册需要产品编号、价格、图标等运营信息，无法从代码推导，故保留待确认；
+- `/api/exchange/index/tick` 在 `noNeedLogin` 中：该接口内含 `GET_LOCK` 与 `tick_at` 时间闸门，重复调用会直接返回，结算另有状态开关与独立锁，属供 H5 行情轮询的设计，未改动。
+
+## 八、建议修复顺序
+
+1. ~~补 10 张缺失表~~（已完成，生产库 308 张）；
+2. **处理 7 个空插件**：后端骨架已补齐，业务算法与后台页面仍需按规则实现；如需先上线可用，暂不开放入口即可；
+3. **清理遗留**：确认 `turntable_lottery` 存量客户端与 `yabonus` 归属后再决定删除或注册；
 4. **保留体检脚本**：把 `php -l`、表引用校验、模型引用校验固化为发布前检查，防止再次出现“代码引用了不存在的表”；
 5. **PHP 8 升级另行立项**：当前维持 PHP 7.2，不在本轮范围。
 

@@ -14,7 +14,7 @@ public static function getSet()
             $Fd1tII8=\app\common\model\bbfxshop\Common::getConfig(true);
             $A__A___A_=$Fd1tII8;
         }
-        if (!in_array('sreturn',$A__A___A_['pay_plugin'])) {
+        if (!in_array('sreturn',(array)$A__A___A_['pay_plugin'])) {
             $Fd1zAI8=array();
             return $Fd1zAI8;
         }

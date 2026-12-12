@@ -14,7 +14,7 @@ public static function getSet()
             $Wc1tIH9=\app\common\model\bbfxshop\Common::getConfig(true);
             $A_AA__A_=$Wc1tIH9;
         }
-        $Wc1H9=!in_array('repurchase_jiandan',$A_AA__A_['pay_plugin']);
+        $Wc1H9=!in_array('repurchase_jiandan',(array)$A_AA__A_['pay_plugin']);
         if ($Wc1H9) {
             $Wc1zAH9=array();
             return $Wc1zAH9;

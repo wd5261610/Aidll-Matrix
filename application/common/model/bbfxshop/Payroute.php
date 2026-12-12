@@ -14,7 +14,7 @@ class Payroute extends Model
         if(empty($base)){
             $base = \app\common\model\bbfxshop\Common::getConfig(true);
         }
-        if(!in_array('payroute',$base['pay_plugin'])){
+        if(!in_array('payroute',(array)$base['pay_plugin'])){
             return []; 
         }
         return $base['payroute'];

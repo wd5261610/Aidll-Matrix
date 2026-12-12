@@ -14,7 +14,7 @@ public static function getSet()
             $LadtIFN=\app\common\model\bbfxshop\Common::getConfig(true);
             $AA_____=$LadtIFN;
         }
-        if (!in_array('salequota',$AA_____['pay_plugin'])) {
+        if (!in_array('salequota',(array)$AA_____['pay_plugin'])) {
             $LadzAFN=array();
             return $LadzAFN;
         }

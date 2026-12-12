@@ -24,7 +24,7 @@ class ImageCheck extends Model
             $base = \app\common\model\bbfxshop\Common::getConfig(true);
         }
 
-        if(!in_array('image_check',$base['pay_plugin'])){
+        if(!in_array('image_check',(array)$base['pay_plugin'])){
             return []; 
         }
 

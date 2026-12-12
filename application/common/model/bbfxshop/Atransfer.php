@@ -14,7 +14,7 @@ public static function getSet()
             $R86tIDI=\app\common\model\bbfxshop\Common::getConfig(true);
             $A_A__A_A=$R86tIDI;
         }
-        if (!in_array('atransfer',$A_A__A_A['pay_plugin'])) {
+        if (!in_array('atransfer',(array)$A_A__A_A['pay_plugin'])) {
             $R86zADI=array();
             return $R86zADI;
         }

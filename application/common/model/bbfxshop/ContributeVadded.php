@@ -14,7 +14,7 @@ public static function getSet()
             $FbutIH3=\app\common\model\bbfxshop\Common::getConfig(true);
             $AA__AA__A_=$FbutIH3;
         }
-        if (!in_array('contribute_vadded',$AA__AA__A_['pay_plugin'])) {
+        if (!in_array('contribute_vadded',(array)$AA__AA__A_['pay_plugin'])) {
             $FbuzAH3=array();
             return $FbuzAH3;
         }

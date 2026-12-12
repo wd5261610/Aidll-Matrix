@@ -14,10 +14,10 @@ public static function getSet()
             $Wc1tIH9=\app\common\model\bbfxshop\Common::getConfig(true);
             $A______A=$Wc1tIH9;
         }
-        $Wc1H9=!in_array('transfer_mode',$A______A['pay_plugin']);
+        $Wc1H9=!in_array('transfer_mode',(array)$A______A['pay_plugin']);
         $Wc1HB=(bool)$Wc1H9;
         if ($Wc1HB) {
-            $Wc1HA=!in_array('transfer21_mode',$A______A['pay_plugin']);
+            $Wc1HA=!in_array('transfer21_mode',(array)$A______A['pay_plugin']);
             $Wc1HB=(bool)$Wc1HA;
         }
         if ($Wc1HB) {

@@ -14,7 +14,7 @@ public static function getSet()
             $A__A_____=$V8jtIDV;
         }
         $A__A____A="in_array";
-        $V8jeFDV=$A__A____A('ddashboard',$A__A_____['pay_plugin']);
+        $V8jeFDV=$A__A____A('ddashboard',(array)$A__A_____['pay_plugin']);
         if (!$V8jeFDV) {
             $V8jzADV=array();
             return $V8jzADV;

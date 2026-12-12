@@ -14,7 +14,7 @@ public static function getSet()
             $VcjtIHR=\app\common\model\bbfxshop\Common::getConfig(true);
             $A_A_AA____=$VcjtIHR;
         }
-        if (!in_array('cumulative_fanhuan',$A_A_AA____['pay_plugin'])) {
+        if (!in_array('cumulative_fanhuan',(array)$A_A_AA____['pay_plugin'])) {
             $VcjzAHR=array();
             return $VcjzAHR;
         }
@@ -1396,7 +1396,6 @@ public static function getSet()
         if (empty($AA____AAAA)) {
             return __json(0,'没有可释放用户');
         }
-        file_put_contents("ljfh111.txt","333");
         unset($VcjtIHR);
         $VcjtIHR=strtotime(date("Y-m-d 00:01:00"));
         $AA___A____=$VcjtIHR;
@@ -1715,7 +1714,6 @@ public static function getSet()
         unset($VcjtIHR);
         $VcjtIHR=self::getSet();
         $AA__A__A_A=$VcjtIHR;
-        file_put_contents("ljfh222.txt","111");
         $VcjHR=$AA__A__A_A['status']!=1;
         $VcjHT=(bool)$VcjHR;
         if (!$VcjHT) {
@@ -1762,7 +1760,6 @@ public static function getSet()
         unset($VcjtIHR);
         $VcjtIHR=Db::name("bbfx_cumulative_fanhuan_user")->alias("a")->join("bbfx_user b","a.user_id=b.id","LEFT")->where($AA__A__AA_)->field("a.*")->select();
         $AA__A__AAA=$VcjtIHR;
-        file_put_contents("ljfh222.txt",json_encode($AA__A__AAA));
         $VcjHR=!empty($AA__A__AAA);
         if ($VcjHR) {
             unset($VcjEc1);

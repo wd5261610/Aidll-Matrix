@@ -14,7 +14,7 @@ public static function getSet()
             $F9rtIF2=\app\common\model\bbfxshop\Common::getConfig(true);
             $AAA_A_AA=$F9rtIF2;
         }
-        if (!in_array('txabonus',$AAA_A_AA['pay_plugin'])) {
+        if (!in_array('txabonus',(array)$AAA_A_AA['pay_plugin'])) {
             $F9rzAF2=array();
             return $F9rzAF2;
         }

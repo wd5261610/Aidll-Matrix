@@ -14,7 +14,7 @@ public static function getSet()
             $E8itIDU=\app\common\model\bbfxshop\Common::getConfig(true);
             $AA_AAA__A=$E8itIDU;
         }
-        if (!in_array('below_welfare',$AA_AAA__A['pay_plugin'])) {
+        if (!in_array('below_welfare',(array)$AA_AAA__A['pay_plugin'])) {
             $E8izADU=array();
             return $E8izADU;
         }
