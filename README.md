@@ -577,6 +577,21 @@ Confirm each item before deployment:
 
 ## 13. Changelog
 
+### 2026-12-12 — v1.1.0
+
+Full release notes: [`docs/RELEASE_v1.1.0.md`](docs/RELEASE_v1.1.0.md).
+
+- **Database**: added `patch_missing_tables.sql` (6 missing tables), `patch_p1_plugins.sql` (4 config tables) and `patch_plugin_auth.sql` (16 admin permission rules); all patches are idempotent;
+- **Plugins**: provided runnable backends (model + admin `Config` + API controller) for 7 previously empty plugins — `glibrary`, `takeaway`, `paidan`, `referralaward`, `pwelfare`, `abaodan`, `repscore`;
+- **Plugins**: removed the legacy `turntable_lottery` module and its 4 unused tables; spinning-wheel lottery is served by `luckywheel`;
+- **Plugins**: registered `yabonus` (performance dividend) with icon, permission rule and built-in pricing, and delisted 7 skeleton plugins that have no admin page yet;
+- **Stability**: restored obfuscated constants lost in decompiled models (`Yajin`, `Appoint`, `Repurchasepingji`);
+- **Stability**: hardened `in_array()` checks on `pay_plugin` across 66 files against missing config and PHP 8 `TypeError`;
+- **Stability**: initialized HTTP response headers in `ihttp_response_parse()` and removed dead classes (`User1.php`, `ReturnMode1.php`);
+- **Security**: deleted 3 debug `file_put_contents` calls that wrote user data to the web root, plus 21 leftover debug files under `public/`;
+- **API**: `/api/exchange/index/tick` now returns a read-only market snapshot for anonymous requests; advancing the market and settling positions requires `cron_key` or a signed-in user;
+- **Docs**: added the plugin audit report and the full 109-plugin catalog review.
+
 ### 2026-12-07
 
 - Imported the production source snapshot;

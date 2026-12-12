@@ -574,6 +574,21 @@ runtime/log/
 
 ## 13. 版本记录
 
+### 2026-12-12 — v1.1.0
+
+完整发布说明见 [`docs/RELEASE_v1.1.0.md`](docs/RELEASE_v1.1.0.md)。
+
+- **数据库**：新增 `patch_missing_tables.sql`（补齐 6 张缺失表）、`patch_p1_plugins.sql`（4 张配置表）、`patch_plugin_auth.sql`（16 条后台接口权限），三份补丁均可重复执行；
+- **插件**：为 7 个空插件补齐可运行后端骨架（模型 + 后台 Config + API 控制器）：`glibrary`、`takeaway`、`paidan`、`referralaward`、`pwelfare`、`abaodan`、`repscore`；
+- **插件**：删除 `turntable_lottery` 旧模块及其 4 张失效表，转盘抽奖统一由 `luckywheel` 提供；
+- **插件**：注册 `yabonus`（业绩分红），补齐图标与权限记录，并按内置插件口径配置价格；7 个尚无后台页面的骨架插件暂不上架；
+- **稳定性**：修复反编译模型丢失的混淆常量（`Yajin`、`Appoint`、`Repurchasepingji`）；
+- **稳定性**：66 个文件的 `pay_plugin` 判断增加 `(array)` 转换，消除未启用插件的告警并规避 PHP 8 `TypeError`；
+- **稳定性**：`ihttp_response_parse()` 初始化响应头，删除死代码 `User1.php`、`ReturnMode1.php`；
+- **安全**：删除向网站根目录写入用户数据的 3 处调试语句，清理 `public/` 下 21 个调试残留文件；
+- **接口**：`/api/exchange/index/tick` 匿名请求改为只读行情，推进行情与持仓结算需 `cron_key` 或登录；
+- **文档**：新增插件体检报告，完成 109 个注册插件的运营信息核查。
+
 ### 2026-12-07
 
 - 导入生产源码快照；
